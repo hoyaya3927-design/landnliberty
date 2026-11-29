@@ -2613,7 +2613,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
 
     try {
-      const res = await fetch('https://script.google.com/macros/s/AKfycbw9Np6zYZX5ns9UX2AuJYaajtt6MDywr9RweE0RI_WwBx-kzNuC4_WD37C9mXnaYAc9yQ/exec', {
+      const res = await fetch('https://script.google.com/macros/s/AKfycbwQ0X_DrcQfQLtSWcOHj6I1KA1ma_IjJePKIqYSa_dAyLI8-o5ZmdDUoTwlxQ3maAm5/exec', {
         method: 'POST',
                 body: JSON.stringify({ email, src: 'join', consent: true }),
                 credentials: 'same-origin',
@@ -2961,7 +2961,7 @@ body.admin-mode{background:#F5F7FA}
   var aFit=function(){var hd=document.getElementById('site-header'); if(hd) root.style.paddingTop=(hd.offsetHeight+16)+'px';};
   aFit(); window.addEventListener('resize',aFit);
   var SKEY='lf_admin_ok';
-  var EXEC='https://script.google.com/macros/s/AKfycbw9Np6zYZX5ns9UX2AuJYaajtt6MDywr9RweE0RI_WwBx-kzNuC4_WD37C9mXnaYAc9yQ/exec', STOKEN='4SErtvuuNkC8tCF0';
+  var EXEC='https://script.google.com/macros/s/AKfycbwQ0X_DrcQfQLtSWcOHj6I1KA1ma_IjJePKIqYSa_dAyLI8-o5ZmdDUoTwlxQ3maAm5/exec', STOKEN='4SErtvuuNkC8tCF0';
   var PW='', EMAILS=[];   /* 암호는 이 탭 세션에만 보관 — 페이지 소스에는 저장하지 않음 */
   function $(i){return document.getElementById(i);}
   var gate=$('a-gate'), con=$('a-console');
@@ -3017,22 +3017,33 @@ body.admin-mode{background:#F5F7FA}
       .then(function(r){ return r.json(); }).then(done)
       .catch(function(){ flash('구글 시트(앱스 스크립트)에 연결하지 못했습니다. 잠시 후 다시 시도하세요.'); });
   }
+  var AUTH_FAIL='';
+  function explainAuth(status,txt){
+    var html=/<html|<!DOCTYPE/i.test(txt||'');
+    if(status===404||html){
+      return '인증 서버(구글 앱스 스크립트)가 응답하지 않습니다 — 배포 주소가 만료·중지된 상태입니다(HTTP '+status+'). 암호가 틀린 것이 아닙니다. 앱스 스크립트를 다시 배포하고 EXEC 주소를 갱신해야 로그인이 됩니다.';
+    }
+    if(status===0||status>=500){ return '인증 서버에 연결하지 못했습니다(HTTP '+status+'). 잠시 후 다시 시도하세요.'; }
+    return '인증 서버 응답을 해석하지 못했습니다(HTTP '+status+').';
+  }
   function login(){
     var pw=$('a-pass').value;
     if(!pw){ $('a-err').textContent='암호를 입력하세요.'; return; }
     $('a-err').textContent='확인 중…';
     fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_list',token:STOKEN,pw:pw})})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if(j&&j.ok){
+      .then(function(r){ return r.text().then(function(t){ return {s:r.status,t:t}; }); })
+      .then(function(res){
+        var j=null; try{ j=JSON.parse(res.t); }catch(e){ j=null; }
+        if(!j){ AUTH_FAIL=explainAuth(res.s,res.t); $('a-err').textContent=AUTH_FAIL; return; }
+        if(j.ok){
           PW=pw; EMAILS=j.rows||[];
           try{ sessionStorage.setItem(SKEY,pw); }catch(e){}
           $('a-err').textContent=''; $('a-pass').value='';
           unlock(true); modeText();
-        } else if(j&&j.error==='bad_pw'){ $('a-err').textContent='암호가 맞지 않습니다.'; }
-        else { $('a-err').textContent='인증에 실패했습니다. 다시 시도하세요.'; }
+        } else if(j.error==='bad_pw'){ $('a-err').textContent='암호가 맞지 않습니다.';
+        } else { $('a-err').textContent='인증에 실패했습니다. 다시 시도하세요.'; }
       })
-      .catch(function(){ $('a-err').textContent='구글 시트(앱스 스크립트)에 연결하지 못했습니다. 잠시 후 다시 시도하세요.'; });
+      .catch(function(){ $('a-err').textContent='인증 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'; });
   }
   function del(email){
     adminCall('admin_delete',{email:email},function(j){
@@ -3068,6 +3079,17 @@ body.admin-mode{background:#F5F7FA}
     } else { flash('이 브라우저에서는 자동 복사가 안 됩니다. CSV를 이용하세요.'); }
   }
   $('a-login').addEventListener('click',login);
+  /* 인증 서버 상태 확인 */
+  (function(){
+    fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ping',token:STOKEN})})
+      .then(function(r){ return r.text().then(function(t){ return {s:r.status,t:t}; }); })
+      .then(function(res){
+        var ok=false; try{ JSON.parse(res.t); ok=true; }catch(e){}
+        if(ok||!res||res.s===0) return;
+        var n=document.querySelector('#a-gate .a-note');
+        if(n) n.innerHTML=n.innerHTML+'<br><b style="color:#B4232A">인증 서버 상태: 연결 실패 (HTTP '+res.s+')</b> — 앱스 스크립트 배포 주소가 만료되었습니다. 재배포 후 이 페이지의 EXEC 주소를 갱신하세요.';
+      }).catch(function(){});
+  })();
   $('a-pass').addEventListener('keydown',function(e){ if(e.key==='Enter') login(); });
   $('a-lock').addEventListener('click',function(){ lock(false); });
   $('a-add').addEventListener('click',add);
@@ -3155,192 +3177,7 @@ body.admin-mode{background:#F5F7FA}
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 
 
-<!-- ===== 조회수 탭 (파일별 일일/누적 카운터 + 대시보드) ===== -->
-<style>
-#vc-tab{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 'Pretendard','Apple SD Gothic Neo',sans-serif;padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.94);color:#14213D;border:1px solid rgba(15,118,110,.35);box-shadow:0 2px 12px rgba(20,33,61,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;z-index:9999;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;user-select:none;-webkit-user-select:none}
-#vc-tab:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(20,33,61,.2)}
-#vc-tab:active{transform:none}
-#vc-tab .vc-name{font-weight:800;color:#0F766E;letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px}
-#vc-tab .vc-name::before{content:'';width:7px;height:7px;border-radius:2px;background:#C9A227;display:inline-block}
-#vc-tab .vc-sep{width:1px;height:12px;background:rgba(20,33,61,.18)}
-#vc-tab .vc-item{color:#5a6478}
-#vc-tab .vc-caret{opacity:.5;font-size:9px;margin-left:-2px}
-#vc-tab b{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-variant-numeric:tabular-nums;color:#0F766E;margin-left:3px}
 
-#vc-dash{position:fixed;right:16px;z-index:100000;width:302px;max-width:calc(100vw - 24px);background:rgba(13,17,28,.96);color:#e6ecff;border:1px solid rgba(60,240,197,.35);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1.5 'Pretendard','Apple SD Gothic Neo',sans-serif;display:none;overflow:hidden}
-#vc-dash.on{display:block;animation:vcIn .18s ease-out}
-@keyframes vcIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#vc-dash .vc-head{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px;font-weight:800;color:#3cf0c5;font-size:13.5px}
-#vc-dash .vc-date{font-size:10.5px;font-weight:600;color:#8b949e}
-#vc-dash .vc-rows{transition:opacity .2s ease}
-#vc-dash .vc-row{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px;align-items:center;padding:7px 14px;text-decoration:none;color:inherit;border-top:1px solid rgba(230,236,255,.07)}
-#vc-dash .vc-row:hover{background:rgba(60,240,197,.08)}
-#vc-dash .vc-lab{font-weight:700;color:#e6ecff}
-#vc-dash .vc-bar{height:4px;border-radius:2px;background:rgba(230,236,255,.12);overflow:hidden}
-#vc-dash .vc-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#3cf0c5,#ffc94d);transition:width .4s ease}
-#vc-dash .vc-num{color:#8b949e;font-size:11.5px;white-space:nowrap}
-#vc-dash b{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;margin-left:2px}
-#vc-dash .vc-sum{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid rgba(230,236,255,.15);background:rgba(60,240,197,.08);font-weight:800;color:#3cf0c5}
-#vc-dash .vc-sum .vc-num{color:#aeb7c6}
-#vc-dash .vc-sum b{color:#3cf0c5}
-#vc-dash .vc-note{padding:6px 14px 10px;font-size:10px;color:#68727f;line-height:1.5}
-</style>
-<script>
-(function(){
-  var CFG={page:'index',label:'메인',ns:'tjlganza'};
-  var PAGES=[
-    ['index','메인','index.html'],
-    ['policy','정책','policy.html'],
-    ['salriki','살리기','salriki.html'],
-    ['teukgeom','특검','teukgeom.html']
-  ];
-  var d=new Date();
-  function pad(n){return (n<10?'0':'')+n;}
-  var ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
-  var ymdDot=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
-  var dayKey='v-'+CFG.page+'-'+ymd;
-  var totKey='v-'+CFG.page+'-total';
-  var api='https://abacus.jasoncameron.dev/';
-
-  /* --- tab DOM (click to open dashboard) --- */
-  var pill=document.createElement('div');
-  pill.id='vc-tab';
-  pill.title='클릭 → 4개 파일 조회수 대시보드 · 기준 '+ymdDot;
-  pill.innerHTML='<span class="vc-name">'+CFG.label+'</span><span class="vc-sep"></span>'
-    +'<span class="vc-item">오늘<b id="vc-today">-</b></span>'
-    +'<span class="vc-item">총<b id="vc-total">-</b></span>'
-    +'<span class="vc-caret">▼</span>';
-  var header=document.getElementById('site-header');
-  if(header){
-    header.appendChild(pill);
-    pill.style.cssText='position:absolute;top:calc(100% + 6px);right:16px;cursor:pointer;';
-  }else{
-    var inn=document.querySelector('nav .in')||document.querySelector('nav');
-    if(inn){
-      inn.appendChild(pill);
-      pill.style.cssText='flex:0 0 auto;margin-left:12px;display:inline-flex;cursor:pointer;';
-    }else{
-      document.body.appendChild(pill);
-      pill.style.cssText='position:fixed;top:10px;right:12px;z-index:9999;cursor:pointer;';
-    }
-  }
-
-  /* --- dashboard panel --- */
-  var panel=null, isOpen=false;
-  function fmt(n){try{return n.toLocaleString('ko-KR');}catch(e){return String(n);}}
-  function buildPanel(){
-    panel=document.createElement('div');
-    panel.id='vc-dash';
-    var rows='';
-    PAGES.forEach(function(p){
-      rows+='<a class="vc-row" href="'+p[2]+'">'
-        +'<span class="vc-lab">'+p[1]+'</span>'
-        +'<span class="vc-bar"><i data-b="'+p[0]+'"></i></span>'
-        +'<span class="vc-num">오늘<b data-t="'+p[0]+'">-</b></span>'
-        +'<span class="vc-num">총<b data-c="'+p[0]+'">-</b></span>'
-        +'</a>';
-    });
-    panel.innerHTML='<div class="vc-head"><span>📊 조회수 대시보드</span><span class="vc-date">'+ymdDot+' 기준</span></div>'
-      +'<div class="vc-rows" id="vc-rows">'+rows+'</div>'
-      +'<div class="vc-sum"><span>합계</span><span class="vc-num">오늘<b id="vc-sum-t">-</b></span><span class="vc-num">총<b id="vc-sum-c">-</b></span></div>'
-      +'<div class="vc-note">4개 파일 실시간 집계 · 행을 클릭하면 해당 파일로 이동</div>';
-    document.body.appendChild(panel);
-  }
-  function load(){
-    if(!panel)return;
-    var el=panel.querySelector('.vc-rows');
-    el.style.opacity='.45';
-    var st=0,sc=0,vals={};
-    Promise.all(PAGES.map(function(p){
-      return Promise.all([
-        fetch(api+'get/'+CFG.ns+'/v-'+p[0]+'-total').then(function(r){return r.json();}).catch(function(){return null;}),
-        fetch(api+'get/'+CFG.ns+'/v-'+p[0]+'-'+ymd).then(function(r){return r.json();}).catch(function(){return null;})
-      ]).then(function(rs){
-        var c=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:0;
-        var t=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:0;
-        vals[p[0]]=[t,c]; st+=t; sc+=c;
-      });
-    })).then(function(){
-      if(!panel||!isOpen)return;
-      PAGES.forEach(function(p){
-        panel.querySelector('[data-t="'+p[0]+'"]').textContent=fmt(vals[p[0]][0]);
-        panel.querySelector('[data-c="'+p[0]+'"]').textContent=fmt(vals[p[0]][1]);
-      });
-      var max=1;PAGES.forEach(function(p){max=Math.max(max,vals[p[0]][1]);});
-      PAGES.forEach(function(p){
-        panel.querySelector('[data-b="'+p[0]+'"]').style.width=Math.round(vals[p[0]][1]/max*100)+'%';
-      });
-      document.getElementById('vc-sum-t').textContent=fmt(st);
-      document.getElementById('vc-sum-c').textContent=fmt(sc);
-      el.style.opacity='1';
-    }).catch(function(){ if(el)el.style.opacity='1'; });
-  }
-  function place(){
-    var r=pill.getBoundingClientRect();
-    var top=r.bottom+8;
-    var maxTop=window.innerHeight-320;
-    if(maxTop<10)maxTop=10;
-    if(top>maxTop)top=maxTop;
-    panel.style.top=top+'px';
-    var right=window.innerWidth-r.right;
-    panel.style.right=(right<10?10:right)+'px';
-  }
-  function outside(e){
-    if(panel&&isOpen&&!panel.contains(e.target)&&!pill.contains(e.target))toggle();
-  }
-  function toggle(){
-    if(!panel)buildPanel();
-    isOpen=!isOpen;
-    if(isOpen){
-      place();
-      panel.classList.add('on');
-      load();
-      setTimeout(function(){document.addEventListener('click',outside,false);},0);
-    }else{
-      panel.classList.remove('on');
-      document.removeEventListener('click',outside,false);
-    }
-  }
-  pill.addEventListener('click',function(e){e.stopPropagation();toggle();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)toggle();});
-  window.addEventListener('resize',function(){if(isOpen)place();});
-
-  /* --- local mirror (fallback + instant paint) --- */
-  var L=window.localStorage,S=window.sessionStorage;
-  function sget(s,k){try{return s.getItem(k);}catch(e){return null;}}
-  function sset(s,k,v){try{s.setItem(k,v);}catch(e){}}
-  var lt=parseInt(sget(L,'vc-'+CFG.page+'-total'),10)||0;
-  var ld=0;
-  if(sget(L,'vc-'+CFG.page+'-day')===ymd){ld=parseInt(sget(L,'vc-'+CFG.page+'-today'),10)||0;}
-  var te=document.getElementById('vc-total'), de=document.getElementById('vc-today');
-  function paint(t,tod){if(te)te.textContent=fmt(t);if(de)de.textContent=fmt(tod);}
-  paint(lt,ld);
-
-  /* --- server counters (count once per browser session) --- */
-  var already=(sget(S,'vc-counted-'+CFG.page)==='1');
-  function req(path){
-    return fetch(api+path,{mode:'cors'}).then(function(r){return r.json();});
-  }
-  var p1=req((already?'get/':'hit/')+CFG.ns+'/'+totKey);
-  var p2=req((already?'get/':'hit/')+CFG.ns+'/'+dayKey);
-  Promise.all([p1,p2]).then(function(rs){
-    var t=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:null;
-    var dd=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:null;
-    if(t!==null){sset(L,'vc-'+CFG.page+'-total',String(t));paint(t,(dd!==null?dd:ld));}
-    if(dd!==null){sset(L,'vc-'+CFG.page+'-today',String(dd));sset(L,'vc-'+CFG.page+'-day',ymd);paint((t!==null?t:lt),dd);}
-  }).catch(function(){
-    if(!already){lt+=1;ld+=1;}
-    sset(L,'vc-'+CFG.page+'-total',String(lt));
-    sset(L,'vc-'+CFG.page+'-today',String(ld));
-    sset(L,'vc-'+CFG.page+'-day',ymd);
-    paint(lt,ld);
-  });
-  if(!already){sset(S,'vc-counted-'+CFG.page,'1');}
-
-  /* debug/preview hook: open dashboard with #vc-dash */
-  if(window.location.hash==='#vc-dash'){setTimeout(toggle,700);}
-})();
-</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 
@@ -3656,4 +3493,178 @@ body.admin-mode{background:#F5F7FA}
 /* 작은 탭 줄: 좁은 화면에서 잘리지 않고 자동 줄바꿈 */
 .st-row{flex-wrap:wrap;overflow-x:visible;row-gap:4px}
 </style>
+<!-- bigtab-views:start -->
+<style id="btvc-css">
+#btvc{position:fixed;right:14px;bottom:76px;z-index:9998;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.96);color:#14213D;border:1px solid rgba(15,118,110,.35);box-shadow:0 3px 14px rgba(20,33,61,.16);cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;backdrop-filter:blur(6px)}
+#btvc:hover{box-shadow:0 5px 18px rgba(20,33,61,.22)}
+#btvc .nm{color:#0F766E;font-weight:800}
+#btvc .nm::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#C9A227;margin-right:5px;vertical-align:1px}
+#btvc i{font-style:normal;color:#6B7A90;font-weight:600;margin-left:2px}
+#btvc b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#0F766E;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc .cv{color:#9aa6b8;font-size:9px}
+#btvc-d{position:fixed;right:14px;bottom:118px;z-index:100000;width:310px;max-width:calc(100vw - 24px);background:rgba(13,17,28,.97);color:#e6ecff;border:1px solid rgba(60,240,197,.35);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.5);font:500 13px/1.5 Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;display:none;overflow:hidden}
+#btvc-d.on{display:block}
+#btvc-d .h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px;font-weight:800;color:#3cf0c5;font-size:13.5px}
+#btvc-d .dt{font-size:10.5px;color:#8b949e;font-weight:600}
+#btvc-d a.r{display:grid;grid-template-columns:1fr 58px auto auto;gap:8px;align-items:center;padding:8px 14px;text-decoration:none;color:inherit;border-top:1px solid rgba(230,236,255,.07)}
+#btvc-d a.r:hover{background:rgba(60,240,197,.08)}
+#btvc-d .lb{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btvc-d .lb em{font-style:normal;font-size:9.5px;font-weight:800;color:#06121a;background:#3cf0c5;border-radius:999px;padding:1px 6px;margin-left:5px}
+#btvc-d .bar{height:5px;border-radius:3px;background:rgba(230,236,255,.12);overflow:hidden}
+#btvc-d .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cf0c5,#ffc94d);transition:width .4s ease}
+#btvc-d .nu{color:#8b949e;font-size:11px;white-space:nowrap}
+#btvc-d b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#fff;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc-d .s{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid rgba(230,236,255,.15);background:rgba(60,240,197,.08);font-weight:800;color:#3cf0c5}
+#btvc-d .s b{color:#3cf0c5}
+#btvc-d .n{padding:6px 14px 10px;font-size:10px;color:#68727f;line-height:1.5}
+@media(max-width:640px){#btvc{bottom:70px;right:10px;font-size:11.5px;padding:7px 10px}#btvc-d{bottom:112px}}
+</style>
+<script id="btvc-js">
+(function(){
+  var GROUP='land';
+  var TABS=[['land','토지 Land','index.html'],['liberty','자유 Liberty','liberty.html'],['salriki','대한민국 살리기','salriki.html'],['jozak','조작기소 특검','jojakkiso_teukgeom_factsheet.html'],['reset','실질적 국회 해산','assembly-reset.html'],['watch','주권자 감시','dossier-index.html']];
+  var NS='tjlganza', API='https://abacus.jasoncameron.dev/';
+  var OLD={'land':['index','policy'],'salriki':['salriki'],'jozak':['teukgeom']};
+  var d=new Date(), pad=function(n){return (n<10?'0':'')+n;};
+  var ymd=''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  var ymdDot=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+  var self=null; TABS.forEach(function(t){ if(t[0]===GROUP) self=t; });
+  function fmt(n){ try{ return Number(n).toLocaleString('ko-KR'); }catch(e){ return String(n); } }
+  if(!document.body) return;
+  var pill=document.createElement('div');
+  pill.id='btvc';
+  pill.title='클릭 → 큰 탭 6개 조회수 대시보드 · 기준 '+ymdDot;
+  pill.innerHTML='<span class="nm">'+(self?self[1]:'토지 Land')+'</span><i>오늘</i><b id="btvc-t">-</b><i>총</i><b id="btvc-c">-</b><span class="cv">▼</span>';
+  document.body.appendChild(pill);
+  var dash=document.createElement('div'); dash.id='btvc-d';
+  var rows='';
+  TABS.forEach(function(t){
+    var mine=(t[0]===GROUP)?'<em>현재</em>':'';
+    rows+='<a class="r" href="'+t[2]+'"><span class="lb">'+t[1]+mine+'</span>'
+      +'<span class="bar"><i data-b="'+t[0]+'"></i></span>'
+      +'<span class="nu">오늘<b data-t="'+t[0]+'">-</b></span>'
+      +'<span class="nu">총<b data-c="'+t[0]+'">-</b></span></a>';
+  });
+  dash.innerHTML='<div class="h"><span>📊 큰 탭 조회수</span><span class="dt">'+ymdDot+' 기준</span></div>'
+    +'<div id="btvc-rows">'+rows+'</div>'
+    +'<div class="s"><span>합계</span><span class="nu">오늘<b id="btvc-st">-</b></span><span class="nu">총<b id="btvc-sc">-</b></span></div>'
+    +'<div class="n">큰 탭 6개 실시간 집계 · 행을 누르면 해당 탭으로 이동</div>';
+  document.body.appendChild(dash);
+  /* 옛 페이지 카운터 승계: 옛 총합 - 새 총합 차액만 1회 보충 */
+  function migrate(){
+    var map=OLD[GROUP]; if(!map) return;
+    var guard='btvc-mig-'+GROUP+'-'+ymd;
+    try{ if(localStorage.getItem(guard)==='1') return; }catch(e){}
+    Promise.all(map.map(function(p){
+      return get('get/'+NS+'/v-'+p+'-total').then(function(r){ return (r&&typeof r.value==='number')?r.value:0; }).catch(function(){ return 0; });
+    })).then(function(arr){
+      var oldT=0; arr.forEach(function(v){ oldT+=v; });
+      if(!oldT){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+      return get('get/'+NS+'/b-'+GROUP+'-total').then(function(r){
+        var cur=(r&&typeof r.value==='number')?r.value:0;
+        var add=oldT-cur;
+        if(add<=0){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+        function done(v)/*btvc-v2*/{ lt=v; paint(lday,v); try{ localStorage.setItem('btvc-'+GROUP+'-total',String(v)); localStorage.setItem(guard,'1'); }catch(e){} }
+        function settle(v,left,rounds){
+          if(left>0 && rounds<300){ return get('hit/'+NS+'/b-'+GROUP+'-total').then(function(){ return settle(v+1,left-1,rounds+1); }).catch(function(){ done(v); }); }
+          done(v);
+        }
+        return get('hit/'+NS+'/b-'+GROUP+'-total/'+add).then(function(rr){
+          var v=(rr&&typeof rr.value==='number')?rr.value:(cur+add);
+          if(v>=cur+add){ done(v); return; }
+          return settle(v,cur+add-v,0);
+        }).catch(function(){ return settle(cur,add,0); });
+      });
+    }).catch(function(){});
+  }
+  var open=false;
+  function get(p){ return fetch(API+p,{mode:'cors'}).then(function(r){ return r.json(); }); }
+  function paint(t,c){ var a=document.getElementById('btvc-t'), b=document.getElementById('btvc-c'); if(a)a.textContent=fmt(t); if(b)b.textContent=fmt(c); }
+  var lt=0, lday=0;
+  try{ lt=parseInt(localStorage.getItem('btvc-'+GROUP+'-total'),10)||0; if(localStorage.getItem('btvc-'+GROUP+'-day')===ymd) lday=parseInt(localStorage.getItem('btvc-'+GROUP+'-today'),10)||0; }catch(e){}
+  paint(lday,lt);
+  var counted=false; try{ counted=sessionStorage.getItem('btvc-counted-'+GROUP)==='1'; }catch(e){}
+  Promise.all([ get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-total'), get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-'+ymd) ])
+    .then(function(rs){
+      var t=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:null;
+      var dd=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:null;
+      if(t!==null){ lt=t; try{ localStorage.setItem('btvc-'+GROUP+'-total',String(t)); }catch(e){} }
+      if(dd!==null){ lday=dd; try{ localStorage.setItem('btvc-'+GROUP+'-today',String(dd)); localStorage.setItem('btvc-'+GROUP+'-day',ymd); }catch(e){} }
+      paint(lday,lt);
+    }).catch(function(){ if(!counted){ lt+=1; lday+=1; paint(lday,lt); } });
+  try{ sessionStorage.setItem('btvc-counted-'+GROUP,'1'); }catch(e){}
+  function load(){
+    var box=document.getElementById('btvc-rows'); if(box) box.style.opacity='.45';
+    var st=0, sc=0, vals={};
+    Promise.all(TABS.map(function(t){
+      return Promise.all([
+        get('get/'+NS+'/b-'+t[0]+'-total').catch(function(){return null;}),
+        get('get/'+NS+'/b-'+t[0]+'-'+ymd).catch(function(){return null;})
+      ]).then(function(rs){
+        var c=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:0;
+        var td=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:0;
+        vals[t[0]]=[td,c]; st+=td; sc+=c;
+      });
+    })).then(function(){
+      if(!open) return;
+      TABS.forEach(function(t){
+        var a=dash.querySelector('[data-t="'+t[0]+'"]'), b=dash.querySelector('[data-c="'+t[0]+'"]');
+        if(a)a.textContent=fmt(vals[t[0]][0]); if(b)b.textContent=fmt(vals[t[0]][1]);
+      });
+      var max=1; TABS.forEach(function(t){ max=Math.max(max,vals[t[0]][1]); });
+      TABS.forEach(function(t){ var bar=dash.querySelector('[data-b="'+t[0]+'"]'); if(bar) bar.style.width=Math.round(vals[t[0]][1]/max*100)+'%'; });
+      var a1=document.getElementById('btvc-st'), a2=document.getElementById('btvc-sc');
+      if(a1)a1.textContent=fmt(st); if(a2)a2.textContent=fmt(sc);
+      if(box) box.style.opacity='1';
+    }).catch(function(){ if(box) box.style.opacity='1'; });
+  }
+  function toggle(e){ if(e&&e.stopPropagation) e.stopPropagation(); open=!open; dash.classList.toggle('on',open); if(open) load(); }
+  pill.addEventListener('click',toggle);
+  document.addEventListener('click',function(e){ if(open&&!dash.contains(e.target)&&!pill.contains(e.target)) toggle(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) toggle(); });
+  setTimeout(migrate,600);
+})();
+</script>
+<!-- bigtab-views:end -->
+
+<script id="home-dock-fix">
+(function(){
+  function isHome(){
+    var p=(location.pathname||'').split('/').pop().toLowerCase();
+    var h=(location.hash||'').toLowerCase();
+    if(p && p!=='index.html') return false;
+    return h.indexOf('salriki')<0 && h.indexOf('liberty')<0 && h.indexOf('policy')<0
+        && h.indexOf('jojakkiso')<0 && h.indexOf('dossier')<0 && h.indexOf('assembly')<0;
+  }
+  var last=0;
+  function fix(){
+    if(!isHome()) return;
+    var d=document.getElementById('site-dock'); if(!d) return;
+    var as=[].slice.call(d.querySelectorAll('a')); if(as.length<2) return;
+    var land=null,i;
+    for(i=0;i<as.length;i++){ if((as[i].textContent||'').replace(/\s+/g,'').indexOf('토지')===0){ land=as[i]; break; } }
+    if(!land) land=as[0];
+    var changed=false;
+    as.forEach(function(a){ if(a!==land && a.classList.contains('cur')){ a.classList.remove('cur'); changed=true; } });
+    if(!land.classList.contains('cur')){ land.classList.add('cur'); changed=true; }
+    var pill=d.querySelector('.sd-pill');
+    if(pill && (changed || !pill.style.width)){
+      pill.style.left=land.offsetLeft+'px';
+      pill.style.width=land.offsetWidth+'px';
+    }
+  }
+  function tick(){ var n=Date.now(); if(n-last<120) return; last=n; fix(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
+  window.addEventListener('hashchange',tick);
+  window.addEventListener('resize',tick);
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('load',function(){ setTimeout(tick,80); });
+  setTimeout(tick,250); setTimeout(tick,900); setTimeout(tick,1800);
+  var d=document.getElementById('site-dock');
+  if(d && window.MutationObserver){
+    new MutationObserver(function(){ tick(); }).observe(d,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+  }
+  setInterval(tick,1200);
+})();
+</script>
 </body></html>

@@ -799,5 +799,139 @@ setInterval(load, 60000);
 </script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#menu-toggle');if(!b)return;var mm=document.getElementById('mobile-menu');if(mm)mm.classList.toggle('open');});</script>
 
+<!-- bigtab-views:start -->
+<style id="btvc-css">
+#btvc{position:fixed;right:14px;bottom:76px;z-index:9998;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.96);color:#14213D;border:1px solid rgba(15,118,110,.35);box-shadow:0 3px 14px rgba(20,33,61,.16);cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;backdrop-filter:blur(6px)}
+#btvc:hover{box-shadow:0 5px 18px rgba(20,33,61,.22)}
+#btvc .nm{color:#0F766E;font-weight:800}
+#btvc .nm::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#C9A227;margin-right:5px;vertical-align:1px}
+#btvc i{font-style:normal;color:#6B7A90;font-weight:600;margin-left:2px}
+#btvc b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#0F766E;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc .cv{color:#9aa6b8;font-size:9px}
+#btvc-d{position:fixed;right:14px;bottom:118px;z-index:100000;width:310px;max-width:calc(100vw - 24px);background:rgba(13,17,28,.97);color:#e6ecff;border:1px solid rgba(60,240,197,.35);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.5);font:500 13px/1.5 Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;display:none;overflow:hidden}
+#btvc-d.on{display:block}
+#btvc-d .h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px;font-weight:800;color:#3cf0c5;font-size:13.5px}
+#btvc-d .dt{font-size:10.5px;color:#8b949e;font-weight:600}
+#btvc-d a.r{display:grid;grid-template-columns:1fr 58px auto auto;gap:8px;align-items:center;padding:8px 14px;text-decoration:none;color:inherit;border-top:1px solid rgba(230,236,255,.07)}
+#btvc-d a.r:hover{background:rgba(60,240,197,.08)}
+#btvc-d .lb{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btvc-d .lb em{font-style:normal;font-size:9.5px;font-weight:800;color:#06121a;background:#3cf0c5;border-radius:999px;padding:1px 6px;margin-left:5px}
+#btvc-d .bar{height:5px;border-radius:3px;background:rgba(230,236,255,.12);overflow:hidden}
+#btvc-d .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cf0c5,#ffc94d);transition:width .4s ease}
+#btvc-d .nu{color:#8b949e;font-size:11px;white-space:nowrap}
+#btvc-d b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#fff;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc-d .s{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid rgba(230,236,255,.15);background:rgba(60,240,197,.08);font-weight:800;color:#3cf0c5}
+#btvc-d .s b{color:#3cf0c5}
+#btvc-d .n{padding:6px 14px 10px;font-size:10px;color:#68727f;line-height:1.5}
+@media(max-width:640px){#btvc{bottom:70px;right:10px;font-size:11.5px;padding:7px 10px}#btvc-d{bottom:112px}}
+</style>
+<script id="btvc-js">
+(function(){
+  var GROUP='liberty';
+  var TABS=[['land','토지 Land','index.html'],['liberty','자유 Liberty','liberty.html'],['salriki','대한민국 살리기','salriki.html'],['jozak','조작기소 특검','jojakkiso_teukgeom_factsheet.html'],['reset','실질적 국회 해산','assembly-reset.html'],['watch','주권자 감시','dossier-index.html']];
+  var NS='tjlganza', API='https://abacus.jasoncameron.dev/';
+  var OLD={'land':['index','policy'],'salriki':['salriki'],'jozak':['teukgeom']};
+  var d=new Date(), pad=function(n){return (n<10?'0':'')+n;};
+  var ymd=''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  var ymdDot=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+  var self=null; TABS.forEach(function(t){ if(t[0]===GROUP) self=t; });
+  function fmt(n){ try{ return Number(n).toLocaleString('ko-KR'); }catch(e){ return String(n); } }
+  if(!document.body) return;
+  var pill=document.createElement('div');
+  pill.id='btvc';
+  pill.title='클릭 → 큰 탭 6개 조회수 대시보드 · 기준 '+ymdDot;
+  pill.innerHTML='<span class="nm">'+(self?self[1]:'토지 Land')+'</span><i>오늘</i><b id="btvc-t">-</b><i>총</i><b id="btvc-c">-</b><span class="cv">▼</span>';
+  document.body.appendChild(pill);
+  var dash=document.createElement('div'); dash.id='btvc-d';
+  var rows='';
+  TABS.forEach(function(t){
+    var mine=(t[0]===GROUP)?'<em>현재</em>':'';
+    rows+='<a class="r" href="'+t[2]+'"><span class="lb">'+t[1]+mine+'</span>'
+      +'<span class="bar"><i data-b="'+t[0]+'"></i></span>'
+      +'<span class="nu">오늘<b data-t="'+t[0]+'">-</b></span>'
+      +'<span class="nu">총<b data-c="'+t[0]+'">-</b></span></a>';
+  });
+  dash.innerHTML='<div class="h"><span>📊 큰 탭 조회수</span><span class="dt">'+ymdDot+' 기준</span></div>'
+    +'<div id="btvc-rows">'+rows+'</div>'
+    +'<div class="s"><span>합계</span><span class="nu">오늘<b id="btvc-st">-</b></span><span class="nu">총<b id="btvc-sc">-</b></span></div>'
+    +'<div class="n">큰 탭 6개 실시간 집계 · 행을 누르면 해당 탭으로 이동</div>';
+  document.body.appendChild(dash);
+  /* 옛 페이지 카운터 승계: 옛 총합 - 새 총합 차액만 1회 보충 */
+  function migrate(){
+    var map=OLD[GROUP]; if(!map) return;
+    var guard='btvc-mig-'+GROUP+'-'+ymd;
+    try{ if(localStorage.getItem(guard)==='1') return; }catch(e){}
+    Promise.all(map.map(function(p){
+      return get('get/'+NS+'/v-'+p+'-total').then(function(r){ return (r&&typeof r.value==='number')?r.value:0; }).catch(function(){ return 0; });
+    })).then(function(arr){
+      var oldT=0; arr.forEach(function(v){ oldT+=v; });
+      if(!oldT){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+      return get('get/'+NS+'/b-'+GROUP+'-total').then(function(r){
+        var cur=(r&&typeof r.value==='number')?r.value:0;
+        var add=oldT-cur;
+        if(add<=0){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+        function done(v)/*btvc-v2*/{ lt=v; paint(lday,v); try{ localStorage.setItem('btvc-'+GROUP+'-total',String(v)); localStorage.setItem(guard,'1'); }catch(e){} }
+        function settle(v,left,rounds){
+          if(left>0 && rounds<300){ return get('hit/'+NS+'/b-'+GROUP+'-total').then(function(){ return settle(v+1,left-1,rounds+1); }).catch(function(){ done(v); }); }
+          done(v);
+        }
+        return get('hit/'+NS+'/b-'+GROUP+'-total/'+add).then(function(rr){
+          var v=(rr&&typeof rr.value==='number')?rr.value:(cur+add);
+          if(v>=cur+add){ done(v); return; }
+          return settle(v,cur+add-v,0);
+        }).catch(function(){ return settle(cur,add,0); });
+      });
+    }).catch(function(){});
+  }
+  var open=false;
+  function get(p){ return fetch(API+p,{mode:'cors'}).then(function(r){ return r.json(); }); }
+  function paint(t,c){ var a=document.getElementById('btvc-t'), b=document.getElementById('btvc-c'); if(a)a.textContent=fmt(t); if(b)b.textContent=fmt(c); }
+  var lt=0, lday=0;
+  try{ lt=parseInt(localStorage.getItem('btvc-'+GROUP+'-total'),10)||0; if(localStorage.getItem('btvc-'+GROUP+'-day')===ymd) lday=parseInt(localStorage.getItem('btvc-'+GROUP+'-today'),10)||0; }catch(e){}
+  paint(lday,lt);
+  var counted=false; try{ counted=sessionStorage.getItem('btvc-counted-'+GROUP)==='1'; }catch(e){}
+  Promise.all([ get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-total'), get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-'+ymd) ])
+    .then(function(rs){
+      var t=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:null;
+      var dd=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:null;
+      if(t!==null){ lt=t; try{ localStorage.setItem('btvc-'+GROUP+'-total',String(t)); }catch(e){} }
+      if(dd!==null){ lday=dd; try{ localStorage.setItem('btvc-'+GROUP+'-today',String(dd)); localStorage.setItem('btvc-'+GROUP+'-day',ymd); }catch(e){} }
+      paint(lday,lt);
+    }).catch(function(){ if(!counted){ lt+=1; lday+=1; paint(lday,lt); } });
+  try{ sessionStorage.setItem('btvc-counted-'+GROUP,'1'); }catch(e){}
+  function load(){
+    var box=document.getElementById('btvc-rows'); if(box) box.style.opacity='.45';
+    var st=0, sc=0, vals={};
+    Promise.all(TABS.map(function(t){
+      return Promise.all([
+        get('get/'+NS+'/b-'+t[0]+'-total').catch(function(){return null;}),
+        get('get/'+NS+'/b-'+t[0]+'-'+ymd).catch(function(){return null;})
+      ]).then(function(rs){
+        var c=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:0;
+        var td=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:0;
+        vals[t[0]]=[td,c]; st+=td; sc+=c;
+      });
+    })).then(function(){
+      if(!open) return;
+      TABS.forEach(function(t){
+        var a=dash.querySelector('[data-t="'+t[0]+'"]'), b=dash.querySelector('[data-c="'+t[0]+'"]');
+        if(a)a.textContent=fmt(vals[t[0]][0]); if(b)b.textContent=fmt(vals[t[0]][1]);
+      });
+      var max=1; TABS.forEach(function(t){ max=Math.max(max,vals[t[0]][1]); });
+      TABS.forEach(function(t){ var bar=dash.querySelector('[data-b="'+t[0]+'"]'); if(bar) bar.style.width=Math.round(vals[t[0]][1]/max*100)+'%'; });
+      var a1=document.getElementById('btvc-st'), a2=document.getElementById('btvc-sc');
+      if(a1)a1.textContent=fmt(st); if(a2)a2.textContent=fmt(sc);
+      if(box) box.style.opacity='1';
+    }).catch(function(){ if(box) box.style.opacity='1'; });
+  }
+  function toggle(e){ if(e&&e.stopPropagation) e.stopPropagation(); open=!open; dash.classList.toggle('on',open); if(open) load(); }
+  pill.addEventListener('click',toggle);
+  document.addEventListener('click',function(e){ if(open&&!dash.contains(e.target)&&!pill.contains(e.target)) toggle(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) toggle(); });
+  setTimeout(migrate,600);
+})();
+</script>
+<!-- bigtab-views:end -->
+
 </body>
 </html>
