@@ -1,0 +1,140 @@
+<p><b>정보공개청구</b> — 사건 처리 기록, 배당 기준, 기각 사유 목록.</p>
+<p><b>국민감사청구</b> — 감사원에 사건 처리 적정성 감사 청구.</p>
+</div></details>
+
+</section>
+
+<section id="demands">
+<h2>📌 22대 요구안</h2>
+<p class="sub">확인된 쟁점에서 도출한 정책 제안입니다. 11.30 트래커 42건을 다시 읽고 6개를 추가했습니다. 확정된 법적 결론이 아닙니다.</p>
+<div class="grid">
+<div class="card"><span class="dnum">1</span><h3>군 경계 지침 공개</h3><p>지침 변경·보고 체계와 감사 후속 조치 공개</p></div>
+<div class="card"><span class="dnum">2</span><h3>DMZ 사고</h3><p>독립적 원인 조사와 장병 치료·재활·보상 강화</p></div>
+<div class="card"><span class="dnum">3</span><h3>대북지원 전 구간 공개</h3><p>편성·승인·집행·전달·평가까지 공개</p></div>
+<div class="card"><span class="dnum">4</span><h3>금융·사이버 대응</h3><p>사고 대응과 수사기관 간 책임·인계 체계 검증</p></div>
+<div class="card"><span class="dnum">5</span><h3>지원사업 정리</h3><p>대규모 지원사업의 중복·성과·종료 기준 공개</p></div>
+<div class="card"><span class="dnum">6</span><h3>국채 구분 공시</h3><p>총발행·순증·이자·전망 위험의 구분 공시</p></div>
+<div class="card"><span class="dnum">7</span><h3>미래대응기금 통제</h3><p>선정 기준·중복 방지·국회 통제 명문화</p></div>
+<div class="card"><span class="dnum">8</span><h3>특검 예산 검증</h3><p>수사기관 예산의 일관된 사후 검증</p></div>
+<div class="card"><span class="dnum">9</span><h3>선거관리 기록</h3><p>통계 수정·투표함 인계·사고 기록의 감사 가능성 강화</p></div>
+<div class="card"><span class="dnum">10</span><h3>독립성·이해충돌</h3><p>선관위·사법기관 독립성 유지, 이해충돌·겸직 문제 개선</p></div>
+<div class="card"><span class="dnum">11</span><h3>개혁 효과 점검</h3><p>수사·기소 체계와 사법개혁의 실제 효과·권리침해 점검</p></div>
+<div class="card"><span class="dnum">12</span><h3>국회가 쓰는 비용 정리</h3><p>낭비성 경비·불명확 특활비는 줄이고 독립적 분석 기능은 보호</p></div>
+<div class="card"><span class="dnum">13</span><h3>표현의 자유 사후검증</h3><p>대북전단 금지 조항의 과잉금지 심사·일몰·재검토 조항 명문화</p></div>
+<div class="card"><span class="dnum">14</span><h3>공석·권한 대시보드</h3><p>지휘부 공석 일수·직무대행 현황·권한 이관 일정 공개</p></div>
+<div class="card"><span class="dnum">15</span><h3>교부금·미래세대 재정</h3><p>교부금 연동 개편의 목적·대체 재원·성과·승계 조항 공개</p></div>
+<div class="card"><span class="dnum">16</span><h3>공익신고 보호</h3><p>내부 제보 통로·신변 보호·보복 금지 — 신상 털기의 정반대 설계</p></div>
+
+<div class="card"><span class="dnum">17</span><h3>선관위 수사 지휘계통 공개</h3><p>직원 구속영장·신병확보 단계에서 기관 차원의 지시가 있었는지 결재선·지시 기록 공개</p></div>
+<div class="card"><span class="dnum">18</span><h3>투표록 원본·로그 보존</h3><p>위·변조 단서 확인 시 원본 파일·수정 이력·접속 로그를 즉시 보전하고 독립 검증단에 제공</p></div>
+<div class="card"><span class="dnum">19</span><h3>감정 의뢰 전수 공개</h3><p>국과수·공소청 700여 장 의뢰 목록과 선별 기준·회신 결과 공개</p></div>
+<div class="card"><span class="dnum">20</span><h3>예산 증액 근거 공개</h3><p>2027 예산 820.9조(+12.8%) 부처별 증액 사업의 산출근거·성과지표를 12.2 본심사 전 제출</p></div>
+<div class="card"><span class="dnum">21</span><h3>항소·공소 지휘 기록</h3><p>대장동 항소 포기·공소취소 지휘의 결재 기록과 법리 검토 문서 공개</p></div>
+<div class="card"><span class="dnum">22</span><h3>계수기·조달 전수 점검</h3><p>10년 수의계약 175억의 계약·납품·검수 기록 전수 공개와 이해충돌 점검</p></div>
+</div>
+<div class="note" style="margin-top:18px">🏁 <b>22대 요구안 · 1호 국민동의청원 후보</b> — ① 선관위 외부 감사의 제도화 또는 ② 미래대응기금 주요 항목 변경의 국회 통제. 경찰·중수청 민주적 통제는 진보 시민단체도 이미 말하는 지점이라 <b>진영 공통 의제 2호</b>가 맞습니다.</div>
+</section>
+
+<section id="sentences">
+<h2>🖋 문장 레드라인 — 이렇게 쓰면 캠페인이 진다</h2>
+<p class="sub">사실은 같아도 문장이 다르면 신뢰가 갈립니다. 왼쪽은 쓰지 않고, 오른쪽으로 씁니다.</p>
+<table>
+<tr><th>쓰지 마세요 ✗</th><th>이렇게 쓰세요 ✓</th></tr>
+<tr><td class="bad">“6·3은 부정선거”</td><td class="good">선거관리 부실은 확정, 조직적 조작은 미확정 — 기록 보존과 감사 가능성을 요구</td></tr>
+<tr><td class="bad">“검찰청을 없애서 은행이 털렸다”</td><td class="good">재배치 공백기에 금융범죄 대응 주체가 누구인지, 인계 체계가 작동하는지 검증</td></tr>
+<tr><td class="bad">“빈총은 고의 무장해제”</td><td class="good">최전방 삽탄 원칙이 문서로 안 지켜졌고, 상급부대는 몰랐다 하고, 책임은 묻지 않았다</td></tr>
+<tr><td class="bad">지뢰 매설 위치·부대 배치·교전 지침 전문</td><td class="good">책임·예산·규정·징계 범위만 청구 (작전 세부는 캠페인이 지킨다)</td></tr>
+<tr><td class="bad">해킹 재현·취약점 이용법·공격자 인프라</td><td class="good">피해자 권리와 기관 책임만 — 유출 통지, 구제 절차, 인계 체계</td></tr>
+<tr><td class="bad">법관·검사·선관위 직원·장병 가족 신상</td><td class="good">제도·기록·통계로 압박 (사람이 아니라 시스템을 겨눈다)</td></tr>
+<tr><td class="bad">“대통령 주민소환”, “국회의원 소환”</td><td class="good">주민소환은 지방 공직자까지 — 헌법에 없는 권리를 만들어내는 버튼은 만들지 않는다</td></tr>
+<tr><td class="bad">출처 없는 예산 숫자 (특히 특검비)</td><td class="good">출처 URL + 상태 배지 + “청구 중” 빈 칸 (빈 칸이 신뢰다)</td></tr>
+<tr><td class="bad">“선관위 특검은 정치 보복”</td><td class="good">수사 대상·기한·연장 사유·영장 청구 내역을 문서로 공개 — 보복인지는 기록이 말한다</td></tr>
+<tr><td class="bad">“계수기 업체가 여당과 연결됐다” (미확인 단정)</td><td class="good">계약 상대·금액·납품·검수 기록을 요구 — 이해충돌은 조달 기록으로 확인한다</td></tr>
+<tr><td class="bad">“국과수 감정은 조작됐다”</td><td class="good">감정 의뢰 700여 장의 선별 기준과 회신 결과 공개를 요청한다</td></tr>
+<tr><td class="bad">“항소 포기 = 유죄 인정”</td><td class="good">항소 포기·공소취소는 절차상 결정 — 지휘 기록과 법리 검토 문서를 요구한다</td></tr>
+<tr><td class="bad">“예산 +12.8%는 낭비”</td><td class="good">부처별 증액 사업의 산출근거·성과지표·집행 실적을 12.2 본심사 전에 요구한다</td></tr>
+<tr><td class="bad">“투표록이 고쳐졌으니 대선 무효”</td><td class="good">수정 이력·접속 로그·원본 보존 여부를 확인하고, 무효 여부는 절차로 판단한다</td></tr>
+</table>
+
+</section>
+
+<section id="line">
+<h2>🚫 넘지 말아야 할 선</h2>
+<p class="sub">헌법을 지키려는 운동이 헌법을 부수면, 이기는 쪽은 없습니다.</p>
+<div class="grid">
+<div class="card red"><h3>국가기관 점거·폭력</h3><p>투표·개표소·법원 점거, 폭력 선동</p></div>
+<div class="card red"><h3>공직자 신상 털기</h3><p>법관·검사·경찰·선관위 직원과 가족 협박</p></div>
+<div class="card red"><h3>미검증 정보 단정</h3><p>출처 불명 자료를 사실처럼 유포</p></div>
+<div class="card red"><h3>군·경 정치 개입 요구</h3><p>판결 불복을 폭력으로 연결</p></div>
+<div class="card red"><h3>‘반국민’ 낙인</h3><p>상대 진영 전체를 적으로 규정</p></div>
+</div>
+</section>
+
+<section id="promise">
+<h2>🤝 우리의 참여 약속</h2>
+<p class="sub">캠페인 스스로 지킬 10가지입니다. 위반을 발견하면 누구나 지적해 주세요.</p>
+<div class="grid">
+<div class="pcard"><b>01</b><span>확인되지 않은 일을 확정 사실처럼 말하지 않습니다</span></div>
+<div class="pcard"><b>02</b><span>정부와 기관의 설명도 함께 확인합니다</span></div>
+<div class="pcard"><b>03</b><span>선거관리 부실과 선거조작을 구분합니다</span></div>
+<div class="pcard"><b>04</b><span>정책 반대와 위법 입증을 구분합니다</span></div>
+<div class="pcard"><b>05</b><span>폭력·협박·신상털기를 하지 않습니다</span></div>
+<div class="pcard"><b>06</b><span>군사기밀과 개인정보를 보호합니다</span></div>
+<div class="pcard"><b>07</b><span>청원·신고·소송의 자격과 기한을 지킵니다</span></div>
+<div class="pcard"><b>08</b><span>제보는 비공개 접수·검증 후 공개합니다</span></div>
+<div class="pcard"><b>09</b><span>우리의 오류도 공개합니다</span></div>
+<div class="pcard"><b>10</b><span>세금 거부·점거·허위 고발·무단 해킹은 행동 목록에 넣지 않습니다</span></div>
+</div>
+</section>
+
+<section id="pledge">
+<h2>✅ 시민 자격으로 도장 깨기</h2>
+<p class="sub">체크는 이 브라우저에만 저장됩니다. 14개, 하나씩 깨 보세요.</p>
+<div class="bar"><i id="prog"></i></div><p id="ptxt" class="sub">0 / 14 완료</p>
+<div class="chk" id="chk">
+<label><input type="checkbox">내 명의도용 방지·여신거래 안심차단 설정하기</label>
+<label><input type="checkbox">관심 이슈 하나를 골라 공식 문서(판결문·예산서) 직접 읽기</label>
+<label><input type="checkbox">정보공개청구 1건 제출하기 (위 서식 활용)</label>
+<label><input type="checkbox">국민동의청원 1건 동의 또는 발의하기</label>
+<label><input type="checkbox">기금법(국회 심사)·중수청 시행령에 의견 1건 제출하기</label>
+<label><input type="checkbox">지역구 국회의원에게 예산 감액 의견 메일 보내기</label>
+<label><input type="checkbox">다음 선거 개표 참관인 신청 방법 확인하기</label>
+<label><input type="checkbox">가짜뉴스 하나를 출처로 반박해 보기 (공유 전 3초 멈춤)</label>
+<label><input type="checkbox">국민감사청구 300명 연서 요건 확인하고 1건 참여하기</label>
+<label><input type="checkbox">국민동의청원 5만 명 요건 확인하고 1건 동의하기</label>
+<label><input type="checkbox">투표록·계수기 관련 정보공개청구 1건 제출하기</label>
+<label><input type="checkbox">2027 예산 증액 사업 1개 골라 산출근거 요구하기</label>
+<label><input type="checkbox">지역구 의원에게 특검 수사기간 연장 의견 보내기</label>
+<label><input type="checkbox">내가 공유한 게시물의 출처 1개 검증하고 정정하기</label>
+</div>
+</section>
+
+<footer>
+「콩스탕의 경고와 2026년 대한민국」(2026.10.3)<br>
+본 사이트의 사실관계는 <b data-date="today" data-date-format="fulltime">2026년 11월 9일 (월)</b> 기준 언론 보도·공식 발표에 근거하며, 수사·재판 결과에 따라 달라질 수 있습니다.<br>
+의심은 증거를 요구하고, 맹목적인 믿음을 요구하지 않습니다 — 이 사이트의 경쟁력은 더 뜨겁지 않은 대신, 다음 정권에도 같은 기준으로 남는다는 점입니다.<br>
+법률 정보는 일반 안내이며, 개별 사안은 변호사와 상담하십시오.
+<div style="text-align:center;color:#8a97b5;font-size:13px;padding:0 20px 40px">이 페이지는 <a href="#/" data-page="home">토지와 자유</a> · 대한민국 살리기 캠페인 페이지입니다. 정책은 <a href="#/policy" data-page="policy">정책</a> 페이지에서 확인하세요.</div>
+</footer>
+
+</div><script>
+/* ===== 토지와 자유 — 인터랙션 (라이트 테마) ===== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* --- 헤더 스크롤 배경 --- */
+  const header = document.getElementById('site-header');
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 30) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* --- 모바일 메뉴 --- */
+  const menuBtn = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');

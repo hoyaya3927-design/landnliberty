@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조영무 소장의 초양극화 경고! — 1대 9 사회, 금리보다 무서운 것</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0E8; --paper2:#EAE5D9; --ink:#14171C; --ink-soft:#4A4F57;
+  --clay:#AF2F26; --teal:#0F766E; --line:rgba(20,23,28,.16); --gold:#9A6E12;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;
+  font-size:16.5px; line-height:1.72; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(20,23,28,.045) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.35)}
+a:hover{background:rgba(15,118,110,.08)}
+.wrap{max-width:780px;margin:0 auto;padding:0 26px}
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:9px 16px;background:rgba(20,23,28,.96);color:#F3F0E8;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.topbar b{color:#F3F0E8;font-weight:600}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:#C6603F;box-shadow:0 0 0 3px rgba(198,96,63,.22)}
+.topbar .sp{flex:1}
+.topbar span.k{color:rgba(243,240,232,.55)}
+/* ---------- hero ---------- */
+header.hero{padding:34px 0 22px;border-bottom:1px solid var(--line)}
+.kicker{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+  letter-spacing:.18em;color:var(--clay);border:1px solid rgba(175,47,38,.35);
+  padding:5px 10px;border-radius:2px;background:rgba(175,47,38,.05);margin-bottom:16px;
+}
+h1{
+  font-size:clamp(27px,6.2vw,44px);line-height:1.22;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;
+}
+h1 em{font-style:normal;color:var(--clay)}
+.deck{font-size:clamp(15px,3.4vw,17.5px);color:var(--ink-soft);margin:0 0 20px;line-height:1.7}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-soft);letter-spacing:.03em}
+.meta b{color:var(--ink);font-weight:600}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 6px}
+.stat{background:#FBFAF6;padding:16px 14px 14px}
+.stat .n{font-family:"IBM Plex Mono",monospace;font-size:clamp(21px,4.6vw,28px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.stat .n small{font-size:.5em;font-weight:500;margin-left:1px}
+.stat .l{font-size:11.5px;line-height:1.45;color:var(--ink-soft);margin-top:7px}
+.stat.clay .n{color:var(--clay)}
+.stat.teal .n{color:var(--teal)}
+.stat.gold .n{color:var(--gold)}
+.stat-note{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin:8px 0 0}
+/* ---------- sections ---------- */
+main{padding-bottom:8px}
+section{padding:34px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-no{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--clay);letter-spacing:.2em;font-weight:600}
+h2{font-size:clamp(20px,4.4vw,25px);line-height:1.35;margin:0;font-weight:800;letter-spacing:-.01em}
+.sec-desc{color:var(--ink-soft);font-size:14.5px;margin:8px 0 16px}
+p{margin:0 0 14px}
+blockquote{
+  margin:16px 0;padding:16px 18px;border-left:3px solid var(--clay);background:#FBFAF6;
+  font-size:16px;line-height:1.8;
+}
+blockquote cite{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:.05em;margin-top:10px}
+b.hl{background:linear-gradient(transparent 58%, rgba(175,47,38,.18) 58%)}
+/* ---------- funnel ---------- */
+.funnel{margin:18px 0 6px;border:1px solid var(--line);background:#FBFAF6}
+.frow{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.frow .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);padding:13px 12px;border-right:1px solid var(--line);background:var(--paper2)}
+.frow .txt{padding:12px 14px;font-size:14.5px;line-height:1.65}
+.frow .txt b{font-weight:700}
+/* ---------- video ---------- */
+.video-card{border:1px solid var(--line);background:#0E1013;margin:18px 0 10px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-meta{padding:12px 14px;color:#F3F0E8;font-size:13px;line-height:1.55;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.video-meta b{font-weight:600}
+.video-meta .ch{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:rgba(243,240,232,.6);letter-spacing:.06em}
+/* ---------- links ---------- */
+.links{display:grid;gap:10px;margin:14px 0 4px}
+.link{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;background:#FBFAF6;
+  border:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.link:hover{border-color:var(--teal);background:rgba(15,118,110,.04)}
+.link .ico{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;color:#fff;background:var(--ink);padding:4px 7px;border-radius:2px;white-space:nowrap}
+.link.yt .ico{background:#B3261E}
+.link .t{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:700}
+.link .u{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink-soft);word-break:break-all;margin-top:2px}
+/* ---------- takeaway ---------- */
+.take{border:1px solid var(--ink);background:#14171C;color:#F3F0E8;padding:18px 18px 8px;margin:26px 0 8px}
+.take h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em;font-family:"IBM Plex Mono",monospace;font-weight:600;color:#E3B9A8;text-transform:uppercase}
+.take ul{margin:0;padding:0 0 0 2px;list-style:none}
+.take li{position:relative;padding:0 0 10px 18px;font-size:14px;line-height:1.65;color:rgba(243,240,232,.92)}
+.take li::before{content:"—";position:absolute;left:0;color:#C6603F}
+/* ---------- footer ---------- */
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 40px;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+footer .src{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.02em;word-break:break-all}
+footer .disc{margin-top:8px}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .frow{grid-template-columns:84px 1fr}
+  header.hero{padding:26px 0 18px}
+  section{padding:26px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="dot"></span><b>토지와 자유</b><span class="sp"></span><span class="k">경제 브리핑 · 1대 9</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">조선일보 머니 [취재 수첩] · 2026.11.30</span>
+    <h1>조영무 소장의 <em>초양극화</em> 경고!<br>“1대 9 사회, 금리보다 무서운 것”</h1>
+    <p class="deck">
+      반도체가 끌어올린 사상 최대 수출, 3%대 후반 성장률. 숫자는 화려한데 장바구니는 가벼워졌다.
+      NH금융연구소장 조영무는 이 간극을 <b class="hl">“초양극화”</b>와 <b class="hl">“착시”</b>라는 두 단어로 요약했다.
+    </p>
+    <div class="meta">
+      <span><b>출연</b> 조영무 NH금융연구소장</span>
+      <span><b>코너</b> 조선일보 머니 ‘취재 수첩’</span>
+      <span><b>보도</b> 조선일보 2026.12.01</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat clay"><div class="n">50<small>%</small></div><div class="l">월별 수출 중 반도체 비중<br>(연관 업종 포함 60%)</div></div>
+    <div class="stat clay"><div class="n">70<small>%</small></div><div class="l">수출 ‘증가분’에서<br>반도체가 차지하는 몫</div></div>
+    <div class="stat teal"><div class="n">1 : 9</div><div class="l">상위 10%와<br>나머지 90%의 사회</div></div>
+    <div class="stat gold"><div class="n">3%대<br>후반</div><div class="l">성장률은 높은데<br>물가는 안 잡힌다</div></div>
+  </div>
+  <p class="stat-note">※ 수치는 조 소장이 방송에서 제시한 값. 백화점 매출 10%대↑·명품관 40~80%↑·대형마트 10%↓.</p>
+</div>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-no">SECTION 01</span><h2>반도체 쏠림이 만든 ‘1대 9’</h2></div>
+    <p class="sec-desc">파레토의 2대 8 법칙을 넘어섰다는 진단. 성장의 엔진이 한 칸에 몰리면, 총량은 좋아도 온기는 퍼지지 않는다.</p>
+    <p>조 소장은 올해 하반기 거시 지표와 체감 경기의 괴리 원인으로 <b>반도체 쏠림</b>을 지목했다. 반도체는 고용 유발 효과가 상대적으로 작은 업종이다. 공장이 사람보다 기계로 돌아가기 때문이다.</p>
+    <blockquote>
+      “최근 월별 수출에서 반도체가 차지하는 비중은 50%에 달하고, 연관 업종까지 넓히면 60%, 전년 대비 수출 증가분에서 차지하는 비중은 70%.”
+      <cite>조영무 · 조선일보 머니 ‘취재 수첩’</cite>
+    </blockquote>
+    <p>그는 “반도체 공장은 사람보다 기계 비중이 높아 내수 서비스업에 비해 고용 유발 효과가 매우 떨어진다”고 설명했다. 상위 10%의 분야가 생산·수출·투자·시가총액을 독식하다 보니, <b>이들만 잘돼도 GDP 성장률과 총수출은 늘고 경상수지 흑자는 일본과 독일을 합친 것보다 많을 정도</b>의 성적표가 나온다는 것이다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">SECTION 02</span><h2>성과급은 동네 식당에 가지 않았다</h2></div>
+    <p class="sec-desc">반도체에서 풀린 돈의 행선지. 주식, 직주근접 주택, 해외여행, 백화점 명품.</p>
+    <div class="funnel">
+      <div class="frow"><div class="tag">명품관</div><div class="txt"><b>매출 40~80% 급증</b> — 전년 대비</div></div>
+      <div class="frow"><div class="tag">백화점</div><div class="txt"><b>매출 10%대 증가</b> — 전년 대비</div></div>
+      <div class="frow"><div class="tag">대형마트</div><div class="txt"><b>매출 10%가량 감소</b> — 서민 소비의 바로미터</div></div>
+      <div class="frow"><div class="tag">주가</div><div class="txt">목돈을 굴리는 <b>50대·고액 자산가</b> 중심 수익률. 청년·서민은 소외</div></div>
+    </div>
+    <p>조 소장은 임직원들이 받은 돈이 동네 식당에서 쓰이기보다 <b>주식 투자, 직주 근접 주택 매입, 해외여행, 백화점 명품 소비</b>에 집중됐다고 분석했다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">SECTION 03</span><h2>“가장 무서운 건 연체율”</h2></div>
+    <p class="sec-desc">나머지 90% — 내수·중소기업·자영업의 실제 온도.</p>
+    <p>“올해 초만 해도 반도체 호황이 언제 꺾일지 모른다는 불안감이 있었지만, 시간이 지나도 실적이 계속 좋게 나오자 전망치를 늦게 발표하는 기관일수록 성장률 전망치를 높여 잡는 흐름이 뚜렷하다.” 반면 나머지 90%는 다른 세계다.</p>
+    <blockquote>
+      “올해 상반기부터 금융권과 감독 당국에서 가장 주목하는 키워드는 연체율.”
+      <cite>조영무 · 조선일보 머니 ‘취재 수첩’</cite>
+    </blockquote>
+    <p>빚을 갚지 못하는 취약 영역에서 광범위한 어려움이 나타나고 있다는 경고다. 성장률이 아니라 <b>연체율</b>을 봐야 하는 이유다.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">SECTION 04</span><h2>내년 금리 인하? “전망이 아니라 희망”</h2></div>
+    <p class="sec-desc">시장의 기대와 중앙은행 내부 분위기는 다르다는 진단.</p>
+    <p>조 소장은 “금리는 시장 변수가 아니라 중앙은행 위원들이 결정하는 정책 변수”라며, “내년 금리 동결이나 인하를 기대하는 시장의 전망은 중앙은행 내부 분위기와 사뭇 다르다”고 말했다. 신현송 한국은행 총재가 취임 초 통화정책 판단을 두고 “이례적으로 쉽다”고 언급한 점을 곱씹어 보라는 조언도 덧붙였다.</p>
+    <p>현재는 경기가 나쁜데 물가가 높은 <b>스태그플레이션</b>이 아니라, <b>성장률은 3~4%대로 높고 물가는 잡히지 않은</b> 상태다. 한은 입장에서는 금리를 올릴 명분이 뚜렷하다는 것. AI·반도체발 경착륙(하드랜딩) 우려에 대해서도 “아직 반도체 경기가 꺾였다는 뚜렷한 조짐이 없다”고 일축했다.</p>
+    <blockquote>
+      “금융시장에 계신 분들이 전망을 해야 하는데 희망을 얘기하는 것 같다는 느낌을 받을 때가 있다. 나는 (기준금리를 내려야 할) 뚜렷한 증거나 근거는 아직 잘 못 찾은 상태.”
+      <cite>조영무 · 조선일보 머니 ‘취재 수첩’</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">SECTION 05</span><h2>영상과 기사 원문</h2></div>
+    <p class="sec-desc">인터뷰 전체는 영상으로, 수치와 맥락은 기사로 확인할 수 있다.</p>
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/JDjSRTER7Sc" title="한국 경제, 금리 인상보다 무서운 게 오고 있다 | 조영무 NH금융연구소 소장 1부 [취재수첩]" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-meta">
+        <b>한국 경제, 금리 인상보다 무서운 게 오고 있다 | 조영무 NH금융연구소 소장 1부 [취재수첩]</b>
+        <span class="ch">CH. 조선일보 머니</span>
+      </div>
+    </div>
+    <div class="links">
+      <a class="link yt" href="https://youtu.be/JDjSRTER7Sc" target="_blank" rel="noopener">
+        <span class="ico">YOUTUBE</span>
+        <span><span class="t">조영무 소장 인터뷰 영상 보기</span><span class="u">youtu.be/JDjSRTER7Sc</span></span>
+      </a>
+      <a class="link" href="https://www.chosun.com/economy/money/2026/12/01/IVNG2LQJ3ZAA7GL6QGXBNBQ7QU/" target="_blank" rel="noopener">
+        <span class="ico">ARTICLE</span>
+        <span><span class="t">한국 경제, 금리 인상보다 무서운 게 오고 있다 — 조선일보</span><span class="u">chosun.com/economy/money/2026/12/01/IVNG2LQJ3ZAA7GL6QGXBNBQ7QU/</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="take">
+    <h3>세 줄 요약</h3>
+    <ul>
+      <li>성장은 반도체 한 칸에 몰려 있고, 그 열기는 서민의 동네로 내려오지 않았다.</li>
+      <li>그래서 지금 봐야 할 숫자는 성장률이 아니라 <b style="color:#F3F0E8">연체율</b>이다.</li>
+      <li>“금리 인하”는 데이터가 아니라 기대다. 총량 지표만 보는 한은은 움직이지 않는다.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="src">출처 · 조선일보 「한국 경제, 금리 인상보다 무서운 게 오고 있다」(2026.12.01) / 조선일보 머니 유튜브 ‘취재 수첩’(2026.11.30 보도)</div>
+    <div class="disc">이 페이지는 위 기사와 인터뷰 영상의 발언을 요약·인용한 브리핑입니다. 인용부호 안의 문장은 방송·기사 원문이며, 해석과 강조는 페이지 작성자의 것입니다. 투자 판단의 근거로 사용하지 마세요.</div>
+  </footer>
+</div>
+</main>
+</body>
+</html>

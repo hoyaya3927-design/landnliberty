@@ -1,0 +1,10 @@
+const fs=require('fs');
+let s=fs.readFileSync('salriki.html','utf8');
+const rep=(a,b)=>{const n=s.split(a).length-1;s=s.split(a).join(b);console.log((n?'OK ':'MISS ')+n+' | '+a.slice(0,42));};
+rep('14개, 하나씩 깨 보세요.','22개, 하나씩 깨 보세요.');
+rep('6개를 추가했습니다','8개를 추가했습니다');
+rep('<b>22대 요구안 · 1호 국민동의청원 후보</b>','<b>30대 요구안 · 1호 국민동의청원 후보</b>');
+fs.writeFileSync('salriki.html',s,'utf8');
+console.log('\n=== 11.30 tracker h3 ===');
+const T=fs.readFileSync('issue-tracker-1130.html','utf8');
+[...T.matchAll(/<h3[^>]*>([\s\S]{0,120}?)<\/h3>/g)].forEach((m,i)=>console.log(i+1+'. '+m[1].replace(/<[^>]+>/g,'').trim()));

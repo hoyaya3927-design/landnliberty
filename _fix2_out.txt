@@ -1,0 +1,21 @@
+moved: 07-guerrilla-war.html -> chuhan-24-tactics/07-guerrilla-war.html
+moved: index.html -> chuhan-24-tactics/index.html
+removed empty dir 초한전-24전법bare-link rewrite touched 27 files
+LOCAL LINKS OK: 11913
+=== BROKEN LOCAL LINKS (1) ===
+  lim-woong-soon.html -> 외교부 해명 
+=== REAL REFS TO BACKUP-MOVED FILES (10) ===
+  index.html -> jozakkiso_teukgeom_factsheet.html
+  liberty.html -> jozakkiso_teukgeom_factsheet.html
+  policy.html -> jozakkiso_teukgeom_factsheet.html
+  salriki.html -> jozakkiso_teukgeom_factsheet.html
+  teukgeom.html -> jozakkiso_teukgeom_factsheet.html
+  _audit.html -> jozakkiso_teukgeom_factsheet.html
+  _audit2.html -> jozakkiso_teukgeom_factsheet.html
+  _audit3.html -> jozakkiso_teukgeom_factsheet.html
+  _audit4.html -> jozakkiso_teukgeom_factsheet.html
+  _check2.html -> jozakkiso_teukgeom_factsheet.html
+=== KOREAN-NAMED PATHS (excl. members/) (0) === []
+TOTAL FILES (excl. backup): 501
+backup/ holds: 15 files
+cleanup done

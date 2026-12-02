@@ -1,0 +1,92 @@
+<!-- ===== 토지와 자유 · 미니 팝업 2종 (2026.12.03) ===== -->
+<style id="lnl-mini-popup-css">
+.ta-backdrop{display:none!important}
+#lnl-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.lnl-pop{position:fixed;pointer-events:auto;display:none;flex-direction:column;width:min(400px,calc(100vw - 28px));height:min(600px,calc(100vh - 40px));background:#FBFAF6;border:1px solid #14171C;border-radius:8px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.34),0 2px 10px rgba(0,0,0,.18);font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.lnl-pop.on{display:flex;animation:lnlIn .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes lnlIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.lnl-pop[data-id="cy"]{right:16px;bottom:16px}
+.lnl-pop[data-id="ta"]{right:432px;bottom:16px}
+.lnl-hd{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;background:#14171C;color:#F3F0E8;flex:0 0 auto}
+.lnl-hd b{font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnl-hd .dot{width:7px;height:7px;border-radius:50%;background:#C6603F;flex:0 0 auto}
+.lnl-hd .sp{flex:1}
+.lnl-btn{border:1px solid rgba(243,240,232,.28);background:transparent;color:#F3F0E8;font-size:11px;line-height:1;padding:5px 7px;border-radius:4px;cursor:pointer;font-family:'IBM Plex Mono',monospace}
+.lnl-btn:hover{background:rgba(243,240,232,.14)}
+.lnl-bd{flex:1;position:relative;background:#F3F0E8;min-height:0}
+.lnl-bd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lnl-ft{flex:0 0 auto;display:flex;justify-content:space-between;gap:8px;padding:7px 11px;background:#EAE5D9;border-top:1px solid rgba(20,23,28,.14);font-size:11px;color:#4A4F57}
+.lnl-ft button{background:none;border:0;color:#0F766E;font-weight:700;font-size:11px;cursor:pointer;padding:0;font-family:inherit}
+.lnl-launch{position:fixed;left:14px;bottom:14px;z-index:2147482999;display:flex;gap:6px;flex-wrap:wrap;max-width:min(330px,calc(100vw - 28px))}
+.lnl-launch[hidden]{display:none}
+.lnl-chip{pointer-events:auto;border:1px solid #14171C;background:#FBFAF6;color:#14171C;font-size:11px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);font-family:inherit}
+.lnl-chip.cy{border-color:#AF2F26;color:#AF2F26}
+.lnl-chip:hover{background:#14171C;color:#F3F0E8}
+.lnl-chip.cy:hover{background:#AF2F26;border-color:#AF2F26;color:#fff}
+@media (max-width:900px){
+ .lnl-pop{left:10px;right:10px;width:auto;height:44vh}
+ .lnl-pop[data-id="cy"]{bottom:10px}
+ .lnl-pop[data-id="ta"]{bottom:calc(44vh + 18px)}
+ .lnl-launch{bottom:auto;top:8px;left:8px}
+}
+@media (prefers-reduced-motion:reduce){.lnl-pop.on{animation:none}}
+</style>
+<div id="lnl-layer">
+  <div class="lnl-pop" data-id="cy" role="dialog" aria-label="조영무 소장의 초양극화 경고">
+    <div class="lnl-hd"><span class="dot"></span><b>조영무 소장의 초양극화 경고!</b><span class="sp"></span>
+      <button class="lnl-btn" data-act="new" title="새 창으로 열기" aria-label="새 창으로 열기">&#8599;</button>
+      <button class="lnl-btn" data-act="close" title="닫기" aria-label="닫기">&#10005;</button></div>
+    <div class="lnl-bd"><iframe title="조영무 소장의 초양극화 경고" data-src="cho-yanggeuk.html" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+    <div class="lnl-ft"><span>조선일보 머니 · 2026.11.30</span><button data-act="swap" data-to="ta">카드뉴스 20장 &#8594;</button></div>
+  </div>
+  <div class="lnl-pop" data-id="ta" role="dialog" aria-label="너… 윤석열을 지지해? 왜?">
+    <div class="lnl-hd"><span class="dot"></span><b>&ldquo;너… 윤석열을 지지해?&rdquo; 왜?</b><span class="sp"></span>
+      <button class="lnl-btn" data-act="new" title="새 창으로 열기" aria-label="새 창으로 열기">&#8599;</button>
+      <button class="lnl-btn" data-act="close" title="닫기" aria-label="닫기">&#10005;</button></div>
+    <div class="lnl-bd"><iframe title="스레드 카드뉴스 20장" data-src="thread-archive.html" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+    <div class="lnl-ft"><span>스레드 카드뉴스 20장</span><button data-act="swap" data-to="cy">초양극화 경고 &#8594;</button></div>
+  </div>
+  <div class="lnl-launch" hidden>
+    <button class="lnl-chip cy" data-open="cy">초양극화 경고</button>
+    <button class="lnl-chip" data-open="ta">&ldquo;윤석열을 지지해?&rdquo; 카드뉴스</button>
+  </div>
+</div>
+<script id="lnl-mini-popup-js">
+(function(){
+  var layer=document.getElementById('lnl-layer'); if(!layer) return;
+  var pops={cy:layer.querySelector('.lnl-pop[data-id="cy"]'),ta:layer.querySelector('.lnl-pop[data-id="ta"]')};
+  var launch=layer.querySelector('.lnl-launch');
+  function frame(id){return pops[id].querySelector('iframe');}
+  function isOpen(id){return pops[id].classList.contains('on');}
+  function sync(){var any=false;for(var k in pops){if(isOpen(k))any=true;}launch.hidden=any;}
+  function open(id){var p=pops[id];if(!p)return;var f=frame(id);if(!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'));p.classList.add('on');sync();}
+  function close(id){if(!pops[id])return;pops[id].classList.remove('on');try{sessionStorage.setItem('lnl.pop.'+id,'1');}catch(e){}sync();}
+  layer.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-act],[data-open]'):null; if(!t) return;
+    if(t.hasAttribute('data-open')){open(t.getAttribute('data-open'));return;}
+    var wrap=t.closest('.lnl-pop'); if(!wrap) return;
+    var id=wrap.getAttribute('data-id'),act=t.getAttribute('data-act');
+    if(act==='close'){close(id);}
+    else if(act==='new'){window.open(frame(id).getAttribute('data-src'),'_blank','noopener');}
+    else if(act==='swap'){close(id);open(t.getAttribute('data-to'));}
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('[data-ta-open],a[href="thread-archive.html"]'):null;
+    if(a){e.preventDefault();open('ta');}
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){for(var k in pops){pops[k].classList.remove('on');}sync();}
+  });
+  function home(){var h=location.hash;return h===''||h==='#/'||h==='#/home'||h.indexOf('#/home')===0;}
+  function seen(id){try{return sessionStorage.getItem('lnl.pop.'+id)==='1';}catch(e){return false;}}
+  function auto(){
+    if(!home())return;
+    if(!seen('cy'))setTimeout(function(){if(!isOpen('cy'))open('cy');},700);
+    if(!seen('ta'))setTimeout(function(){if(!isOpen('ta'))open('ta');},1250);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(auto,350);});}
+  else{setTimeout(auto,350);}
+  window.addEventListener('hashchange',auto);
+  window.LNL={open:open,close:close};
+})();
+</script>

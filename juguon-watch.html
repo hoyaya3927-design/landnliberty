@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주권자 감시 인덱스 — 청문회·법률안·국회 추적 허브 | LandnLiberty.kr</title>
+<meta name="description" content="주권자 감시 허브 — 청문회 감시, 법률안·결정 감시, 22대 국회 공개정보 추적, 수사·특검 감시를 묶는 상위 인덱스. 토지와 자유 홈 연결.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDEAE2;
+  --paper-deep:#E3DFD4;
+  --ink:#1B1916;
+  --ink-soft:#4A463F;
+  --navy:#1D2E4E;
+  --navy-deep:#12203A;
+  --stamp:#B3261E;
+  --amber:#9A6E12;
+  --ok:#2E6B4F;
+  --line:#C9C3B4;
+  --card:#F7F5EF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans KR',sans-serif;
+  font-size:16px;line-height:1.75;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(29,46,78,.035) 31px 32px);
+}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--navy-deep);color:#E8E4D8;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;padding:9px 0;border-bottom:3px double var(--stamp)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.topbar .red{color:#E9695F}
+.topbar a{color:#E8E4D8;text-decoration:none;border-bottom:1px solid rgba(232,228,216,.35);white-space:nowrap}
+.topbar a:hover{color:#fff;border-bottom-color:#fff}
+header.hero{padding:60px 0 36px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--stamp);font-weight:600;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--stamp)}
+h1{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.26;letter-spacing:-.02em;max-width:18em}
+h1 em{font-style:normal;color:var(--stamp)}
+.lead{margin-top:20px;max-width:46em;color:var(--ink-soft);font-size:16.5px}
+.lead b{color:var(--ink);font-weight:600}
+.home-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.home-cta a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:3px;border:1.5px solid var(--navy);color:var(--navy);transition:background .15s,color .15s}
+.home-cta a.primary{background:var(--navy);color:#F2EFE6}
+.home-cta a.primary:hover{background:var(--navy-deep)}
+.home-cta a:hover{background:rgba(29,46,78,.08)}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:14px 22px 14px 0;margin-right:22px;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.meta dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase}
+.meta dd{font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:19px}
+.meta dd small{display:block;font-family:'IBM Plex Sans KR',sans-serif;font-weight:400;font-size:12px;color:var(--ink-soft)}
+section{padding:44px 0 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 24px}
+.sec-no{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--stamp);letter-spacing:.2em;font-weight:600}
+h2{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(22px,3.2vw,30px);line-height:1.3}
+.sec-desc{color:var(--ink-soft);max-width:720px;margin:10px 0 4px;font-size:15.5px}
+.list{display:grid;gap:16px;padding-bottom:22px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);padding:24px 28px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.card:hover{transform:translateY(-2px);border-left-color:var(--stamp);box-shadow:0 10px 26px rgba(27,25,22,.10)}
+.card.hero-card{border-left-color:var(--stamp);background:#F2EFE6}
+.card-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.num{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--paper);background:var(--navy);padding:2px 8px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--stamp);border:1px solid rgba(179,38,30,.35);padding:2px 8px}
+.tag.amber{color:var(--amber);border-color:rgba(154,110,18,.35)}
+.tag.ok{color:var(--ok);border-color:rgba(46,107,79,.35)}
+.tag.navy{color:var(--navy);border-color:rgba(29,46,78,.4)}
+.card h3{font-family:'Nanum Myeongjo',serif;font-size:21px;line-height:1.4;letter-spacing:-.01em;margin-bottom:8px}
+.card:hover h3{color:var(--stamp)}
+.card p{color:var(--ink-soft);font-size:15px;max-width:56em}
+.card ul{margin:12px 0 0 0;list-style:none;display:grid;gap:5px}
+.card li{position:relative;padding-left:14px;font-size:14px;color:var(--ink-soft)}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--stamp)}
+.subgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:22px}
+.subgrid .card{padding:18px 22px}
+.subgrid .card h3{font-size:17px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.file{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);word-break:break-all;overflow-wrap:anywhere}
+.go{font-weight:600;font-size:14px;color:var(--navy);white-space:nowrap}
+.card:hover .go{color:var(--stamp)}
+.crossnav{display:flex;gap:12px;flex-wrap:wrap;padding:30px 0 0;border-top:1px solid var(--line)}
+.crossnav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:10px 16px;font-size:14px;font-weight:600;color:var(--navy)}
+.crossnav a:hover{border-color:var(--navy);background:#fff}
+.crossnav a.primary{background:var(--navy);border-color:var(--navy);color:#F2EFE6}
+.crossnav a.primary:hover{background:var(--navy-deep)}
+footer{padding:34px 0 60px;color:var(--ink-soft);font-size:12.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+footer p+p{margin-top:6px}
+footer strong{color:var(--ink)}
+@media(max-width:720px){.subgrid{grid-template-columns:1fr}.meta div{border-right:0;margin-right:0;padding-right:0;display:block;width:100%;border-bottom:1px dashed var(--line)}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>SOVEREIGN WATCH · INDEX No.2026-1203</span>
+  <a href="index.html">🏠 토지와 자유 홈</a>
+  <span class="red">상위 비밀 — 기밀해제</span>
+  <span>작성일 2026. 12. 3. · 감시는 계속된다</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">SOVEREIGN WATCH · 주권자 감시</span>
+  <h1>주권자 감시<br>— 주권은 국민에게 있고, <em>감시는 국민이 한다</em></h1>
+  <p class="lead">국가기관이 국민을 감시하는 시대에는, 국민이 기관을 감시해야 한다. 이 허브는 <b>청문회 감시</b> · <b>법률안·결정 감시</b> · <b>22대 국회 공개정보 추적</b> · <b>수사·특검 감시</b>를 한 장에 묶는 인덱스다. 판단은 기록이 하고, 우리는 기록을 쌓는다.</p>
+  <div class="home-cta">
+    <a class="primary" href="index.html">🏠 토지와 자유 홈 — index.html</a>
+    <a href="salriki.html">대한민국 살리기</a>
+    <a href="bills-watch-index.html">법률안·결정 감시</a>
+    <a href="dossier-index.html">청문회 감시</a>
+  </div>
+  <dl class="meta">
+    <div><dt>감시 축</dt><dd>4개<small>청문회 · 법률안 · 22대 국회 · 특검</small></dd></div>
+    <div><dt>연결 파일</dt><dd>20+<small>인덱스 2 · 후보자 5 · 리포트 4+ · 이슈 카드</small></dd></div>
+    <div><dt>갱신</dt><dd>2026. 12. 3.<small>예산안 가결 · 조작기소 특검 임명 반영</small></dd></div>
+    <div><dt>원칙</dt><dd>출처 필수<small>확정/보도/진행/논쟁 구분 표기</small></dd></div>
+  </dl>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <div class="sec-head"><span class="sec-no">01 · HEARINGS</span><h2>청문회 감시</h2></div>
+  <p class="sec-desc">인사청문회는 국민이 동의를 검증하는 마지막 관문이다. 청문회 일정이 공고되면, 후보자 파일은 의견서·추천 반박·질의 자료의 탄약이 된다.</p>
+  <div class="list">
+    <a class="card hero-card" href="dossier-index.html">
+      <div class="card-top"><span class="num">HUB</span><span class="tag">청문회 대기</span><span class="tag navy">인덱스</span></div>
+      <h3>이재명 정부 2차 중폭 개각 — 청문회 대상 후보자 5인 검증 인덱스</h3>
+      <p>2026.11.23 5개 부처 동시 교체(국정원장·외교·통일·행안·문체). 각 후보자의 경력·의혹·청문회 쟁점을 강금실 파일과 동일한 형식으로 정리. 청문회 일정 공고(요청서 접수일부터 20일 내 개최 법정 시한)를 따라 갱신한다.</p>
+      <div class="card-foot"><span class="file">dossier-index.html</span><span class="go">인덱스 열기 →</span></div>
+    </a>
+  </div>
+  <div class="subgrid">
+    <a class="card" href="kang-geumsil-dossier.html"><div class="card-top"><span class="num">FILE 01</span><span class="tag">국정원장</span></div><h3>강금실 — 전 법무부장관</h3><p>중국 지방정부 특별고문 10년 · 사드 "결사반대" 발언 · 코딩 기술유출 피고인 변호 전력</p></a>
+    <a class="card" href="lim-woong-soon.html"><div class="card-top"><span class="num">FILE 02</span><span class="tag">외교부 장관</span></div><h3>임웅순 — 국가안보실 2차장</h3><p>"하루죠리 병역"(석사장교) 의혹 · 2019 한미정상 통화유출 감봉 · 대미 관세협상 총괄</p></a>
+    <a class="card" href="hong-ik-pyo.html"><div class="card-top"><span class="num">FILE 03</span><span class="tag">통일부 장관</span></div><h3>홍익표 — 전 청와대 정무수석</h3><p>박사논문 "자기표절" 의혹 · 2016 대북 발언 원문 · "의중 왜곡 전달" 파문</p></a>
+    <a class="card" href="han-jun-ho.html"><div class="card-top"><span class="num">FILE 04</span><span class="tag">행안부 장관</span></div><h3>한준호 — 더불어민주당 의원</h3><p>행안 소관 법안 9/143건 · 중수청·경찰 "친위 인사" 비판 · KBS 탄원서 보도 외압 논란</p></a>
+    <a class="card" href="kang-yu-jung.html"><div class="card-top"><span class="num">FILE 05</span><span class="tag">문체부 장관</span></div><h3>강유정 — 청와대 수석대변인</h3><p>속기록 삭제·"원칙적 공감" 반복 · OBS 기자 명예훼손 고소 · 반포 아크로리버파크 37.9억 신고</p></a>
+  </div>
+  <div class="subgrid">
+    <a class="card" href="issue-34.html"><div class="card-top"><span class="num">요약</span><span class="tag navy">살리기 이슈</span></div><h3>2차 중폭 개각 — 5개 부처 후보자 검증 파일 (요약본)</h3><p>대한민국 살리기 이슈 트래커의 요약 카드 — 5개 파일을 한 장으로.</p></a>
+    <a class="card" href="lawyerline_factsheet.html"><div class="card-top"><span class="num">FACTSHEET</span><span class="tag amber">인사 배경</span></div><h3>이재명 재판 변호 라인 × 정부 요직 인사</h3><p>청문회 대상 인사의 배경이 되는 변호 라인·요직 인사 팩트시트.</p></a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">02 · BILLS</span><h2>법률안·결정 감시</h2></div>
+  <p class="sec-desc">법은 통과되기 전에 읽는다. 본회의 표결 전 원문·소관위·헌재 결정을 추적한다.</p>
+  <div class="list">
+    <a class="card hero-card" href="bills-watch-index.html">
+      <div class="card-top"><span class="num">HUB</span><span class="tag ok">상시 갱신</span></div>
+      <h3>법률안·결정 감시 인덱스</h3>
+      <p>혐오표현·집회규제 3대 법안, 국가보안법, 외국인 정치활동 금지 헌법불합치 결정 등 입법·결정 추적의 관문.</p>
+      <div class="card-foot"><span class="file">bills-watch-index.html</span><span class="go">인덱스 열기 →</span></div>
+    </a>
+  </div>
+  <div class="subgrid">
+    <a class="card" href="hate_speech_bills_report-v2.html"><h3>혐오표현·집회규제 3대 법안 비교·쟁점 리포트</h3><p>표현의 경계선 — 규제 조문별 비교.</p></a>
+    <a class="card" href="national_security_law_research-v2.html"><h3>한국·홍콩 국가보안법 비교 및 제22대 국회 현황</h3><p>국가보안법 폐지 추진 — 안보와 기본권의 맞물림.</p></a>
+    <a class="card" href="foreigner_political_activity_report-v3.html"><h3>외국인 정치활동 금지 헌법불합치 결정 리포트</h3><p>참정권의 경계 — 헌재 6:3 결정의 쟁점 종합.</p></a>
+    <a class="card" href="nec-reform.html"><div class="card-top"><span class="tag amber">시스템</span></div><h3>선거 시스템 재설계 — 선관위 해체 및 재구성 운동</h3><p>독립기구의 책임 구조 재설계.</p></a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">03 · ASSEMBLY</span><h2>22대 국회 공개정보 추적</h2></div>
+  <p class="sec-desc">의원은 공인이다. 공개된 정보를 공개된 방식으로 추적한다.</p>
+  <div class="subgrid">
+    <a class="card" href="assembly-tracker/index.html"><div class="card-top"><span class="num">MAIN</span><span class="tag navy">전체 명단</span></div><h3>22대 국회의원 공개추적 갱신본</h3><p>전원 명단 — 공개된 정보의 정리.</p></a>
+    <a class="card" href="assembly-record-map.html"><div class="card-top"><span class="num">MAP</span><span class="tag navy">지도</span></div><h3>22대 국회 사건 지도 — 지도 위에 남은 50개의 사건</h3><p>전과·사건의 지리적·정치적 분포.</p></a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">04 · PROSECUTIONS</span><h2>수사·특검 감시</h2></div>
+  <p class="sec-desc">특검은 만능 해결사가 아니다. 수사 대상·기간·예산·인력을 절차의 관찰 지표로 추적한다.</p>
+  <div class="subgrid">
+    <a class="card" href="jojakkiso_teukgeom_factsheet.html"><div class="card-top"><span class="num">12.03 갱신</span><span class="tag">임명 완료</span></div><h3>'조작기소 특검법' 팩트시트</h3><p>11.30 이임성 특검 임명 확정 — 수사대상 12건, 최장 200일, 인력 최대 309명.</p></a>
+    <a class="card" href="teukgeom.html"><div class="card-top"><span class="num">12.5 D-Day</span><span class="tag">수사 중</span></div><h3>선관위 특검 수사 파일 — 이태한 특별검사단</h3><p>6·3 투표용지 부족 사태 · 1차 수사기한 12월 초.</p></a>
+    <a class="card" href="dday-budget.html"><div class="card-top"><span class="num">12.2</span><span class="tag ok">가결</span></div><h3>2027 예산안 법정 처리기한 — 가결 완료(825조)</h3><p>본회의 표결 결과와 후속 감시 포인트.</p></a>
+    <a class="card" href="assembly-reset.html"><div class="card-top"><span class="num">2028</span><span class="tag amber">운동</span></div><h3>2028 국회 리셋 — 국민 검증 후보 물갈이·실질적 국회 해산</h3><p>권력을 갈아 끼우는 가장 합법적인 방법.</p></a>
+  </div>
+</section>
+
+<div class="crossnav">
+  <a class="primary" href="index.html">🏠 토지와 자유 홈</a>
+  <a href="liberty.html">자유 Liberty</a>
+  <a href="salriki.html">대한민국 살리기</a>
+  <a href="jojakkiso_teukgeom_factsheet.html">조작기소 특검</a>
+  <a href="dossier-index.html">청문회 감시</a>
+  <a href="bills-watch-index.html">법률안·결정 감시</a>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong>주권자 감시 — 원칙.</strong> 확정(공식 문서·판결·통계) / 보도(언론 확인, 원문 미확보) / 진행(수사·심사 중) / 논쟁(해석 대립)을 구분해 표기한다. 수사 중 혐의는 유죄 확정 전까지 사실로 단정하지 않는다. 각 링크 파일의 갱신일을 함께 확인한다.</p>
+  <p>토지와 자유 · 디지털 대동법 연구소 · <span style="font-family:'IBM Plex Mono',monospace;letter-spacing:.14em">— END OF SOVEREIGN WATCH INDEX.</span></p>
+</div></footer>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+
+<!-- bigtab-views:start -->
+<style id="btvc-css">
+#btvc{position:fixed;right:14px;bottom:76px;z-index:9998;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.96);color:#14213D;border:1px solid rgba(15,118,110,.35);box-shadow:0 3px 14px rgba(20,33,61,.16);cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;backdrop-filter:blur(6px)}
+#btvc:hover{box-shadow:0 5px 18px rgba(20,33,61,.22)}
+#btvc .nm{color:#0F766E;font-weight:800}
+#btvc .nm::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#C9A227;margin-right:5px;vertical-align:1px}
+#btvc i{font-style:normal;color:#6B7A90;font-weight:600;margin-left:2px}
+#btvc b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#0F766E;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc .cv{color:#9aa6b8;font-size:9px}
+#btvc-d{position:fixed;right:14px;bottom:118px;z-index:100000;width:310px;max-width:calc(100vw - 24px);background:rgba(13,17,28,.97);color:#e6ecff;border:1px solid rgba(60,240,197,.35);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.5);font:500 13px/1.5 Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;display:none;overflow:hidden}
+#btvc-d.on{display:block}
+#btvc-d .h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px;font-weight:800;color:#3cf0c5;font-size:13.5px}
+#btvc-d .dt{font-size:10.5px;color:#8b949e;font-weight:600}
+#btvc-d a.r{display:grid;grid-template-columns:1fr 58px auto auto;gap:8px;align-items:center;padding:8px 14px;text-decoration:none;color:inherit;border-top:1px solid rgba(230,236,255,.07)}
+#btvc-d a.r:hover{background:rgba(60,240,197,.08)}
+#btvc-d .lb{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btvc-d .lb em{font-style:normal;font-size:9.5px;font-weight:800;color:#06121a;background:#3cf0c5;border-radius:999px;padding:1px 6px;margin-left:5px}
+#btvc-d .bar{height:5px;border-radius:3px;background:rgba(230,236,255,.12);overflow:hidden}
+#btvc-d .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cf0c5,#ffc94d);transition:width .4s ease}
+#btvc-d .nu{color:#8b949e;font-size:11px;white-space:nowrap}
+#btvc-d b{font-family:ui-monospace,Menlo,Consolas,monospace;color:#fff;margin-left:2px;font-variant-numeric:tabular-nums}
+#btvc-d .s{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid rgba(230,236,255,.15);background:rgba(60,240,197,.08);font-weight:800;color:#3cf0c5}
+#btvc-d .s b{color:#3cf0c5}
+#btvc-d .n{padding:6px 14px 10px;font-size:10px;color:#68727f;line-height:1.5}
+@media(max-width:640px){#btvc{bottom:70px;right:10px;font-size:11.5px;padding:7px 10px}#btvc-d{bottom:112px}}
+</style>
+<script id="btvc-js">
+(function(){
+  var GROUP='watch';
+  var TABS=[['land','토지 Land','index.html'],['liberty','자유 Liberty','liberty.html'],['salriki','대한민국 살리기','salriki.html'],['jozak','조작기소 특검','jojakkiso_teukgeom_factsheet.html'],['reset','실질적 국회 해산','assembly-reset.html'],['watch','주권자 감시','juguon-watch.html']];
+  var NS='tjlganza', API='https://abacus.jasoncameron.dev/';
+  var OLD={'land':['index','policy'],'salriki':['salriki'],'jozak':['teukgeom']};
+  var d=new Date(), pad=function(n){return (n<10?'0':'')+n;};
+  var ymd=''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  var ymdDot=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+  var self=null; TABS.forEach(function(t){ if(t[0]===GROUP) self=t; });
+  function fmt(n){ try{ return Number(n).toLocaleString('ko-KR'); }catch(e){ return String(n); } }
+  if(!document.body) return;
+  var pill=document.createElement('div');
+  pill.id='btvc';
+  pill.title='클릭 → 큰 탭 6개 조회수 대시보드 · 기준 '+ymdDot;
+  pill.innerHTML='<span class="nm">'+(self?self[1]:'토지 Land')+'</span><i>오늘</i><b id="btvc-t">-</b><i>총</i><b id="btvc-c">-</b><span class="cv">▼</span>';
+  document.body.appendChild(pill);
+  var dash=document.createElement('div'); dash.id='btvc-d';
+  var rows='';
+  TABS.forEach(function(t){
+    var mine=(t[0]===GROUP)?'<em>현재</em>':'';
+    rows+='<a class="r" href="'+t[2]+'"><span class="lb">'+t[1]+mine+'</span>'
+      +'<span class="bar"><i data-b="'+t[0]+'"></i></span>'
+      +'<span class="nu">오늘<b data-t="'+t[0]+'">-</b></span>'
+      +'<span class="nu">총<b data-c="'+t[0]+'">-</b></span></a>';
+  });
+  dash.innerHTML='<div class="h"><span>📊 큰 탭 조회수</span><span class="dt">'+ymdDot+' 기준</span></div>'
+    +'<div id="btvc-rows">'+rows+'</div>'
+    +'<div class="s"><span>합계</span><span class="nu">오늘<b id="btvc-st">-</b></span><span class="nu">총<b id="btvc-sc">-</b></span></div>'
+    +'<div class="n">큰 탭 6개 실시간 집계 · 행을 누르면 해당 탭으로 이동</div>';
+  document.body.appendChild(dash);
+  function migrate(){
+    var map=OLD[GROUP]; if(!map) return;
+    var guard='btvc-mig-'+GROUP+'-'+ymd;
+    try{ if(localStorage.getItem(guard)==='1') return; }catch(e){}
+    Promise.all(map.map(function(p){
+      return get('get/'+NS+'/v-'+p+'-total').then(function(r){ return (r&&typeof r.value==='number')?r.value:0; }).catch(function(){ return 0; });
+    })).then(function(arr){
+      var oldT=0; arr.forEach(function(v){ oldT+=v; });
+      if(!oldT){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+      return get('get/'+NS+'/b-'+GROUP+'-total').then(function(r){
+        var cur=(r&&typeof r.value==='number')?r.value:0;
+        var add=oldT-cur;
+        if(add<=0){ try{ localStorage.setItem(guard,'1'); }catch(e){} return; }
+        function done(v){ lt=v; paint(lday,v); try{ localStorage.setItem('btvc-'+GROUP+'-total',String(v)); localStorage.setItem(guard,'1'); }catch(e){} }
+        function settle(v,left,rounds){
+          if(left>0 && rounds<300){ return get('hit/'+NS+'/b-'+GROUP+'-total').then(function(){ return settle(v+1,left-1,rounds+1); }).catch(function(){ done(v); }); }
+          done(v);
+        }
+        return get('hit/'+NS+'/b-'+GROUP+'-total/'+add).then(function(rr){
+          var v=(rr&&typeof rr.value==='number')?rr.value:(cur+add);
+          if(v>=cur+add){ done(v); return; }
+          return settle(v,cur+add-v,0);
+        }).catch(function(){ return settle(cur,add,0); });
+      });
+    }).catch(function(){});
+  }
+  var open=false;
+  function get(p){ return fetch(API+p,{mode:'cors'}).then(function(r){ return r.json(); }); }
+  function paint(t,c){ var a=document.getElementById('btvc-t'), b=document.getElementById('btvc-c'); if(a)a.textContent=fmt(t); if(b)b.textContent=fmt(c); }
+  var lt=0, lday=0;
+  try{ lt=parseInt(localStorage.getItem('btvc-'+GROUP+'-total'),10)||0; if(localStorage.getItem('btvc-'+GROUP+'-day')===ymd) lday=parseInt(localStorage.getItem('btvc-'+GROUP+'-today'),10)||0; }catch(e){}
+  paint(lday,lt);
+  var counted=false; try{ counted=sessionStorage.getItem('btvc-counted-'+GROUP)==='1'; }catch(e){}
+  Promise.all([ get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-total'), get((counted?'get/':'hit/')+NS+'/b-'+GROUP+'-'+ymd) ])
+    .then(function(rs){
+      var t=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:null;
+      var dd=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:null;
+      if(t!==null){ lt=t; try{ localStorage.setItem('btvc-'+GROUP+'-total',String(t)); }catch(e){} }
+      if(dd!==null){ lday=dd; try{ localStorage.setItem('btvc-'+GROUP+'-today',String(dd)); localStorage.setItem('btvc-'+GROUP+'-day',ymd); }catch(e){} }
+      paint(lday,lt);
+    }).catch(function(){ if(!counted){ lt+=1; lday+=1; paint(lday,lt); } });
+  try{ sessionStorage.setItem('btvc-counted-'+GROUP,'1'); }catch(e){}
+  function load(){
+    var box=document.getElementById('btvc-rows'); if(box) box.style.opacity='.45';
+    var st=0, sc=0, vals={};
+    Promise.all(TABS.map(function(t){
+      return Promise.all([
+        get('get/'+NS+'/b-'+t[0]+'-total').catch(function(){return null;}),
+        get('get/'+NS+'/b-'+t[0]+'-'+ymd).catch(function(){return null;})
+      ]).then(function(rs){
+        var c=(rs[0]&&typeof rs[0].value==='number')?rs[0].value:0;
+        var td=(rs[1]&&typeof rs[1].value==='number')?rs[1].value:0;
+        vals[t[0]]=[td,c]; st+=td; sc+=c;
+      });
+    })).then(function(){
+      if(!open) return;
+      TABS.forEach(function(t){
+        var a=dash.querySelector('[data-t="'+t[0]+'"]'), b=dash.querySelector('[data-c="'+t[0]+'"]');
+        if(a)a.textContent=fmt(vals[t[0]][0]); if(b)b.textContent=fmt(vals[t[0]][1]);
+      });
+      var max=1; TABS.forEach(function(t){ max=Math.max(max,vals[t[0]][1]); });
+      TABS.forEach(function(t){ var bar=dash.querySelector('[data-b="'+t[0]+'"]'); if(bar) bar.style.width=Math.round(vals[t[0]][1]/max*100)+'%'; });
+      var a1=document.getElementById('btvc-st'), a2=document.getElementById('btvc-sc');
+      if(a1)a1.textContent=fmt(st); if(a2)a2.textContent=fmt(sc);
+      if(box) box.style.opacity='1';
+    }).catch(function(){ if(box) box.style.opacity='1'; });
+  }
+  function toggle(e){ if(e&&e.stopPropagation) e.stopPropagation(); open=!open; dash.classList.toggle('on',open); if(open) load(); }
+  pill.addEventListener('click',toggle);
+  document.addEventListener('click',function(e){ if(open&&!dash.contains(e.target)&&!pill.contains(e.target)) toggle(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) toggle(); });
+  setTimeout(migrate,600);
+})();
+</script>
+<!-- bigtab-views:end -->
+
+<!-- site-dock:start -->
+<style id="site-dock-css">
+#site-dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(10,14,26,.97);border:1px solid rgba(60,240,197,.35);box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;max-width:calc(100vw - 20px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;isolation:isolate}
+#site-dock::-webkit-scrollbar{display:none}
+#site-dock .sd-pill{position:absolute;top:6px;bottom:6px;left:6px;width:0;border-radius:999px;background:#3cf0c5;z-index:0;pointer-events:none;box-shadow:0 0 0 1px rgba(60,240,197,.55),0 4px 14px rgba(60,240,197,.22);transition:left .3s cubic-bezier(.22,.61,.36,1),width .3s cubic-bezier(.22,.61,.36,1)}
+#site-dock a{position:relative;z-index:1;flex:0 0 auto;padding:7px 13px;border-radius:999px;color:#cfd8e3;text-decoration:none;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .18s ease,transform .1s ease}
+#site-dock a:hover{color:#fff}
+#site-dock a.cur,#site-dock a.cur:hover{color:#06121a}
+#site-dock a:active{transform:scale(.94)}
+@media(max-width:640px){#site-dock{bottom:10px;padding:5px}#site-dock a{padding:6px 10px;font-size:11.5px}#site-dock .sd-pill{top:5px;bottom:5px;left:5px}}
+@media(prefers-reduced-motion:reduce){#site-dock .sd-pill{transition:none}}
+</style>
+<div id="site-dock" role="navigation" aria-label="사이트 바로가기"><span class="sd-pill" aria-hidden="true"></span>
+  <a href="index.html">토지 Land</a>
+  <a href="liberty.html">자유 Liberty</a>
+  <a href="salriki.html">대한민국 살리기</a>
+  <a href="jojakkiso_teukgeom_factsheet.html">조작기소 특검</a>
+  <a href="assembly-reset.html">실질적 국회 해산</a>
+  <a href="juguon-watch.html" class="cur">주권자 감시</a>
+</div>
+<script id="site-dock-js">
+(function(){
+  var d=document.getElementById('site-dock'); if(!d) return;
+  var pill=d.querySelector('.sd-pill');
+  var as=[].slice.call(d.querySelectorAll('a'));
+  var last={};
+  function move(el){ if(!pill||!el) return; pill.style.left=el.offsetLeft+'px'; pill.style.width=el.offsetWidth+'px'; }
+  function setCur(el){ as.forEach(function(a){ a.classList.toggle('cur',a===el); }); move(el); }
+  var cur=d.querySelector('a.cur')||as[0]; setCur(cur);
+  window.addEventListener('resize',function(){ setCur(d.querySelector('a.cur')||as[0]); });
+  window.addEventListener('load',function(){ setCur(d.querySelector('a.cur')||as[0]); });
+  as.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var now=Date.now(), prev=last[a.href]||0;
+      if(prev&&now-prev<340){ last[a.href]=0; location.href=a.getAttribute('href'); return; }
+      last[a.href]=now; setCur(a);
+    });
+  });
+})();
+</script>
+<!-- site-dock:end -->
+
+</body>
+</html>

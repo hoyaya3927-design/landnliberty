@@ -1,0 +1,59 @@
+LINES 3812 IDS 58
+1129	button	#menu-toggle	gt-burger
+1182	div	#mobile-menu	
+1248	div	#page-home	lnl-page
+1252	section	#hero	relative min-h-screen flex items-center 
+1293	section	#problem	py-24 border-t border-ink/5
+1337	section	#privilege	py-24 bg-mist border-t border-ink/5
+1382	section	#dividend	py-24 border-t border-ink/5
+1503	section	#lineage	py-24 bg-mist border-t border-ink/5
+1559	section	#identity	py-24 border-t border-ink/5
+1643	section	#usage	py-24 bg-mist border-t border-ink/5
+1705	section	#finance	py-24 border-t border-ink/5
+1752	section	#global	py-24 bg-mist border-t border-ink/5
+1761	div	#global-tabs	flex flex-wrap gap-2 mb-8
+1852	section	#faq	py-24 border-t border-ink/5
+1898	section	#join	py-28 border-t border-ink/5 relative ove
+1928	div	#sns-links	mt-10 flex justify-center gap-5 text-ink
+1941	div	#sns-modal	sns-modal
+1946	h3	#sns-modal-title	text-2xl font-extrabold mb-1
+1949	button	#sns-copy	rounded-full border border-ink/15 px-3 p
+1979	div	#page-policy	lnl-page
+2002	section	#principles	py-20
+2054	section	#packages	py-20 bg-mist border-t border-ink/5
+2069	section	#tax	py-20 border-t border-ink/5
+2106	section	#laws	py-20 bg-mist border-t border-ink/5
+2133	section	#hundred	py-20 border-t border-ink/5
+2168	section	#messages	py-20 bg-mist border-t border-ink/5
+2202	div	#page-salriki	lnl-page lnl-sal
+2237	section	#calendar	
+2242	div	#d1	num
+2243	div	#d4	num
+2244	div	#d2	num
+2245	div	#d3	num
+2249	section	#principle	
+2287	section	#issues	
+2328	div	#issueGrid	grid
+2407	section	#toolkit	
+2567	section	#demands	
+2598	section	#sentences	
+2621	section	#line	
+2633	section	#promise	
+2650	section	#pledge	
+2654	div	#chk	chk
+3143	div	#page-admin	
+3187	div	#a-gate	a-gate
+3193	div	#a-err	a-err
+3194	button	#a-login	a-primary
+3198	div	#a-console	
+3202	div	#a-updated	a-sub
+3203	div	#a-mode	a-badge
+3207	button	#a-lock	a-ghost
+3219	button	#a-add	a-primary
+3220	button	#a-csv	a-ghost
+3221	button	#a-copy	a-ghost
+3222	button	#a-clear	a-danger
+3224	div	#a-flash	a-note
+3230	div	#a-list	a-list
+3442	div	#site-dock	
+3706	div	#btvc-rows	

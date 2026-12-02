@@ -1,0 +1,180 @@
+<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag debate">논쟁</span> <h3>국회 자기 예산 · 세비</h3><a class="card-more" href="issue-13.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>지방교육재정교부금, 55년 만의 손질</h3><a class="card-more" href="issue-14.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>2030년 총지출 1,005조 전망</h3><a class="card-more" href="issue-15.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>사법개혁 3법</h3><a class="card-more" href="issue-16.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con me rights"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>검찰청 폐지 · 중수청 출범 (10.2)</h3><a class="card-more" href="issue-17.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con me rights"><span class="pillar">헌정·수사공백</span> <span class="tag press">보도</span> <h3>공석의 권력 — 권한은 커졌는데 이름이 없다</h3><a class="card-more" href="issue-18.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con"><span class="pillar">헌정·수사체계</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>공수처 개편안 — 수사는 중수청으로</h3><a class="card-more" href="issue-19.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <span class="tag debate">10.18 갱신</span> <h3>선관위 — 부실의 누적, 부정으로</h3><a class="card-more" href="issue-20.html">자세히 보기 ▸</a><a class="sw-file-link" href="teukgeom.html" style="display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 18px;border:1.5px solid rgba(60,240,197,.65);border-radius:12px;background:rgba(60,240,197,.12);box-shadow:0 0 18px rgba(60,240,197,.22);color:#3cf0c5;font-size:18px;font-weight:800;letter-spacing:.01em;text-decoration:none"><span>선관위 특검 수사 파일</span><span style="flex:0 0 auto;font-size:12.5px;font-weight:700;opacity:.85;white-space:nowrap">기준일 2026.11.09 · 전체 보기 →</span></a></div>
+
+<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>선관위 청사 방호 예산 — 담장 2.7m</h3><a class="card-more" href="issue-21.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag debate">논쟁</span> <h3>중립권력의 설계 · 개헌</h3><a class="card-more" href="issue-22.html">자세히 보기 ▸</a></div>
+
+<div class="card" data-p="con exp rights"><span class="pillar">헌정·표현</span> <span class="tag fact">확정</span> <h3>대북전단 금지 — 안보×표현의 자유</h3><a class="card-more" href="issue-23.html">자세히 보기 ▸</a></div>
+
+</div>
+<div class="note" style="margin-top:22px">🔭 <b>확장 의제(로드맵)</b> — 공공기관·지방공기업 부채 · 조달·보조금·채용 · 연금·건강보험 재정 · 에너지·핵심 공급망 · 재난·산업·생활 안전 · 표현의 자유·개인정보 · <b>주거·토지·지역개발(연구소 특화)</b> · 인구·교육·R&D · <b>미래세대 재정(교부금·기금 승계)</b> · <b>공익신고 통로</b> · <b>지방 훈련장(조례·감사·투표·소환)</b></div>
+</section>
+
+<section id="toolkit">
+<h2>🧰 헌법 안의 행동 툴킷</h2>
+<p class="sub">모두 합법이고, 모두 지금 당장 쓸 수 있습니다. 서명 수보다 중요한 것은 문제를 정확히 분류하는 일입니다.</p>
+<div class="steps"><span>① 공개자료 확인</span><span>② 정보 확보</span><span>③ 오류·위법·정책문제 분류</span><span>④ 시정 요구</span><span>⑤ 불복·감사·입법</span><span>⑥ 결과 공개</span></div>
+<div class="note" style="margin:0 0 26px">긴급한 생명·안전 위험이나 법정 기한이 임박한 사건은 이 흐름보다 <b>신고·구제·법률 검토가 먼저</b>입니다. 법률 기한은 게시 전 변호사가 조문을 다시 확인합니다 — 기한을 틀리게 쓰면 시민이 불리합니다.</div>
+<table>
+<tr><th>도구</th><th>법적 근거</th><th>방법 / 링크</th></tr>
+<tr><td>국민동의청원</td><td>헌법 제26조, 국회법</td><td>공개 후 30일 안에 5만 명이 동의하면 접수·상임위 회부(법률 통과를 뜻하지는 않음) · <a href="https://petitions.assembly.go.kr" target="_blank">petitions.assembly.go.kr</a> — 1호 후보는 <b>선관위 외부 감사 제도화</b> 또는 <b>기금 주요 항목 변경의 국회 통제</b></td></tr>
+<tr><td>정보공개청구</td><td>정보공개법</td><td>통상 청구일부터 10일 내 공개 여부 결정(부득하면 10일 연장). 문서명·기간·기관·형식을 특정하고 부분공개도 함께 요청. “왜 그랬냐”가 아니라 문서명만. 비공개 시 이의신청·행정심판·행정소송 · <a href="https://www.open.go.kr" target="_blank">open.go.kr</a></td></tr>
+<tr><td>국민감사청구</td><td>부패방지권익위법</td><td>18세 이상 300명 이상 연서로 감사원에 감사 청구. 감사원 권한 밖·수사·재판 관련 사항은 제한. 선관위에는 헌재 결정으로 안 닿을 수 있음 — 메뉴에 예외 명시 · <a href="https://www.bai.go.kr" target="_blank">bai.go.kr</a></td></tr>
+<tr><td>비실명 대리신고</td><td>부패방지권익위법</td><td>신고자 신원을 변호사가 봉인해 권익위에 제출하는 법적 절차 — 사이트 익명 게시글과 다릅니다. 공익신고는 내부자가 빈총 지침·용지 결재·기금 전용을 말할 통로 — 신상 털기의 정반대로 설계</td></tr>
+<tr><td>예산 감시</td><td>국가재정법</td><td>열린재정(<a href="https://www.openfiscaldata.go.kr" target="_blank">openfiscaldata.go.kr</a>), 국회예산정책처(<a href="https://www.nabo.go.kr" target="_blank">nabo.go.kr</a>), 예산낭비신고·불법지출 시정요구(제100조), 국민참여예산</td></tr>
+<tr><td>헌법소원·재판소원</td><td>헌법재판소법 제68·69조</td><td>기본권을 직접 침해받은 당사자가 청구 — 침해를 안 날부터 90일, 발생일부터 1년. 재판소원(확정재판, 요건 제한)은 확정일부터 30일. ‘많이’보다 ‘정확하게’</td></tr>
+<tr><td>선거 참관</td><td>공직선거법 제161·181조</td><td>투표 참관(정당·후보 추천) / 개표 참관(선거권자 신청, 자격 제한·추첨 선정) · <a href="https://www.nec.go.kr" target="_blank">nec.go.kr</a></td></tr>
+<tr><td>선거 쟁송</td><td>공직선거법 제219~229조</td><td>대선·총선: 선거일부터 30일 이내 대법원 선거소송 / 지방선거: 14일 이내 소청, 결정 불복 시 10일 이내 소송. 선거무효는 ‘결과에 영향을 미쳤는지’ 별도 판단. 증거보전(제228조)은 정당·후보자 절차</td></tr>
+<tr><td>지방자치 도구</td><td>지방자치법 제21·22조 등</td><td>주민감사청구(연서: 시·도 300 / 인구 50만↑ 200 / 기타 150명 이내, 사무 종료 후 3년 이내) · 주민소송(90일, 감사 선행) · 주민소환(지방 공직자 대상) · 조례 발안 · 주민참여예산 · <a href="https://www.juminegov.go.kr" target="_blank">juminegov.go.kr</a> — 중앙 저항 버튼은 없고, 로컬 버튼은 있습니다</td></tr>
+<tr><td>평화적 집회·결사</td><td>헌법 제21조, 집시법 제6조</td><td>옥외집회는 원칙적으로 시작 720시간 전부터 48시간 전까지 신고. 신고는 허가가 아님. 비폭력 — 공무를 물리적으로 막는 봉쇄·점거는 정당성을 잃습니다</td></tr>
+<tr><td>🔐 내 정보 지키기</td><td>개인정보보호법 제39조의2</td><td>명의도용 방지(<a href="https://www.msafer.or.kr" target="_blank">엠세이퍼</a>), 금감원 개인정보노출자 사고예방시스템, 여신거래 안심차단, 내 계좌 한눈에(어카운트인포), 분쟁조정·법정손해배상(300만 원 이하), 해킹 신고 118. 정치 내비게이션과 분리된 별도 화면으로 운영</td></tr>
+</table>
+
+<h3 class="sec">🏛 공공 서류·청구 창구 — 바로가기</h3>
+<p class="sub">서류 작성·근거 확인·청구 제출에 쓰는 공공 사이트만 모았습니다. 전부 공식 도메인이며 새 탭으로 열립니다.</p>
+<div class="grid gov">
+<a class="card" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer"><h3>정부24</h3><p>주민·가족·등기·토지대장 등 증명서 발급과 전자민원의 첫 관문</p><em>www.gov.kr</em></a>
+<a class="card" href="https://www.iros.go.kr" target="_blank" rel="noopener noreferrer"><h3>대법원 인터넷등기소</h3><p>등기부등본·법인등기 발급 — 부동산 서류의 기본</p><em>www.iros.go.kr</em></a>
+<a class="card" href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer"><h3>홈택스</h3><p>납세증명서·과세증명·재산세 내역 — 재정·세제 논쟁의 원자료</p><em>www.hometax.go.kr</em></a>
+<a class="card" href="https://www.eum.go.kr" target="_blank" rel="noopener noreferrer"><h3>세움터</h3><p>건축물대장·인허가 이력 조회 — 주거·재개발 쟁점 확인</p><em>www.eum.go.kr</em></a>
+
+
+
+
+<a class="card" href="https://kosis.kr" target="_blank" rel="noopener noreferrer"><h3>KOSIS 국가통계포털</h3><p>인구·가계·토지 통계 — 숫자 주장의 출처 확인</p><em>kosis.kr</em></a>
+<a class="card" href="https://www.archives.go.kr" target="_blank" rel="noopener noreferrer"><h3>국가기록원</h3><p>행정문서·영구기록물 검색 — 과거 답변 기록 추적</p><em>www.archives.go.kr</em></a>
+
+<a class="card" href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer"><h3>국민신문고</h3><p>민원·생활불편·정책제안 접수 — 기관 응답 기록이 남습니다</p><em>www.epeople.go.kr</em></a>
+<a class="card" href="https://www.clean.go.kr" target="_blank" rel="noopener noreferrer"><h3>청렴포털 (국민권익위)</h3><p>부패·공익신고 접수 — 비실명 대리신고는 권익위만 가능</p><em>www.clean.go.kr</em></a>
+<a class="card" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer"><h3>개인정보분쟁조정위원회</h3><p>분쟁조정·집단분쟁조정 신청 — 유출 피해 구제 트랙</p><em>www.kopico.go.kr</em></a>
+<a class="card" href="https://www.humanrights.go.kr" target="_blank" rel="noopener noreferrer"><h3>국가인권위원회</h3><p>진정 접수 — 군인권보호관 조사 요청 등 인권 침해 구제</p><em>www.humanrights.go.kr</em></a>
+</div>
+<div class="note">📌 <b>서류 작성 순서 추천</b> — ① 법령정보센터에서 조문 확인 → ② 관보·국회 회의록으로 공포·발언 확인 → ③ 정부24·인터넷등기소·세움터에서 증명서 수집 → ④ 정보공개포털로 문서 청구 → ⑤ 구제가 필요하면 국민신문고·청렴포털·분쟁조정·인권위. 링크가 끊기면 기관명으로 검색하세요 — 도메인은 바뀌어도 기관은 남습니다.</div>
+<h3 class="sec">📄 바로 쓰는 서식 × 🧾 청구서 마법사</h3>
+<p class="sub" style="margin:-2px 0 14px">서식과 마법사를 한 칸에 합쳤습니다. ① 5문항으로 초안을 잡고 ② 아래 이슈별 초안을 펼쳐 ③ 접수처에 그대로 붙여넣으세요.</p>
+<details><summary>① 정보공개청구 — 경계 지침 감사 문서 (안보판)</summary><div class="body">
+<p><b>제목:</b> 경계작전 지침 변경 관련 비밀 제외 문서 공개 청구</p>
+<p style="margin-top:8px"><b>기간·기관·문서:</b> 2026-01-01 ~ 2026-10-05, 국방부 — 전방 부대 탄약 휴대·삽탄 관련 감사 결과, 기관 경고 통지, 지침 개정 공문 목록. 전자파일.</p>
+<p style="margin-top:8px">공개 가능한 요약본, 시정조치 요구서, 후속 조치 이행점검 문서의 공개를 요청합니다. 군사기밀·개인정보 등 비공개 대상이 포함돼 있다면 해당 부분을 가린 <b>부분공개</b>를 요청합니다. 비공개·부존재 결정 시 관련 법적 근거와 구체적 사유를 밝혀 주시기 바랍니다.</p>
+<p style="margin-top:8px">※ <b>부대 위치·작전계획·교전 수칙 전문은 청구하지 않습니다.</b> 묻는 범위는 책임·예산·규정·징계로 고정하세요.</p>
+</div></details>
+<details><summary>② 미래대응기금 의견서 — 국회 법안 심사용 (재정판)</summary><div class="body">
+<p><b>기간·기관·문서:</b> 2026-08-01 ~ 2026-10-05, 기획예산처 — 미래대응기금 설치 근거 법안, 30% 변경 권한 관련 국가재정법 개정안, 4대 계정 사업 목록. 전자파일.</p>
+<p style="margin-top:8px">다음을 법안·운용계획 심사에 반영해 주시기 바랍니다.</p>
+<p style="margin-top:8px">① 기존 회계·기금과의 <b>중복 검토</b>　② 잠재성장률·인적자본 형성 등 <b>성과 기준</b>　③ 연중 운용계획 변경의 <b>보고·승인 절차</b>　④ 사업 소관 상임위원회와의 <b>연계 심사</b>　⑤ 저성과 사업의 <b>축소·종료 기준</b>　⑥ 변경 재량 <b>20% 이하</b>로 축소</p>
+</div></details>
+<details><summary>③ 국회 예산 점검 요청서 — 항목 겨냥형</summary><div class="body">
+<p>대상 사업·경비: ㅇㅇ / 정부안 또는 요구액: ㅇㅇ / 확인한 자료: ㅇㅇ</p>
+<p style="margin-top:8px">문제: 중복 · 성과 부족 · 증빙 불명확 · 위법 의심<br>요청 자료: 집행내역·계약·결과보고서·평가<br>제안: 공개 · 감액 · 조건부 편성 · 제도개선<br>예상 영향 및 보호할 기능: ㅇㅇ</p>
+<p style="margin-top:8px">“전액 삭감”보다 <b>어느 항목을 얼마나 조정할지</b>가 명확한 문서가 심사에 유용합니다.</p>
+</div></details>
+<details><summary>④ 정보공개청구 — 선거관리 기록 (선관위판)</summary><div class="body">
+<p><b>기간·기관·문서:</b> 2024-01-01 ~ 2026-08-31, 중앙선거관리위원회 — 투표지분류기 검수보고서·장애보고서·유지보수 계약서, 투표함 인계·봉인 기록, 통계 수정 이력. 전자파일.</p>
+<p style="margin-top:8px">조작 여부를 단정하려는 것이 아니라, <b>기록이 존재하고 보존되는지</b>를 확인하려는 청구입니다. 부분공개도 함께 요청합니다.</p>
+</div></details>
+
+<details class="wiz" open><summary>🧾 청구서 마법사 — 5문항이면 초안 완성</summary><div class="body">
+<div class="grid">
+<div class="pcard"><b>1</b><span>어느 기관인가? (부서·과까지)</span></div>
+<div class="pcard"><b>2</b><span>무슨 문서인가? (문서명을 특정)</span></div>
+<div class="pcard"><b>3</b><span>어느 기간인가? (시작일~종료일)</span></div>
+<div class="pcard"><b>4</b><span>전자파일로 받을 것인가?</span></div>
+<div class="pcard"><b>5</b><span>비공개면 불복(이의신청·심판·소송)할 것인가?</span></div>
+</div>
+</div></details>
+<h3 class="sec" style="margin-top:30px">🗂 이슈별 청구 초안 — 펼쳐서 바로 쓰기</h3>
+<p class="sub" style="margin-bottom:14px">트래커 42건을 7축으로 묶었습니다. 그중 지금 바로 낼 수 있는 12건은 초안까지 만들어 뒀습니다. <b style="color:#ffc94d">○○</b>는 채우는 자리이고, 접수 전에 사실관계·기한을 한 번 더 확인하세요.</p>
+<div class="axmap"><table>
+<tr><th>축</th><th>먼저 쓸 서식</th><th>접수처</th></tr>
+<tr><td>🛡 안보</td><td>정보공개청구(국방부) · 국민동의청원 · 국민감사청구(방위사업)</td><td>open.go.kr · petitions.assembly.go.kr · bai.go.kr</td></tr>
+<tr><td>💰 재정</td><td>예산 점검 요청서 · 정보공개청구(기재부) · 국민감사청구</td><td>open.go.kr · bai.go.kr</td></tr>
+<tr><td>⚖ 헌정</td><td>국민동의청원 · 정보공개청구(법무부·선관위) · 국회 공개 요구</td><td>petitions.assembly.go.kr · open.go.kr</td></tr>
+<tr><td>🔐 내 정보</td><td>정보공개청구(원본·로그) → 비공개 시 이의신청</td><td>open.go.kr</td></tr>
+<tr><td>🗣 표현</td><td>국민동의청원 · 위헌 소지 시 헌법소원 안내</td><td>petitions.assembly.go.kr</td></tr>
+<tr><td>🌱 미래세대</td><td>정보공개청구(기금) · 국민감사청구</td><td>open.go.kr · bai.go.kr</td></tr>
+<tr><td>🤝 기본권</td><td>국민동의청원 · 국가인권위 진정</td><td>petitions.assembly.go.kr · humanrights.go.kr</td></tr>
+</table></div>
+
+<details class="draft"><summary>① 선관위 특검 — 직원 8명 구속영장 · 투표록 위·변조<span class="dm">11.18 · 11.23</span></summary><div class="body">
+<p><b>국민동의청원</b> — 11.18 선관위 직원 8명(중앙 3·시도 5) 구속영장 청구, 11.23 영장실질심사에서 실시간 투표율 허위 입력·투표록 위·변조 혐의가 다뤄졌습니다. 요청: ① 특검 수사 대상·기한·연장 사유 공개 ② 기관 차원의 지시 여부 규명 ③ 투표록 원본·수정 이력 보전.</p>
+<p><b>정보공개청구</b> — 중앙선거관리위원회 / ○○시·도선거관리위원회: 2026.○○.○○~11.30 투표록 원본 파일, 수정 이력, 접속 로그, 결재 문서, 내부 지시(메신저 포함) 목록. 일부 비공개 시 부분공개 요청.</p>
+<p><b>국민감사청구</b> — 선관위는 감사원 감사 대상이 아니므로(헌재 2023헌라5) 선관위 자체를 대상으로는 낼 수 없습니다. 대신 선거사무를 위탁·지원한 ○○기관의 계약·집행을 대상으로 300명 연서 청구.</p>
+<p class="hint">접수: petitions.assembly.go.kr · open.go.kr · bai.go.kr / 청원은 30일 내 5만 명 동의 시 상임위 회부.</p>
+</div></details>
+
+<details class="draft"><summary>② 계수기 담합 — 10년 수의계약 175억<span class="dm">11.18</span></summary><div class="body">
+<p><b>국민동의청원</b> — 10년 수의계약 175억, 업체 2곳 사무실·주거지 수색(34명). 요청: 계약·검수·이해충돌 기록 전수 공개와 조달 방식 개편.</p>
+<p><b>정보공개청구</b> — 조달청·○○선관위: 계약서, 수의계약 사유서, 검수조서, 업체 임원·지분 변동, 하자 처리 내역.</p>
+<p><b>국민감사청구</b> — 300명 연서로 감사원에 계약·검수 부실 및 이해충돌 방지 의무 위반 감사 청구.</p>
+</div></details>
+
+<details class="draft"><summary>③ 투표록 조직적 수정 지시<span class="dm">11.4</span></summary><div class="body">
+<p><b>국민동의청원</b> — “경찰 수사 전 사후 수정 지시” 단서, 10개 부서 44명 투입. 요청: 지시 계통과 책임 소재 규명.</p>
+<p><b>정보공개청구</b> — 부서별 업무분장, 수정 권한 계정 목록, 서버 접근 로그, 사후 수정 내역 대장.</p>
+<p><b>국민감사청구</b> — 선거사무 위탁·지원 기관의 전산 운영 실태 감사 청구.</p>
+</div></details>
+
+<details class="draft"><summary>④ 국과수·공소청 감정 의뢰 700여 장<span class="dm">11.8</span></summary><div class="body">
+<p><b>국민동의청원</b> — 700여 장 분야별 선별 의뢰의 기준과 보전 조치 공개, 감정 결과의 독립 검증.</p>
+<p><b>정보공개청구</b> — 의뢰 목록, 분야별 선별 기준, 회신 결과, 재감정 여부.</p>
+<p><b>국민감사청구</b> — 감정 위탁 절차의 적정성과 예산 집행 감사 청구.</p>
+</div></details>
+
+<details class="draft"><summary>⑤ 2027 예산 820.9조 — 12.2 본심사<span class="dm">12.2</span></summary><div class="body">
+<p><b>국민동의청원</b> — +12.8% 증액의 사업별 근거 공개와 특검 수사기간·예산 심사 일정 분리.</p>
+<p><b>정보공개청구</b> — 부처별 산출근거서, 증액 사업 목록, 성과지표, 전년도 집행 실적.</p>
+<p><b>국민감사청구</b> — 집행 후 300명 연서 감사 청구. 지금은 국회 예산 점검 요청서(항목 겨냥형)로.</p>
+</div></details>
+
+<details class="draft"><summary>⑥ 대장동 항소 포기 · 공소취소<span class="dm">11.30</span></summary><div class="body">
+<p><b>국민동의청원</b> — 항소 포기·공소취소 지휘의 결재 기록과 법리 검토 문서 공개.</p>
+<p><b>정보공개청구</b> — 법무부·대검: 지휘 기록, 회의록, 검토 의견. 비공개 결정 시 이의신청.</p>
+<p><b>국민감사청구</b> — 검찰은 감사원 감사 대상이 아니므로 국회·공수처에 공개 요구.</p>
+</div></details>
+
+<details class="draft"><summary>⑦ 개헌 자문위 구성·운영<span class="dm">11.16</span></summary><div class="body">
+<p><b>국민동의청원</b> — 자문위 구성·운영 규칙과 여야 합의체 구성 여부 공개.</p>
+<p><b>정보공개청구</b> — 위원 명단, 회의록, 이해충돌 신고 내역.</p>
+<p><b>국민감사청구</b> — 해당 없음. 국회 차원의 정보공개 요구로 대체.</p>
+</div></details>
+
+<details class="draft"><summary>⑧ 검찰청 폐지 · 중수청 인사<span class="dm">11.29</span></summary><div class="body">
+<p><b>국민동의청원</b> — 인사 기준·검증 절차 공개와 이해충돌 점검.</p>
+<p><b>정보공개청구</b> — 인사 기록, 심사 기준, 직무 관련 자료.</p>
+<p><b>국민감사청구</b> — 감사원에 인사 운영 적정성 감사 청구.</p>
+</div></details>
+
+<details class="draft"><summary>⑨ 대북전단 금지 · 표현의 자유<span class="dm">기본권</span></summary><div class="body">
+<p><b>국민동의청원</b> — 과잉금지·일몰·재검토 조항 명문화 요구.</p>
+<p><b>정보공개청구</b> — 단속 기준, 적용 사례, 처분 내역.</p>
+<p><b>국민감사청구</b> — 해당 없음. 위헌 소지가 있으면 헌법소원 안내.</p>
+</div></details>
+
+<details class="draft"><summary>⑩ 미래대응기금 162.3조<span class="dm">재정</span></summary><div class="body">
+<p><b>국민동의청원</b> — 중복·성과 기준과 국회 통제 명문화.</p>
+<p><b>정보공개청구</b> — 운용계획, 사업 목록, 선정 기준, 변경 이력.</p>
+<p><b>국민감사청구</b> — 기금 운용 실태 감사 청구(300명 연서).</p>
+</div></details>
+
+<details class="draft"><summary>⑪ 지방교육재정교부금 개편<span class="dm">미래세대</span></summary><div class="body">
+<p><b>국민동의청원</b> — 개편 목적·대체 재원·성과·승계 조항 공개.</p>
+<p><b>정보공개청구</b> — 산정 자료, 시뮬레이션 결과, 학교별 영향.</p>
+<p><b>국민감사청구</b> — ○○교육청 재정 운용 감사 청구.</p>
+</div></details>
+
+<details class="draft"><summary>⑫ 공수처 개편 · 사건 처리<span class="dm">헌정</span></summary><div class="body">
+<p><b>국민동의청원</b> — 사건 배당·기각 사유 공개와 독립성 보장 장치.</p>
