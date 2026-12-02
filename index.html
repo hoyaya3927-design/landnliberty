@@ -981,6 +981,15 @@ table th { white-space: nowrap; }
 .tk7 a{color:#0F766E;font-weight:700;text-decoration:none}
 @media(max-width:640px){.tk7{padding:16px}}
 </style>
+<style id="ta-popup-css">
+/* ===== 스레드 아카이브 팝업의 집 ===== */
+.ta-dot{width:6px;height:6px;border-radius:50%;background:#AF2F26;box-shadow:0 0 0 4px rgba(175,47,38,.18);flex:none}
+.ta-q{color:#E0553F;text-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  .ta-panel{transition:none;transform:none;opacity:1}
+  .ta-backdrop{transition:none;opacity:1}
+}
+</style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -1041,7 +1050,7 @@ table th { white-space: nowrap; }
           <a class="st" href="assembly-record-map.html">22대 국회 전과지도</a>
         </div>
         <div class="st-row" data-g="watch" hidden>
-          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="juguon-watch.html">감시 허브</a>          <a class="st" href="dossier-index.html">청문회 감시</a>
+          <a class="st" href="dossier-index.html">청문회 감시</a>
           <a class="st" href="bills-watch-index.html">법률안-결정 감시</a>
           <a class="st" href="thread-archive.html" data-ta-open aria-haspopup="dialog">스레드 카드뉴스 20장</a>
         </div>
@@ -1105,7 +1114,6 @@ table th { white-space: nowrap; }
       <div class="mm-g">
         <b>주권자 감시</b>
         <div class="mm-l">
-          <a href="juguon-watch.html">감시 허브</a>
           <a href="dossier-index.html">청문회 감시</a>
           <a href="bills-watch-index.html">법률안-결정 감시</a>
           <a href="thread-archive.html" data-ta-open aria-haspopup="dialog">스레드 카드뉴스 20장</a>
@@ -1155,30 +1163,6 @@ table th { white-space: nowrap; }
   </a>
 </section>
 
-<!-- ===== 스레드 아카이브 팝업 입구 ===== -->
-<section id="thread-archive" class="ta-band" aria-labelledby="ta-band-title">
-  <div class="ta-band-glow" aria-hidden="true"></div>
-  <div class="ta-band-in">
-    <div>
-      <p class="ta-kicker"><span class="ta-dot" aria-hidden="true"></span>Thread Archive · 2024.12 계엄의 밤</p>
-      <h2 id="ta-band-title" class="ta-title">“너… 윤석열을<br />지지해?” <span class="ta-q">왜?</span></h2>
-      <p class="ta-desc">정치에 아무 관심 없던 평범한 2030이 <b>카드뉴스 20장</b>에 남긴 기록.<br class="hidden sm:block" />
-        원문 순서 그대로, 한 장도 빼지 않고. 팝업으로 바로 펼쳐 봅니다.</p>
-      <div class="ta-actions">
-        <a href="thread-archive.html" class="ta-btn" data-ta-open aria-haspopup="dialog">카드뉴스 20장 팝업으로 보기 <i class="fa-solid fa-up-right-from-square"></i></a>
-        <a href="thread-archive.html" target="_blank" rel="noopener" class="ta-btn-ghost">새 창으로 크게 보기 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-    </div>
-    <div class="ta-band-meta">
-      <dl>
-        <div><dt>PAGES</dt><dd>20</dd></div>
-        <div><dt>CHAPTERS</dt><dd>4</dd></div>
-        <div><dt>AUTHOR</dt><dd>?</dd></div>
-      </dl>
-      <p class="ta-note">작성자 미상 · 스레드 원문 순서 보존<br />이미지 20장 수록 · 4.4MB</p>
-    </div>
-  </div>
-</section>
 
 <!-- ===== 문제 제기 ===== -->
 <section id="problem" class="py-24 border-t border-ink/5">
@@ -3777,4 +3761,95 @@ body.admin-mode{background:#F5F7FA}
 
 
 
+
+<!-- ===== 스레드 아카이브 팝업창(클릭 시 오픈) ===== -->
+<div id="ta-modal" class="ta-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ta-modal-title">
+  <div class="ta-backdrop" data-ta-close></div>
+  <div class="ta-panel" role="document">
+    <div class="ta-head">
+      <div class="ta-head-txt">
+        <p class="ta-head-eyebrow"><span class="ta-dot" aria-hidden="true"></span>Thread Archive · 20 Cards</p>
+        <h2 id="ta-modal-title">“너… 윤석열을 지지해?” <span class="ta-q">왜?</span></h2>
+      </div>
+      <div class="ta-head-act">
+        <a id="ta-new" class="ta-new" href="thread-archive.html" target="_blank" rel="noopener" title="새 창으로 열기"><i class="fa-solid fa-up-right-from-square"></i><span>새 창</span></a>
+        <button type="button" class="ta-x" data-ta-close aria-label="팝업 닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="ta-body">
+      <div class="ta-load" id="ta-load"><span></span>아카이브 불러오는 중…</div>
+      <iframe id="ta-frame" title="“너… 윤석열을 지지해?” 왜? — 스레드 카드뉴스 20장 아카이브" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="ta-foot">
+      <span>원문: 스레드 카드뉴스 20장 · 작성자 미상</span>
+      <span>ESC 로 닫기</span>
+    </div>
+  </div>
+</div>
+<script id="ta-popup-js">
+(function(){
+  var modal=document.getElementById('ta-modal');
+  if(!modal) return;
+  function open(e){ if(e) e.preventDefault(); modal.hidden=false; requestAnimationFrame(function(){ modal.classList.add('on'); }); document.body.style.overflow='hidden'; }
+  function close(){ modal.classList.remove('on'); setTimeout(function(){ modal.hidden=true; },260); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-ta-open]').forEach(function(a){ a.addEventListener('click',open); });
+  modal.addEventListener('click',function(e){
+    if(e.target.classList.contains('ta-backdrop')||e.target.closest('[data-ta-close],.ta-close,.ta-x')) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) close(); });
+})();
+</script>
+<style id="mini-popup-css">
+.lnl-mini{position:fixed;z-index:2147483000;width:340px;background:#F3F0E8;border:1px solid rgba(20,23,28,.18);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s cubic-bezier(.22,.72,.36,1)}
+.lnl-mini.on{opacity:1;transform:none}
+.lnl-mini[hidden]{display:none!important}
+#lnlMiniCho{right:372px;top:calc(50% - 233px)}
+#lnlMiniYsn{right:18px;top:calc(50% - 233px)}
+.lnl-mini-head{display:flex;align-items:center;gap:8px;padding:9px 10px 8px;background:linear-gradient(180deg,#14171C,#1d2127);color:#F3F0E8}
+.lnl-mini-dot{width:6px;height:6px;border-radius:50%;background:#AF2F26;box-shadow:0 0 0 3px rgba(175,47,38,.25);flex:none}
+.lnl-mini-title{flex:1;min-width:0;font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnl-mini-x{flex:none;width:22px;height:22px;border:0;border-radius:50%;cursor:pointer;background:rgba(243,240,232,.12);color:rgba(243,240,232,.85);font-size:11px;line-height:1}
+.lnl-mini-x:hover{background:#AF2F26;color:#fff}
+.lnl-mini-body{position:relative;height:400px;background:#EFEDE6}
+.lnl-mini-body iframe{display:block;width:100%;height:100%;border:0}
+.lnl-mini-foot{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid rgba(20,23,28,.12);font-family:'IBM Plex Mono','D2Coding',monospace;font-size:9px;letter-spacing:.08em;color:rgba(20,23,28,.55)}
+.lnl-mini-foot a,.lnl-mini-foot button{color:#AF2F26;font-weight:700;text-decoration:none;border:0;border-bottom:1px solid rgba(175,47,38,.35);background:none;padding:0;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer}
+@media(max-width:680px){
+  .lnl-mini{width:calc(50vw - 20px)}
+  .lnl-mini-body{height:56vw}
+  #lnlMiniCho{left:12px;bottom:12px;top:auto}
+  #lnlMiniYsn{right:12px;bottom:12px;top:auto}
+}
+</style>
+<div class="lnl-mini" id="lnlMiniCho" hidden>
+  <div class="lnl-mini-head"><span class="lnl-mini-dot"></span><span class="lnl-mini-title">조영무 소장의 초양극화 경고!</span><button class="lnl-mini-x" data-mini-close aria-label="닫기">&#10005;</button></div>
+  <div class="lnl-mini-body"><iframe data-mini-src="cho-yanggeuk.html" title="조영무 소장의 초양극화 경고!" referrerpolicy="no-referrer"></iframe></div>
+  <div class="lnl-mini-foot"><span>초양극화 리포트</span><a href="cho-yanggeuk.html" target="_blank" rel="noopener">크게 보기 &#8599;</a></div>
+</div>
+<div class="lnl-mini" id="lnlMiniYsn" hidden>
+  <div class="lnl-mini-head"><span class="lnl-mini-dot"></span><span class="lnl-mini-title">&#8220;너&#8230; 윤석열을 지지해?&#8221; 왜?</span><button class="lnl-mini-x" data-mini-close aria-label="닫기">&#10005;</button></div>
+  <div class="lnl-mini-body"><iframe data-mini-src="thread-archive.html" title="너… 윤석열을 지지해? 왜?" referrerpolicy="no-referrer"></iframe></div>
+  <div class="lnl-mini-foot"><span>카드뉴스 20장</span><button data-open-ta>크게 보기 &#8599;</button></div>
+</div>
+<script id="mini-popup-js">
+(function(){
+  try{
+  var KEY='lnl_mini_seen';
+  var TEST=/[?&#]popuptest/.test(location.href);
+  if(!TEST && localStorage.getItem(KEY)) return;
+  var cho=document.getElementById('lnlMiniCho'), ysn=document.getElementById('lnlMiniYsn');
+  if(!cho||!ysn) return;
+  function show(el){ el.hidden=false; var f=el.querySelector('iframe'); if(f&&!f.src) f.src=f.getAttribute('data-mini-src'); requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on');});}); }
+  function close(el){ el.classList.remove('on'); setTimeout(function(){ el.hidden=true; },400); }
+  cho.addEventListener('click',function(e){ if(e.target.closest('[data-mini-close]')) close(cho); });
+  ysn.addEventListener('click',function(e){
+    if(e.target.closest('[data-mini-close]')){ close(ysn); return; }
+    if(e.target.closest('[data-open-ta]')){ close(ysn); var a=document.querySelector('[data-ta-open]'); if(a) a.click(); }
+  });
+  setTimeout(function(){ show(cho); },700);
+  setTimeout(function(){ show(ysn); },1500);
+  if(!TEST) localStorage.setItem(KEY,'1');
+  }catch(err){ console.warn('mini popup skipped:',err); }
+})();
+</script>
 </body></html>
