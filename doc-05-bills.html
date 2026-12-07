@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOC 2026-106 · 초한전 24전법 대응 대한민국 7대 입법 패키지 종합 정책 백서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10141c; --panel:#181f2b; --panel2:#1d2635; --line:rgba(233,228,216,.14);
+  --text:#e9e4d8; --muted:#9aa3ad; --zhu:#d8453a; --brass:#c9a96a; --teal:#4fa3a5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:linear-gradient(rgba(233,228,216,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(233,228,216,.03) 1px,transparent 1px);background-size:64px 64px}
+main{position:relative;z-index:1}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(201,169,106,.35)}
+a:hover{color:var(--text);border-bottom-color:var(--text)}
+.topnav{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
+.topnav .brand{color:var(--zhu);font-weight:600;margin-right:8px}
+.topnav a{border-bottom:none;color:var(--muted);padding:3px 8px;border:1px solid transparent}
+.topnav a:hover{color:var(--text);border:1px solid var(--line)}
+.topnav a.here{color:var(--text);border:1px solid var(--line);background:var(--panel)}
+.mast{padding:56px 0 36px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start}
+.seal{width:96px;height:96px;background:var(--zhu);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:52px;font-weight:900;border-radius:6px;box-shadow:0 6px 24px rgba(216,69,58,.28);transform:rotate(-2deg)}
+.docno{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--brass);margin-bottom:10px}
+h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(25px,3.8vw,36px);line-height:1.28;letter-spacing:-.01em}
+.subtitle{color:var(--muted);margin-top:12px;font-size:15.5px}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:2px}
+.chip.red{border-color:rgba(216,69,58,.5);color:#f08a80}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.18em;color:var(--zhu);margin-bottom:10px}
+h2{font-family:'Noto Serif KR',serif;font-weight:800;font-size:26px;margin-bottom:18px;line-height:1.35}
+h3{font-family:'Noto Serif KR',serif;font-weight:700;font-size:19px;margin:26px 0 10px;color:#f3ead9}
+p{margin-bottom:14px}
+strong{color:#fff}
+em{font-style:normal;color:var(--brass)}
+.lead{background:linear-gradient(180deg,rgba(216,69,58,.08),transparent);border:1px solid rgba(216,69,58,.3);border-left:3px solid var(--zhu);padding:22px 24px;margin-bottom:8px}
+.lead p{margin-bottom:10px}
+.tblwrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid rgba(233,228,216,.3);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(233,228,216,.03)}
+td.num{font-family:'IBM Plex Mono',monospace;color:var(--brass)}
+.clause{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:3px;padding:16px 20px;margin:14px 0;font-size:14.2px}
+.clause b{color:#fff}
+.clause .cl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--brass);display:block;margin-bottom:6px}
+.pill{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:2px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.done{border-color:rgba(79,163,165,.5);color:var(--teal)}
+.pill.p1{border-color:rgba(201,169,106,.5);color:var(--brass)}
+.pill.p2{border-color:rgba(216,69,58,.5);color:#f08a80}
+.note{border:1px dashed rgba(201,169,106,.45);background:rgba(201,169,106,.06);padding:16px 20px;margin:20px 0;font-size:14px;color:#ddd6c4;border-radius:3px}
+.warn{border:1px solid rgba(79,163,165,.4);background:rgba(79,163,165,.07);padding:16px 20px;margin:20px 0;font-size:14px;border-radius:3px}
+.warn b{color:var(--teal)}
+.danger{border:1px solid rgba(216,69,58,.45);background:rgba(216,69,58,.07);padding:16px 20px;margin:20px 0;font-size:14px;border-radius:3px}
+.danger b{color:#f08a80}
+.sidecards{display:flex;flex-direction:column;gap:12px;justify-self:end;width:230px}
+.side{display:block;background:#f5f1e6;border:1px solid #dcd6c2;border-top:3px solid var(--zhu);border-bottom:1px solid #dcd6c2;border-radius:3px;padding:14px 16px 12px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.side:hover{background:#eee8d5;border-color:#b9ac86;border-top-color:var(--zhu);transform:translateY(-2px)}
+.side .side-k{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#8a6d2f;margin-bottom:7px}
+.side .side-t{display:block;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:800;color:#161a14;line-height:1.35;margin-bottom:5px}
+.side .side-d{display:block;font-size:12px;color:#575243;line-height:1.55;margin-bottom:9px}
+.side .side-g{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#7c611f;letter-spacing:.06em}
+.ladder{margin:26px 0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.ladder .step{display:grid;grid-template-columns:64px 1fr;gap:0;border-bottom:1px solid var(--line)}
+.ladder .step:last-child{border-bottom:none}
+.ladder .n{background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:26px;font-weight:900;color:var(--zhu);border-right:1px solid var(--line)}
+.ladder .c{padding:14px 18px}
+.ladder .t{font-weight:700;font-size:15.5px;margin-bottom:4px}
+.ladder .d{font-size:13.8px;color:var(--muted)}
+.ladder .d b{color:var(--text);font-weight:500}
+footer{padding:34px 0 60px;color:var(--muted);font-size:13px}
+@media(max-width:640px){.mast{grid-template-columns:1fr}.seal{width:72px;height:72px;font-size:42px}.sidecards{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;background:rgba(9,13,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid #273229;padding:9px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none"><a href="index-chaohan.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;color:#c9c6b9;border:1px solid #273229">총론</a><a href="doc-01-chaohan.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;color:#c9c6b9;border:1px solid #273229">① 초한전</a><a href="doc-02-samjeon.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;color:#c9c6b9;border:1px solid #273229">② 삼전</a><a href="doc-03-hongkong.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;color:#c9c6b9;border:1px solid #273229">③ 홍콩</a><a href="doc-04-korea.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;color:#c9c6b9;border:1px solid #273229">④ 대한민국</a><a href="doc-05-bills.html" style="flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;background:#ece8dc;color:#0b0f0d">⑤ 대응 법안</a><a href="salriki.html" style="flex:0 0 auto;margin-left:auto;padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;background:#DC2626;color:#fff">🚩 대한민국 살리기 →</a></div>
+
+<main>
+<div class="wrap">
+  <nav class="topnav" aria-label="문서 시리즈">
+    <span class="brand">DOC</span>
+    <a href="index.html">토지와 자유 홈</a>
+    <a href="doc-01-chaohan.html">102 초한전</a>
+    <a href="doc-02-samjeon.html">103 삼전</a>
+    <a href="doc-03-hongkong.html">104 홍콩</a>
+    <a href="doc-04-korea.html">105 한국 흡수전략</a>
+    <a href="doc-05-bills.html" class="here">106 대응 법안 백서</a>
+  </nav>
+
+  <header class="mast">
+    <div class="seal" aria-hidden="true">법</div>
+    <div>
+      <div class="docno">DOC 2026-106 · 국가안보·입법 정책 백서</div>
+      <h1>초한전(超限戰) 24전법 대응<br>대한민국 7대 입법 패키지<br>종합 정책 백서</h1>
+      <p class="subtitle">홍콩 제도적 봉합의 반면교사 — 외국인 정치활동 헌법불합치 결정(2026.11.26) 분석 및 자유민주주의형 법제 방어 아키텍처</p>
+      <div class="meta">
+        <span class="chip">디지털 대동법 연구소</span>
+        <span class="chip red">기준 시점 2026년 12월</span>
+        <span class="chip">기반 자료: 초한전 24전법 아카이브</span>
+        <span class="chip">헌법불합치 보고서(v3)</span>
+        <span class="chip">입법 설계안 종합</span>
+      </div>
+    </div>
+    <div class="sidecards">
+      <a class="side" href="foreigner_political_activity_report-v3.html">
+        <span class="side-k">기반 보고서 · v3</span>
+        <span class="side-t">외국인 정치활동 금지 헌법불합치 보고서</span>
+        <span class="side-d">결정(2026.11.26)의 근거 자료</span>
+        <span class="side-g">열기 →</span>
+      </a>
+      <a class="side" href="doc-03-hongkong.html">
+        <span class="side-k">시리즈 · 104</span>
+        <span class="side-t">홍콩 흡수 과정</span>
+        <span class="side-d">제도적 봉합의 완성 사례 — 반면교사</span>
+        <span class="side-g">열기 →</span>
+      </a>
+      <a class="side" href="bills-watch-index.html">
+        <span class="side-k">연계 · 감시</span>
+        <span class="side-t">법률안-결정 감시</span>
+        <span class="side-d">7대 패키지 국회 진행 상황 추적</span>
+        <span class="side-g">열기 →</span>
+      </a>
+    </div>
+  </header>
+
+  <section id="lead">
+    <div class="eyebrow">EXECUTIVE SUMMARY</div>
+    <h2>요약 — 총성 없는 침투, 법으로 막는다</h2>
+    <div class="lead">
+      <p><strong>대상.</strong> 1999년 차오량·왕샹수이 대령이 제시한 『초한전(超限戰)』은 <em>군사(1~8)·초군사(9~16)·비군사(17~24) 3개 부문 24개 전법</em>을 통해 총성 없이 상대국의 주권과 의사결정 체계를 장악하는 복합전 교리다. 24전법은 단독으로 작동하지 않으며 <em>① 법적 권한 ② 엘리트 포섭 ③ 경제적 지렛대 ④ 제도 개편 ⑤ 서사 통제</em>라는 5대 레버로 결합해 동시다발적으로 전개된다.</p>
+      <p><strong>분기점.</strong> 홍콩이 2020년 국가보안법과 2024년 기본법 제23조를 통해 비군사·초군사 수단이 법제화로 <em>완결된 사례</em>라면, 대한민국은 경제 지렛대(무역·자원·제재전)와 서사 통제(네트워크·심리·매체전)가 깊게 진입한 <em>전략적 분기점</em>에 서 있다. 특히 2026년 11월 26일 헌법재판소의 출입국관리법 제17조 제2항 <strong>헌법불합치 결정</strong>(입법 시한 2028년 12월 31일)과 같은 날 발표된 <strong>중국인 단체관광객 무비자 입국 연장</strong>(2027년 12월 31일까지), 그리고 <strong>15만 명을 돌파한 외국인 지방선거 유권자</strong>(중국 국적 약 79~81%)는 자유민주주의 법제의 개방성이 회색지대 침투 경로로 전환될 수 있는 구조적 과제를 드러낸다.</p>
+      <p><strong>핵심 정책 제언 — 자유민주주의형 투트랙(Two-Track) 방어 전략.</strong> 홍콩식 권위주의 통제를 배격하고 <em>합법적·개인적 표현의 자유와 정상적 국제교류는 보장</em>하되, <strong>주권 침해·자금 우회·외국 대리 활동·회색지대 침탈만 정밀 차단하는 7대 입법 패키지</strong>를 완비해야 한다. 확정된 안보 위협과 확인되지 않은 의혹을 엄격히 분리하는 <em>검증 규율</em>이 대응의 출발점이다.</p>
+    </div>
+  </section>
+
+  <section id="levers">
+    <div class="eyebrow">SECTION 1 · 결합 원리</div>
+    <h2>초한전 24전법의 결합 원리와 홍콩·한국 비교</h2>
+    <p>초한전의 파괴력은 개별 사건이 아니라 <strong>5대 레버가 겹층적으로 작동하는 구조</strong>에서 나온다. 홍콩은 식수·전력·증시의 본토 종속(경제 지렛대)과 중련판 중심의 직능·정계 장악(엘리트 포섭)을 거쳐, 2020년 국가보안법과 2024년 기본법 제23조(국가안전수호조례)로 사각지대를 완전히 봉합했다. 2026년 6월 기준 누적 <strong>394명이 체포</strong>되고 <strong>180명이 유죄 판결</strong>을 받았다.</p>
+    <p><strong>홍콩 기본법 제23조</strong>는 모호한 국가안보·국가기밀 정의 이식, 외부 간섭죄(최대 징역 14년) 및 반역미신고 처벌(최대 징역 14년) 신설, 기소 전 구금 기간 확대(2일 → 최대 16일), 행정장관 단독 하위법령 제정권, 전 세계 역외 적용 및 해외 도주자 여권·자격 정지를 통해 <em>법률전 → 매체전(독립 언론 폐간) → 이념전(교과서 개편)</em>의 완결 모델을 보여주었다.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>5대 레버</th><th>핵심 연계 전법</th><th>홍콩 완결형 사례</th><th>대한민국 분기점 현황</th></tr></thead>
+      <tbody>
+        <tr><td><strong>경제적 지렛대</strong></td><td class="num">금융(17)·무역(18)·자원(19)·제재(22)</td><td>식수·전력·증시(시가총액 70~80%)의 본토 완전 종속</td><td>요소수·핵심광물 의존, 저가 덤핑·C-커머스 공습, 한한령 경험</td></tr>
+        <tr><td><strong>서사 통제</strong></td><td class="num">네트워크(10)·심리(12)·매체(23)·이념(24)</td><td>빈과일보 폐간, 교과서 개편, 홍콩판 만리방화벽 가동</td><td>위장 한국 지역언론 38곳 적발(2023), 숏폼·AI 여론 공작 우려</td></tr>
+        <tr><td><strong>법적 권한 · 제도</strong></td><td class="num">외교(09)·법률(21)·생화학(03·방역)</td><td>방역 집회금지 후 국가보안법·기본법 23조로 영구 봉합</td><td>간첩죄 개정(2026.9 시행), 출입국법·선거법·서해 PMZ 회색지대 직면</td></tr>
+        <tr><td><strong>엘리트 포섭 · 비정규 압박</strong></td><td class="num">게릴라(07)·테러(08)·첩보(11)·기술(13)</td><td>중련판의 직능·정계 장악, 엔롱 사건 해외 현상금 부과</td><td>반도체·배터리 핵심기술 유출, 해외 비밀경찰서 의혹, 불법 어선단</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="court">
+    <div class="eyebrow">SECTION 2 · 헌재 결정 분석</div>
+    <h2>외국인 정치활동 헌법불합치 결정(2026.11.26)의 초한전 관점 분석</h2>
+    <p>2026년 11월 26일 헌법재판소는 국내 체류 외국인의 정치활동을 전면 금지한 <strong>출입국관리법 제17조 제2항</strong>에 대해 <strong>6대 3으로 헌법불합치</strong> 결정을 선고했다(대체 입법 시한 2028년 12월 31일, 미개정 시 2029년 1월 1일 효력 상실). <em>다수의견(6인)</em>은 금지 범위가 지나치게 포괄적이어서 외국인의 처우 개선 요구 등 표현의 자유를 침해한다고 보았으며, <strong>독일 체류법 제47조</strong>처럼 원칙적 허용 후 구체적 금지 행위를 열거하는 방식을 대안으로 제시했다.</p>
+    <p>반면 <em>반대의견(3인)</em>은 국제 정세 변화에 따라 새롭게 나타나는 신종 정치 개입을 법 조문에 일일이 열거하기 어렵다는 점을 지적했다. 특히 결정 당일 정부가 중국인 단체관광객 무비자 입국 제도를 2027년 12월 31일까지 1년 연장하기로 발표하면서, <strong>두 사안이 결합할 때 발생할 수 있는 회색지대 안보 공백</strong>이 핵심 쟁점으로 부상했다.</p>
+
+    <h3>2.1 검증 규율에 따른 사실과 실질적 취약 지점 분리</h3>
+    <div class="note"><strong>과장해서는 안 되는 확정 사실.</strong> 외국인의 정당 가입·창설, 선거운동, 정치자금 기부는 정당법·공직선거법·정치자금법으로 <strong>여전히 금지된다</strong>. 2028년 12월 31일까지 현행 조항이 잠정 적용되므로 즉각적인 입법 공백은 없으며, 단기 무비자 관광객과 영주권자 지방선거권은 법적으로 별개다.</div>
+    <div class="warn"><b>실질적 안보 취약 지점(법적 사각지대).</b> 2026년 9월 13일 시행된 형법 제98조의2(외국 등을 위한 간첩죄)는 '국가기밀' 유출에 한정된다. 따라서 국가기밀에 해당하지 않는 <strong>외국 정부·단체의 조직적 국내 여론 개입, 위장 집회, 정치 로비는 간첩죄로 처벌하기 어렵다</strong>. 향후 출입국관리법 제17조 제2항마저 느슨하게 개정되면 이중의 방어막이 뚫리게 된다.</div>
+    <div class="danger"><b>지방선거권 국적 편중과 비대칭 상호주의.</b> 2026년 6·3 지방선거 기준 외국인 유권자는 <strong>15만 명을 돌파</strong>(10년 새 3배 이상 증가)했고 중국 국적 비중이 약 <strong>79~81%</strong>에 달한다. 현행 공직선거법 제15조는 상호주의 요건과 영주권 취득 후 국내 실제 계속 거주 요건이 없어, 수도권 일부 기초지자체(안산·수원·구로·영등포 등)에서 특정 국적 편중 표심이 지역 정치권의 간접 포섭 토양으로 작용할 위험이 누적되고 있다.</div>
+  </section>
+
+  <section id="pkg1">
+    <div class="eyebrow">SECTION 3 · 1차 입법 패키지</div>
+    <h2>정치·여론·엘리트 포섭 차단 — 3대 법안 초안</h2>
+
+    <h3>3.1 「출입국관리법」 제17조 제2항 대체 입법안 (독일 모델 + 체류자격 차등화)</h3>
+    <p>헌재 결정의 취지(표현의 자유 보장·명확성 원칙)를 준수하면서도, 단기·무비자 체류자의 조직적 정치 동원 공백을 막기 위해 <strong>독일 체류법 제47조와 일본 맥린 판결(체류 갱신 재량)</strong>을 결합한다.</p>
+    <div class="clause"><span class="cl">제17조 제2항 · 정치적 의견 표명 및 제한 원칙</span>대한민국에 체류하는 외국인은 다른 법률에서 금지하는 경우를 제외하고 자신의 처우·인권 및 일반적 공적 사안에 관하여 의견을 표명할 수 있다. 다만, 법무부장관은 공공의 안녕·질서 유지, 대한민국의 외교적 이익 보호 또는 자유민주적 기본질서 수호를 위하여 제3항 및 제4항에 따라 정치활동을 제한·금지할 수 있다.</div>
+    <div class="clause"><span class="cl">제17조 제3항 · 금지되는 정치활동의 유형</span>① 자유민주적 기본질서 위협 및 국가 존립·안전 위해 활동, ② 폭력·협박 행사·선동으로 공공안녕을 중대 침해하는 집회·시위, ③ 대한민국의 중대한 외교적 이익·국제법 의무 저해 활동, ④ 외국 정부·정당·공공기관 또는 외국 정부가 실질 지배·지원하는 단체의 지령·사주·자금 지원을 받아 대한민국의 정치적 의사형성·정책 결정·외교안보 현안에 부당 개입하는 활동.</div>
+    <div class="clause"><span class="cl">제17조 제4항 · 단기체류 및 무비자 입국자 특칙</span>사증면제(무비자) 또는 관광·방문 등 단기체류자격 입국자는 입국 목적을 벗어나 내정에 개입하거나 특정 국가의 정치적 입장을 조직적으로 선전·관철하는 집회·시위에 참여할 수 없다.</div>
+    <div class="clause"><span class="cl">제17조 제5항 · 비례적 집행</span>위반 시 활동 중지 명령, 출국권고·명령, 체류기간 연장 불허(제25조) 또는 강제퇴거(제46조)를 명할 수 있다. 영주자격(F-5) 등 장기 정주 외국인은 경고·활동 중지 명령을 우선 적용하되, 중대한 국가안보 침해(제3항 제1호·제4호)는 예외로 한다.</div>
+
+    <h3>3.2 「외국 영향력 투명성 및 대리인 등록에 관한 법률안」 (가칭 한국판 FARA)</h3>
+    <p>간첩죄(형법 제98조의2)가 다루지 못하는 합법적 외피의 여론 공작, 위장 언론, 통일전선 로비(초한전 11·12·23전법)를 <em>표현 검열이 아닌 '배후와 자금의 투명한 공시'</em>로 봉쇄한다.</p>
+    <div class="clause"><span class="cl">제2조 · 정의</span>'외국 본인'은 외국 정부·정당 및 이들이 지분·인사·예산으로 실질 지배·지원하는 기업·언론·연구기관·외곽단체를 말하며, '외국 대리인'은 국적을 불문하고 외국 본인의 지령·통제·자금 지원을 받아 입법·정책 로비, 선거·여론 캠페인, 위장 언론·SNS·AI 기반 서사 유포(<strong>'영향력 활동'</strong>)를 수행하는 개인·법인·단체를 말한다.</div>
+    <div class="clause"><span class="cl">제3조 · 제4조 · 등록 공시 및 출처 표시</span>외국 대리인은 활동 개시 <strong>10일 이내</strong>에 법무부 전담기구에 계약·지령 내용과 자금 출처를 등록하고 <strong>6개월마다 갱신</strong>하며, 대국민 공개 데이터베이스에 상시 공시한다. 배포·송출하는 모든 기사·보고서·영상·SNS 게시물에는 외국 본인 대리 사실을 명확히 표시해야 한다.</div>
+    <div class="clause"><span class="cl">제5조 · 정상적 국제교류 보호 (적용 제외)</span>공식 인가된 외교관·영사의 통상 직무, 순수 상업·무역 거래, 외국 본인의 정치적 통제를 받지 않는 순수 학술·교육·종교·문화·인도적 활동 및 정상적 법률 대리는 등록 의무에서 명시적으로 제외한다.</div>
+    <div class="clause"><span class="cl">제6조 · 제7조 · 조사권 및 처벌</span>미등록·허위 등록 및 차명 자금 은닉 시 국정원·검경·FIU 공조 조사를 거쳐 <strong>5년 이하 징역 또는 1억 원 이하 벌금</strong>에 처하며, 선거·국가안보 핵심 정책 개입 시 형의 2분의 1까지 가중하고 취득 자금은 전액 몰수·추징한다.</div>
+
+    <h3>3.3 「공직선거법」 제15조(외국인 지방선거권) 개정 포인트</h3>
+    <p>대한민국 국민에게 지방선거권을 부여하는 국가의 국민에게만 선거권을 인정하는 <strong>상호주의 원칙을 명문화</strong>하고, 영주자격(F-5) 취득 후 경과 기간을 현행 3년에서 <strong>5년 또는 7년 이상으로 상향</strong>하며, 선거일 기준 최근 3년간 <strong>연간 183일 이상 국내 실제 계속 거주 요건을 신설</strong>한다.</p>
+  </section>
+
+  <section id="pkg2">
+    <div class="eyebrow">SECTION 4 · 2차 입법 패키지</div>
+    <h2>자본·서해·사이버 인지전 봉쇄 — 3대 법안 초안</h2>
+
+    <h3>4.1 「국가안보 외국인투자 및 전략자산 심사법」 (가칭 한국판 CFIUS) 및 토지법 연계</h3>
+    <p>2024년 8월 외국인투자촉진법 시행령 개정 이후에도 남아 있는 부처별 분산 심사, 외국법인 경유 간접투자 사각지대, 핵심 인프라 및 인접 토지 취득 통제 미흡을 해소한다(2026년 6월 일본 외환법 개정·JFIC 출범 흐름 반영).</p>
+    <div class="clause"><span class="cl">제2조 · 제3조 · 통합심사기구 및 대상 확대</span>국무총리(또는 경제부총리)·국가안보실장 공동위원장 체제의 범정부 상설 <strong>국가안보투자심사위원회(K-FIC)</strong>를 설치한다. 국가핵심·첨단전략기술·방산·핵심광물 기업(고위험 외국정부 지배 투자자는 지분 1% 이상 사전신고), 제3국 페이퍼컴퍼니·PEF 경유 간접·우회투자, 항만·전력·통신·데이터센터·간편결제 플랫폼 등 핵심인프라 및 대규모 국민 민감데이터 보유 기업을 심사 대상으로 포함한다.</div>
+    <div class="clause"><span class="cl">제4조 · 직권심사 및 완화·처분 명령</span>미신고·비지정업종 투자라도 안보 위해 우려 시 거래 완료 후 <strong>5년 이내 직권심사(Call-In)</strong>를 개시하고, 의결권 제한·민감데이터 국내 서버 저장 의무·사업부 분리 등 완화 조치 또는 거래 불허·강제 매각 명령을 부과한다.</div>
+    <div class="clause"><span class="cl">연계 개정 · 부동산거래신고법 제9조</span>군사기지 외에 발전소·항만·공항·통신국사·데이터센터·반도체 특화단지 인접지를 <strong>'국가안보 토지취득 허가구역'</strong>으로 확대하고, 차명·신탁 우회 매입의 최종 실질지배자(UBO) 검증 및 상호주의 토지취득 제한을 도입한다.</div>
+
+    <h3>4.2 「서해 해양관할권 수호 및 회색지대 대응 특별법」</h3>
+    <p>2018년 '선란 1호', 2024년 '선란 2호' 등 중국의 서해 한중 잠정조치수역(PMZ) 무단 고정구조물 설치(법률전·생태전)와 무장 해상민병대 성격의 불법 조업(게릴라전)에 대응하기 위한 특별법이다.</p>
+    <div class="clause"><span class="cl">제2조 · 무단 고정구조물 금지 및 비례 대응</span>사전 합의 없는 PMZ 내 중간선 인접 해역·대륙붕 고정구조물 무단 설치를 해양관할권 침해로 규정한다. 침해 확인 시 ① 외교적 원상복구 요구, ② 위성·무인기 상시 감시 및 국제해양법상 위법성 공식 기록·등재, ③ 동일 수역 내 대한민국 해양과학기지·다목적 감시플랫폼 설치 등 비례적 상응 조치를 매뉴얼에 따라 단계 이행한다.</div>
+    <div class="clause"><span class="cl">제3조 · 제4조 · 해상민병대 대응 및 생태 주권</span>조직적 기동·흉기·철망 무장·외국 군경 연동 정황이 확인되는 선박을 <strong>'비정규 해상위협 선박'</strong>으로 지정하여 해경·해군 합동 작전 하 공용화기 사용 요건을 명확히 하고, 나포 선박 몰수·폐선 및 배후 기업 징벌적 손해배상·입항 영구 금지를 부과한다. 국제해양법재판소(ITLOS) 제소 및 환경피해 배상 전담기구를 상시 운영한다.</div>
+
+    <h3>4.3 「국가 사이버·인지안보 통합 기본법」</h3>
+    <p>2026년 5월 국가 사이버보안 기본지침 개정(N2SF 3등급 보안체계·AI·우주보안 신설)과 2026년 9월 28일 발의된 국가사이버안보기본법안을 토대로, 해킹 방어와 해외발 조직적 인지공작·플랫폼 알고리즘 편향 대응을 통합한다.</p>
+    <div class="clause"><span class="cl">제1조 · 제2조 · 통합대응 및 인지공작 차단</span>대통령 소속 국가사이버·인지안보위원회와 관계부처 합동 통합대응센터가 핵심기반시설·우주자산·통신 공급망(백도어 검증)을 일원화 방어한다. 외국 정부·단체 배후의 위장 언론 웹사이트, 해외 봇·댓글 조작망, 딥페이크·AI 허위정보 캠페인을 특정한 경우 법원 영장 또는 독립 민관 심의위원회 의결을 거쳐 접속 차단·계정 정지 및 대국민 안보 경보(배후 공개)를 발령한다.</div>
+    <div class="clause"><span class="cl">제3조 · 제4조 · 글로벌 플랫폼 의무 및 민주적 통제</span>일정 규모 이상 외국계 SNS·숏폼·이커머스 플랫폼에 해외 비정상 트래픽·봇 보고 의무, 선거·안보 현안 기간 추천 알고리즘 외부 감사, 고위험국 민감데이터 이전 제한을 부과한다(위반 시 국내 매출액 최대 5% 과징금). <strong>모든 조치는 외국 배후의 조직적·기만적 공작에 엄격히 한정</strong>하며, 국민의 순수한 정치적 의견 표명·정부 비판에는 적용을 절대 금지하고 국회 정보위원회 상설소위원회의 정기 감사를 받는다.</div>
+  </section>
+
+  <section id="arch">
+    <div class="eyebrow">SECTION 5 · 통합 아키텍처</div>
+    <h2>초한전 24전법 대응 7대 입법 패키지 통합 아키텍처</h2>
+    <p>기시행 법제(1~2번)와 1·2차 신규 패키지(3~7번)를 결합하고, 기존 관세법(원산지 세탁·라벨갈이 차단 — 밀수전 14), 마약류관리법(합성마약 전구체 전주기 추적 — 마약전 15), 한미 확장억제·동맹 공조(원자전 01·재래전 02)를 연동하면 <strong>초한전 24전법 전 영역을 포괄하는 국가 총력 대응 법제 청사진</strong>이 완성된다.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>법제 패키지</th><th>추진 상태</th><th>차단 대상 전법 번호</th><th>핵심 방어 메커니즘 (대응 레버)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. 형법 제98조의2</strong><br>(외국 등을 위한 간첩죄)</td><td><span class="pill done">시행 완료 (2026.09.13)</span></td><td class="num">첩보(11)·기술(13)</td><td>적국 한정 폐지, 외국 단체 대상 국가기밀 유출·예비·음모 처벌 (엘리트 포섭 차단)</td></tr>
+        <tr><td><strong>2. 공급망안정화기본법 & 산업기술보호법</strong></td><td><span class="pill done">시행·강화 완료</span></td><td class="num">생화학(03)·기술(13)·무역(18)·자원(19)·제재(22)</td><td>통합 조기경보체계(EWS), 수입선 다변화, 국가핵심기술 침해 처벌 강화 (경제 지렛대 방어)</td></tr>
+        <tr><td><strong>3. 출입국관리법 제17조 개정안</strong></td><td><span class="pill p1">1차 패키지 (시한 2028.12.31)</span></td><td class="num">게릴라(07)·테러(08)·외교(09)·법률(21)</td><td>독일식 원칙 허용·구체 열거 금지 + 무비자·단기체류 특칙 + 갱신 심사 (법적 권한 정교화)</td></tr>
+        <tr><td><strong>4. 한국판 FARA 제정안</strong><br>(외국 영향력 투명성법)</td><td><span class="pill p1">1차 패키지 (신규 제정)</span></td><td class="num">첩보·통일전선(11)·심리(12)·매체(23)·이념(24)</td><td>국적 불문 외국 대리인 자금 등록 공시 + 출처 라벨링 + 정상 교류 면책 (서사 통제 차단)</td></tr>
+        <tr><td><strong>5. 공직선거법 제15조 개정안</strong></td><td><span class="pill p1">1차 패키지 (신규 개정)</span></td><td class="num">엘리트 포섭·제도개편(11)·법률(21)</td><td>외국인 지방선거권 상호주의 명문화 + 영주 기간 상향(5~7년) + 실거주 요건 (제도 개편 방어)</td></tr>
+        <tr><td><strong>6. 한국판 CFIUS & 부동산거래신고법</strong></td><td><span class="pill p2">2차 패키지 (신규 완성)</span></td><td class="num">기술(13)·금융(17)·자원(19)·경제원조(20)</td><td>간접투자·인프라·데이터 통합 심사(K-FIC), 5년 직권심사, 전략토지 허가·상호주의 (경제 지렛대 봉쇄)</td></tr>
+        <tr><td><strong>7. 서해 해양관할권법 & 사이버·인지안보 기본법</strong></td><td><span class="pill p2">2차 패키지 (신규 완성)</span></td><td class="num">재래(02)·생태(04)·우주(05)·전자(06)·게릴라(07)·네트워크(10)·심리(12)·가상(16)·법률(21)·매체(23)</td><td>PMZ 무단 구조물 비례 대응·해상민병대 제압 + 해외 봇·위장 언론·알고리즘 감사 및 차단 (회색지대 완결)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="roadmap">
+    <div class="eyebrow">SECTION 6 · 결론 및 로드맵</div>
+    <h2>결론 및 단계별 입법 로드맵</h2>
+    <p>초한전 대응의 성패는 위기가 가시화된 뒤 사후 봉합에 나서는 것이 아니라, <strong>자유민주주의의 핵심 가치인 표현의 자유와 개방성을 지키면서 외부의 비대칭적 침투 통로만 선제적으로 차단하는 정교한 제도 설계</strong>에 달려 있다.</p>
+    <div class="ladder">
+      <div class="step"><div class="n">1</div><div class="c"><div class="t">2027년 상반기 — 신규 3법 병합 심사 착수</div><div class="d">국회는 <b>한국판 FARA·한국판 CFIUS·국가 사이버·인지안보 기본법</b>의 병합 심사에 착수한다.</div></div></div>
+      <div class="step"><div class="n">2</div><div class="c"><div class="t">2028년 12월 31일 이전 — 헌법불합치 시한 내 패키지 확정</div><div class="d">헌법불합치 입법 시한에 앞서 <b>출입국관리법 제17조 및 공직선거법 제15조 개정안을 패키지로 확정</b>한다.</div></div></div>
+      <div class="step"><div class="n">3</div><div class="c"><div class="t">완성 — 대한민국의 주권적 회복탄력성</div><div class="d">기시행 법제(간첩죄·공급망) + 1·2차 패키지 + 관세법·마약류관리법·한미 동맹 공조 연동으로 <b>24전법 전 영역 포괄 법제</b>를 완성한다.</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>디지털 대동법 연구소 · DOC 2026-106 · 기준 시점 2026년 12월. 기반 자료: 초한전 24전법 아카이브, 외국인 정치활동 금지 헌법불합치 보고서(v3), 입법 설계안 종합. 본 백서는 공개 자료 기반 분석이며, 확정 사실과 의혹·가설은 본문에서 구분하여 표기했다.</p>
+  </footer>
+</div>
+</main>
+</body>
+</html>

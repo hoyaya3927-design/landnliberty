@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이해민 — 제22대 국회 발의 추적 (특별 추적)</title>
+<style>:root{--bg:#f4f9fd;--panel:#ffffff;--panel2:#eef6fc;--ink:#0c1b2a;--ink2:#2e4658;--muted:#5a7183;--faint:#8ba1b3;--line:#d4e4f1;--line2:#e7f1f9;--red:#d23b2c;--amber:#a3630b;--green:#0e7d66;--blue:#24689f;--gray:#6f8497;--yellow:#8c6d0a;--serif:'Noto Serif KR','Nanum Myeongjo',serif;--sans:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#e8f4fe,#f8fbff)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.6vw,40px);line-height:1.25;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+.stamp{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;border:1px solid;border-radius:3px;padding:3px 9px;vertical-align:middle}
+.s-live{color:var(--green);border-color:var(--green)} .s-lost{color:var(--red);border-color:var(--red)} .s-out{color:var(--amber);border-color:var(--amber)}
+.s-trial{color:var(--amber);border-color:var(--amber)} .s-fin{color:var(--yellow);border-color:var(--yellow)} .s-probe{color:var(--blue);border-color:var(--blue)} .s-closed{color:var(--gray);border-color:var(--gray)} .s-unk{color:var(--muted);border-color:var(--muted)} .s-crim{color:var(--red);border-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:26px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--muted)}
+table.ledger{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 30px}
+.ledger th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;position:sticky;top:0;background:var(--bg);cursor:pointer;white-space:nowrap}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+.ledger a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint)}
+.ledger a:hover{border-color:var(--red)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.partydot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.chip{display:inline-block;font-size:11px;font-family:var(--mono);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ink2);white-space:nowrap}
+h2.sec{font-family:var(--serif);font-size:21px;font-weight:700;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h2.sec small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;display:block;font-weight:400;margin-bottom:2px}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+.data th{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:7px 9px;white-space:nowrap}
+.data td{padding:7px 9px;border-bottom:1px solid var(--line2);vertical-align:top}
+.data a{color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--faint)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
+.panel h3{margin:0 0 8px;font-size:15px;font-family:var(--serif)}
+.panel .tag{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.hide-m{display:none}}
+.notice{border-left:3px solid var(--amber);background:var(--panel2);padding:12px 16px;font-size:13px;color:var(--ink2);border-radius:0 6px 6px 0;margin:14px 0}
+.srcs{font-size:12.5px;color:var(--muted)} .srcs a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--faint)}
+.srcs li{margin-bottom:5px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+footer .brand{font-family:var(--serif);color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 18px;font-size:13.5px;margin:12px 0}
+.meta dt{color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-top:8px}
+.meta dd{margin:1px 0 0;color:var(--ink2)}
+.timeline{list-style:none;margin:10px 0;padding:0}
+.timeline li{position:relative;padding:0 0 14px 26px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--blue)}
+.timeline li.k:before{border-color:var(--amber)}
+.timeline b.d{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.timeline li.k b.d{color:var(--amber)}
+</style>
+</head>
+<body class="page-member">
+<header class="top"><div class="wrap">
+<p class="eyebrow">토지와 자유 × 디지털 대동법 연구소 · 제22대 국회의원 공개 추적</p>
+<h1>이해민 <span class="stamp s-out">의원직 이임 · 청와대 AI수석</span></h1>
+<p class="sub"><a href="../index.html">← 전체 명부로</a> · 승계자 <a href="083-김형연.html">김형연(비례 14번 → 083)</a> · <b>305명 명부 외 특별 추적 페이지</b></p>
+<dl class="meta">
+<dt>소속 정당</dt><dd><i class="partydot" style="background:#a3630b"></i>조국혁신당</dd>
+<dt>선거구</dt><dd>비례대표 (추천 순번 3번)</dd>
+<dt>소속 위원회</dt><dd>전반기 과학기술정보방송통신위 → 후반기 정무위</dd>
+<dt>당선</dt><dd>초선 · 2024-04-10 제22대 총선 (정당투표 24.25% · 비례 12석)</dd>
+<dt>의원 재직</dt><dd>2024-05-30 ~ 2026-08-31 (약 2년 3개월)</dd>
+<dt>생년월일</dt><dd>1973-07-02, 전북 군산 (여)</dd>
+<dt>현직</dt><dd>대통령실 AI미래기획수석비서관 (2026-08-30 임명)</dd>
+<dt>주요 이력</dt><dd>구글코리아·구글본사 시니어 PM(2007~2022) · 오픈서베이 CPO · 조국혁신당 사무총장(2025-11~2026-07)</dd>
+</dl></div></header>
+<div class="wrap"><div class="notice"><b>비례 승계 체인</b> — ① 조국(비례 1번)이 2024-12-12 대법원 확정(공직선거법 위반, 징역 2년)으로 의원직 상실 → <b>백선희</b>(비례 13번) 승계 ② <b>이해민</b>(비례 3번)이 2026-08-30 하정우 전 수석의 보궐선거 출마 공석으로 청와대 AI미래기획수석비서관에 임명 — 청와대 비서관 겸직 금지로 의원직 사퇴 ③ <a href="083-김형연.html"><b>김형연</b></a>(비례 14번, 전 인천지법 부장판사·법제처장)이 2026-08-31 중앙선관위 결정으로 승계·선서하고 정무위원회를 이어받음. <a href="https://www.nec.go.kr/site/nec/ex/bbs/View.do?cbIdx=1090&bcIdx=329154" target="_blank" rel="noopener">중앙선관위 보도자료</a> · <a href="https://www.ytn.co.kr/_ln/0101_202608311803128513" target="_blank" rel="noopener">YTN</a> · <a href="https://www.goodmorningcc.com/news/articleView.html?idxno=451414" target="_blank" rel="noopener">굿모닝충청</a></div></div>
+<main class="wrap">
+<div class="stats">
+<div class="stat"><b>75</b><span>대표발의 법률안 (2026-07 기준)</span></div>
+<div class="stat"><b>5</b><span>본회의 통과 확인 (아래 표 기준)</span></div>
+<div class="stat"><b>3번</b><span>조국혁신당 비례 추천 순번</span></div>
+<div class="stat"><b>14번</b><span>승계자 김형연 (2026-08-31)</span></div>
+</div>
+
+<h2 class="sec"><small>ELECTION</small>비례대표 당선</h2>
+<div class="panel"><h3>구글 PM에서 국회로 — 2024년 제22대 총선</h3>
+<p style="margin:6px 0">2024년 3월 4일 조국 전 법무부장관의 제안으로 조국혁신당 '총선 영입 인재'(<b>여성 인재 1호</b>)로 발탁되어 정계 입문. 정계 입문의 결정적 동기는 2024년 윤석열 정부의 R&D 예산 삭감. <b>비례대표 순번 3번</b>을 달고 나선 2024-04-10 제22대 총선에서 조국혁신당이 정당투표 <b>24.25%</b>로 비례 <b>12석</b>을 얻으면서 초선 의원이 됨. 당내에서 초대 홍보위원장 → 여성위원장 → 정책위 수석부의장(2025-01) → 최고위원을 거쳐 2025-11-23 사무총장(2026-07-25까지 재임).</p></div>
+
+<h2 class="sec"><small>BILLS</small>발의 추적</h2>
+<p style="font-size:13.5px;color:var(--ink2)">제22대 임기 중 <b>법률안 75건 대표발의</b>(2026-07 기준, 나무위키 집계). AI·정보보호·과학기술·방송 등 과방위 소관 비중이 크고, 후반기에는 개인정보·플랫폼·디지털 금융으로 확장. 아래 표는 공개 문서·보도로 확인된 주요 법안이며, 75건 전체 목록은 <a href="https://namu.wiki/w/%EC%9D%B4%ED%95%B4%EB%AF%BC" target="_blank" rel="noopener">나무위키 이해민 문서</a> 참조.</p>
+<table class="data"><thead><tr><th>법안명</th><th>분야</th><th>확인된 현황</th></tr></thead><tbody>
+<tr><td>형사소송법 개정안 (판결문 공개 확대 — 1호 법안)</td><td>사법</td><td><span class="chip">본회의 통과</span> 2025-12</td></tr>
+<tr><td>인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 ('AI 신호등법', AI 기본법)</td><td>AI</td><td><span class="chip">본회의 통과</span> 2024-12 (의정대상 수상)</td></tr>
+<tr><td>인공지능 데이터센터 산업 진흥에 관한 특별법</td><td>AI·산업</td><td><span class="chip">본회의 통과</span> 2026-05 (2027-02 시행)</td></tr>
+<tr><td>국가재정법·과학기술기본법 개정안 (R&D 예타 폐지)</td><td>R&D</td><td><span class="chip">대안 본회의 통과</span> 2026-01</td></tr>
+<tr><td>개인정보 보호법 개정안 (유출 개별 통지 강화 — SKT 해킹 대응)</td><td>정보보호</td><td><span class="chip">대표발의</span></td></tr>
+<tr><td>정보통신망법 개정안 (침해사고 증거인멸 차단·보존 의무 확대)</td><td>정보보호</td><td><span class="chip">대표발의</span></td></tr>
+<tr><td>소프트웨어 진흥법 개정안 (공공 SW 적정대가)</td><td>SW</td><td><span class="chip">본회의 통과</span></td></tr>
+<tr><td>법원조직법 개정안 (사법 개혁)</td><td>사법</td><td><span class="chip">대표발의</span></td></tr>
+<tr><td>디지털크리에이터 육성법 · 우주위험 신속대응법 · 소득세법 개정안(통신비 세액공제) 등</td><td>기타</td><td><span class="chip">대표발의</span></td></tr>
+</tbody></table>
+
+<h2 class="sec"><small>ASSETS</small>재산공개 내역</h2>
+<table class="data"><thead><tr><th>공개 시점</th><th>신고 재산</th><th>비고</th></tr></thead><tbody>
+<tr><td class="mono">2024-08-28</td><td class="mono"><b>56억 3,800만원</b></td><td>22대 신규등록 의원 147명 재산공개 — 조국혁신당 최고, 147명 평균(26억8천)의 2배 이상</td></tr>
+<tr><td class="mono">2026-03-26</td><td class="mono"><b>67억 3,863만원</b></td><td>국회공직자윤리위 정기 공개 — 증가액 약 10억5천만원으로 의원 증가액 상위권(전국회 평균 28억8천)</td></tr>
+</tbody></table>
+<p class="srcs" style="margin-top:6px">※ 2026년 상세 내역(해외 금융자산·주식 등)은 오픈워치 집계 페이지에 수록 — 자동 수집 차단으로 원문 전문은 링크로 대체: <a href="https://www.openwatch.kr/explore/national-assembly-members/0698755I" target="_blank" rel="noopener">오픈워치 · 이해민</a></p>
+
+<h2 class="sec"><small>SUCCESSION</small>승계와 AI수석 — 타임라인</h2>
+<ul class="timeline">
+<li><b class="d">2024-04-10</b><br>제22대 총선 — 조국혁신당 비례 3번으로 당선 (정당투표 24.25%·12석, 14번 김형연은 당선권 밖 낙선)</li>
+<li><b class="d">2024-12-12</b><br>조국(비례 1번) 대법원 확정으로 의원직 상실 → 비례 13번 <b>백선희</b> 승계 (조국혁신당 첫 승계)</li>
+<li><b class="d">2026-08-30</b><br>하정우 AI미래기획수석의 부산 북구갑 보궐선거 출마 공석 — 이재명 대통령, <b>이해민</b>을 AI미래기획수석비서관에 임명. 청와대 비서관 겸직 금지 규정에 따라 의원직 사퇴 불가피</li>
+<li class="k"><b class="d">2026-08-31</b><br>조정식 국회의장의 궐원 통보를 받은 중앙선관위, 비례 추천 순위 14번 <b>김형연</b>을 승계자로 결정 — 김형연 선서·정무위 이어받음 (조국혁신당 두 번째 승계, 총선 후 2년 4개월 만의 국회 입성)</li>
+<li><b class="d">2026-11</b><br>김형연(083) — 정무위 중심으로 발의 활동 중. 본 추적기 <a href="083-김형연.html">083-김형연 페이지</a>에서 실시간 추적</li>
+</ul>
+
+<h2 class="sec"><small>RECORD</small>의정 활동 기록</h2>
+<div class="grid2">
+<div class="panel"><h3>국정감사</h3><p style="margin:6px 0;font-size:13.5px">2024년 "진짜 R&D 카르텔" 프레임으로 디지털플랫폼정부위 김창경 위원장·김형숙 한양대 교수 과제 예산 289억 원 추궁. 2025년 '군중 감시 AI'(김용현 전 경호처장 책임 240억 R&D) 연구중단 요구, KT·롯데카드 해킹 청문회서 8건 중대 취약점 제시, 쿠팡 유출(약 3,370만 계정) 청문회에서 "쿠팡은 한국 기업입니까, 미국 기업입니까" 질의. 머니투데이 the300 2025 국정감사 스코어보드 <b>대상</b>.</p></div>
+<div class="panel"><h3>12.3 계엄</h3><p style="margin:6px 0;font-size:13.5px">계엄 선포 즉시 국회로 향해 탄핵소추안 작성에 합류. 국민의힘 초선 의원 44명 전원에게 손편지를 써 전달한 일이 화제 — "다음에는 부디 각자 자신의 몸부터 챙기세요."</p></div>
+</div>
+<h3 style="font-family:var(--serif);margin:26px 0 8px">시상 이력 (나무위키 집계)</h3>
+<table class="data"><thead><tr><th>시상일</th><th>수상명</th><th class="hide-m">시상 주체</th></tr></thead><tbody>
+<tr><td class="mono">2024-10-21</td><td>차세대 리더 2024</td><td class="hide-m">시사저널</td></tr>
+<tr><td class="mono">2024-12-19</td><td>SW의정대상</td><td class="hide-m">한국소프트웨어산업협회</td></tr>
+<tr><td class="mono">2025-01-20</td><td>제10회 코리아 어워즈 의정공로대상</td><td class="hide-m">코리아 어워즈 조직위</td></tr>
+<tr><td class="mono">2025-06-11</td><td>제5회 대한민국 국회 의정대상</td><td class="hide-m">대한민국 국회</td></tr>
+<tr><td class="mono">2025-12-11</td><td>2025 대한민국 국정감사 스코어보드 대상</td><td class="hide-m">머니투데이 the300</td></tr>
+<tr><td class="mono">2026-02-25</td><td>사이버주권수호상</td><td class="hide-m">한국정보보호산업협회</td></tr>
+<tr><td class="mono">2026-04-09</td><td>제2회 대한민국 산업기술혁신 의정상</td><td class="hide-m">한국산업기술진흥협회</td></tr>
+</tbody></table>
+
+<h2 class="sec"><small>SOURCES</small>출처</h2>
+<ul class="srcs">
+<li><a href="https://namu.wiki/w/%EC%9D%B4%ED%95%B4%EB%AF%BC" target="_blank" rel="noopener">나무위키 · 이해민 (2026-11-09판)</a> — 약력·발의 75건·주요 법안·시상</li>
+<li><a href="https://www.nec.go.kr/site/nec/ex/bbs/View.do?cbIdx=1090&bcIdx=329154" target="_blank" rel="noopener">중앙선관위 보도자료 「조국혁신당 김형연, 비례대표국회의원 승계」 (2026-08-31)</a></li>
+<li><a href="https://www.ytn.co.kr/_ln/0101_202608311803128513" target="_blank" rel="noopener">YTN 「조국혁신당 김형연, '청와대 AI수석' 임명 이해민 의원직 승계」 (2026-08-31)</a></li>
+<li><a href="https://www.goodmorningcc.com/news/articleView.html?idxno=451414" target="_blank" rel="noopener">굿모닝충청 「조국혁신당 이해민 후임에 비례대표 14번 김형연 승계」 (2026-08-30)</a> — 백선희 1차 승계·하정우 공석 경위</li>
+<li><a href="https://www.chosun.com/politics/assembly/2026/08/30/WS3DFBEUOVEXTNESVR3AISS6AI/" target="_blank" rel="noopener">조선일보 「AI수석에 조국혁신당 이해민」 (2026-08-30)</a> — 비서관 겸직 금지</li>
+<li><a href="https://news.kbs.co.kr/news/view.do?ncd=8649789" target="_blank" rel="noopener">KBS 「혁신당 '청와대 AI수석' 이해민 비례대표 의원직, 김형연이 승계」</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20240828157651001" target="_blank" rel="noopener">연합뉴스 「22대 국회 신규등록 의원 147명, 평균재산 26억8천만원」 (2024-08-28)</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20260325126351001" target="_blank" rel="noopener">연합뉴스 「국회의원 10명중 9명 재산 늘었다…평균 28억8천만원」 (2026-03-25)</a></li>
+<li><a href="https://www.openwatch.kr/explore/national-assembly-members/0698755I" target="_blank" rel="noopener">오픈워치 · 국회의원 이해민 재산 신고 내역 (2026년 총액 67억3,863만원)</a></li>
+<li><a href="https://www.kmsnews.co.kr/news/articleView.html?idxno=29487" target="_blank" rel="noopener">한국인터넷신문방송사 「이해민 의원 발의 '소프트웨어 진흥법 개정안' 국회 본회의 통과」</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=145501" target="_blank" rel="noopener">보안뉴스 「침해 의심 시 증거인멸 차단… 이해민 의원, 법개정안 대표 발의」</a></li>
+<li><a href="https://www.cio.com/article/4215744/%EA%B5%AC%EA%B8%80-%EC%B6%9C%EC%8B%A0-%EC%9D%B4%ED%95%B4%EB%AF%BC-%EC%9D%98%EC%9B%90-%EB%8C%80%ED%86%B5%EB%A0%B9%EC%8B%A4-ai%EB%AF%B8%EB%9E%98%EA%B8%B0%ED%9A%8D%EC%88%98%EC%84%9D-%EB%82%B4%EC%A0%95.html" target="_blank" rel="noopener">CIO 「구글 출신 이해민 의원, 대통령실 AI미래기획수석 내정」</a></li>
+</ul>
+</main>
+<footer><div class="wrap"><span class="brand">토지와 자유</span> × 디지털 대동법 연구소 — 제22대 국회 발의 추적 · 특별 추적 페이지(305명 명부 외). 작성 2026-12-07 · 이해민(1973- , 의원 2024-05-30~2026-08-31, 현 대통령실 AI미래기획수석비서관) · 승계자 <a href="083-김형연.html">083-김형연</a></div></footer>
+</body>
+</html>

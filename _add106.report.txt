@@ -1,0 +1,119 @@
+assembly-record-map.html: no change
+assembly-reset.html: no change
+bills-watch-index.html: no change
+cho-yanggeuk.html: no change
+court-1.html: no change
+court-2.html: no change
+court-3.html: no change
+court-4.html: no change
+daejangdong_factsheet.html: no change
+dday-budget.html: no change
+dday-election.html: no change
+dday-referendum.html: no change
+dday-teukgeom.html: no change
+doc-01-chaohan.html: sidebar=0 mobile=0 pill=1 topnav=1 doccard=0 title-fixed
+doc-02-samjeon.html: sidebar=0 mobile=0 pill=1 topnav=1 doccard=0 title-fixed
+doc-03-hongkong.html: sidebar=0 mobile=0 pill=1 topnav=2 doccard=0 title-fixed
+doc-04-korea.html: sidebar=0 mobile=0 pill=1 topnav=1 doccard=0 title-fixed
+doc-05-bills.html: SKIP (the new page itself)
+dossier-index.html: no change
+election-reform-campaign.html: no change
+exam_cheating_trust_erosion_war.html: no change
+fivebillion_factsheet.html: no change
+foreigner_political_activity_report-v3.html: no change
+forensic.html: no change
+han-jun-ho.html: no change
+hanjung_fta_trap_economic_war.html: no change
+hate_speech_bills_report-v2.html: no change
+hong-ik-pyo.html: no change
+hwachon_factsheet.html: no change
+index-chaohan.html: sidebar=0 mobile=0 pill=1 topnav=1 doccard=1 title-fixed
+index.html: sidebar=1 mobile=1 pill=0 topnav=0 doccard=0 title-fixed
+issue-01.html: no change
+issue-02.html: no change
+issue-03.html: no change
+issue-04.html: no change
+issue-05.html: no change
+issue-06.html: no change
+issue-07.html: no change
+issue-08.html: no change
+issue-09.html: no change
+issue-10.html: no change
+issue-11.html: no change
+issue-12.html: no change
+issue-13.html: no change
+issue-14.html: no change
+issue-15.html: no change
+issue-16.html: no change
+issue-17.html: no change
+issue-18.html: no change
+issue-19.html: no change
+issue-20.html: no change
+issue-21.html: no change
+issue-22.html: no change
+issue-23.html: no change
+issue-31.html: no change
+issue-32.html: no change
+issue-33.html: no change
+issue-34.html: no change
+issue-35.html: no change
+issue-36.html: no change
+issue-37.html: no change
+issue-38.html: no change
+issue-39.html: no change
+issue-40.html: no change
+issue-41.html: no change
+issue-42.html: no change
+issue-tracker-1130.html: no change
+jojakkiso_teukgeom_factsheet.html: no change
+juguon-watch.html: no change
+kang-geumsil-dossier.html: no change
+kang-yu-jung.html: no change
+land-dividend-manifesto.html: no change
+lawyerline_factsheet.html: no change
+liberty-archive.html: no change
+liberty-report.html: no change
+liberty.html: sidebar=1 mobile=1 pill=0 topnav=0 doccard=0 title-fixed
+lim-woong-soon.html: no change
+national_security_law_research-v2.html: no change
+nec-reform.html: no change
+policy.html: sidebar=1 mobile=1 pill=0 topnav=0 doccard=0 title-fixed
+salriki.html: sidebar=1 mobile=1 pill=0 topnav=0 doccard=0 title-fixed
+scope-01.html: no change
+scope-02.html: no change
+scope-03.html: no change
+scope-04.html: no change
+scope-05.html: no change
+scope-06.html: no change
+scope-07.html: no change
+scope-08.html: no change
+scope-09.html: no change
+scope-10.html: no change
+scope-11.html: no change
+scope-12.html: no change
+scope-13.html: no change
+scope-14.html: no change
+teukgeom.html: sidebar=1 mobile=1 pill=0 topnav=0 doccard=0 title-fixed
+thread-archive.html: no change
+tj-04.html: no change
+tj-05.html: no change
+tl-0720.html: no change
+tl-0807.html: no change
+tl-0827.html: no change
+tl-1014.html: no change
+tl-1015.html: no change
+tl-1016.html: no change
+tl-1018.html: no change
+tl-1020.html: no change
+tl-1021-22.html: no change
+tl-1021.html: no change
+tl-1023.html: no change
+tl-1028.html: no change
+tl-1030.html: no change
+tl-1101.html: no change
+tl-1102.html: no change
+tl-1104.html: no change
+tl-1108.html: no change
+tl-1109.html: no change
+tl-1118.html: no change
+tl-1207.html: no change
