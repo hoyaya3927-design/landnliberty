@@ -1,0 +1,11 @@
+# ===== 작업용 임시 파일 (사이트와 무관) =====
+_*.js
+_*.txt
+_*.html
+_js/
+_cdp/
+backup/
+node_modules/
+*.tmp
+.DS_Store
+desktop.ini
