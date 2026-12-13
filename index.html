@@ -395,47 +395,6 @@ body { scroll-padding-top: 80px; background: var(--paper); color: var(--ink); }
   background: var(--teal);
 }
 
-/* ===== SNS 이동 안내 모달 ===== */
-.sns-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-.sns-modal[hidden] { display: none; }
-.sns-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 33, 61, 0.45);
-  backdrop-filter: blur(6px);
-}
-.sns-modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 30rem;
-  border: 1px solid rgba(15, 118, 110, 0.25);
-  border-radius: 1.75rem;
-  padding: 2rem;
-  background: #fff;
-  box-shadow: 0 30px 80px rgba(20, 33, 61, 0.25);
-  animation: fadeInPanel 0.25s ease;
-}
-.sns-modal-x {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  color: rgba(20, 33, 61, 0.5);
-  transition: background 0.2s, color 0.2s;
-}
-.sns-modal-x:hover { background: var(--mist); color: var(--ink); }
-body.sns-modal-open { overflow: hidden; }
-
 /* ===== 토지와 자유 — 라이트 테마 커스텀 스타일 =====
    브랜드 컬러(창당전략 제1부 1-1 근거)
    - 주색   teal  #0F766E  신뢰·질서·토지·지속가능성
@@ -817,47 +776,6 @@ body { scroll-padding-top: 80px; background: var(--paper); color: var(--ink); }
   background: var(--teal);
 }
 
-/* ===== SNS 이동 안내 모달 ===== */
-.sns-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-.sns-modal[hidden] { display: none; }
-.sns-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 33, 61, 0.45);
-  backdrop-filter: blur(6px);
-}
-.sns-modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 30rem;
-  border: 1px solid rgba(15, 118, 110, 0.25);
-  border-radius: 1.75rem;
-  padding: 2rem;
-  background: #fff;
-  box-shadow: 0 30px 80px rgba(20, 33, 61, 0.25);
-  animation: fadeInPanel 0.25s ease;
-}
-.sns-modal-x {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  color: rgba(20, 33, 61, 0.5);
-  transition: background 0.2s, color 0.2s;
-}
-.sns-modal-x:hover { background: var(--mist); color: var(--ink); }
-body.sns-modal-open { overflow: hidden; }
-
 /* ===== 단일 파일 사이트(SPA) ===== */
 .lnl-page[hidden]{display:none;}
 body.sal-mode{background:#0a0e1a;}
@@ -976,34 +894,6 @@ table th { white-space: nowrap; }
 .tk7 a{color:#0F766E;font-weight:700;text-decoration:none}
 @media(max-width:640px){.tk7{padding:16px}}
 </style>
-<style id="ta-popup-css">
-.ta-dot{width:6px;height:6px;border-radius:50%;background:#AF2F26;box-shadow:0 0 0 4px rgba(175,47,38,.18);flex:none}.ta-q{color:#E0553F;text-shadow:none}/* ===== 팝업창 본체 ===== */
-.ta-modal{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:clamp(0px,2.4vw,28px)}.ta-modal[hidden]{display:none!important}.ta-backdrop{position:absolute;inset:0;background:rgba(8,10,13,.74);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
-  opacity:0;transition:opacity .26s ease}.ta-modal.on .ta-backdrop{opacity:1}.ta-panel{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);height:min(93vh,1080px);
-  background:#EFEDE6;border:1px solid rgba(243,240,232,.14);border-radius:18px;overflow:hidden;
-  box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25);
-  opacity:0;transform:translateY(14px) scale(.99);transition:opacity .26s ease,transform .26s cubic-bezier(.22,.72,.36,1)}.ta-modal.on .ta-panel{opacity:1;transform:none}.ta-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex:none;
-  padding:14px clamp(14px,2vw,26px);background:linear-gradient(180deg,#101216,#171a20);border-bottom:1px solid rgba(243,240,232,.09)}.ta-head-txt{min-width:0}.ta-head-eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 5px;
-  font-family:'IBM Plex Mono','D2Coding',monospace;font-size:9.5px;letter-spacing:.2em;color:rgba(243,240,232,.55)}.ta-head h2{margin:0;font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-weight:900;letter-spacing:-.02em;
-  font-size:clamp(16px,2vw,22px);line-height:1.3;color:#F6F4ED;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ta-head-act{display:flex;align-items:center;gap:10px;flex:none}.ta-new{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
-  border:1px solid rgba(243,240,232,.25);color:rgba(243,240,232,.82);text-decoration:none;
-  font-size:11.5px;font-weight:800;letter-spacing:.02em;transition:background .18s,color .18s,border-color .18s}.ta-new:hover{background:#F6F4ED;color:#0E1013;border-color:#F6F4ED}.ta-new i{font-size:10.5px}.ta-x{width:36px;height:36px;flex:none;border:0;border-radius:50%;cursor:pointer;
-  background:rgba(243,240,232,.09);color:rgba(243,240,232,.8);font-size:15px;transition:background .18s,color .18s}.ta-x:hover{background:#AF2F26;color:#fff}.ta-body{position:relative;flex:1;min-height:0;background:#EFEDE6}.ta-body iframe{display:block;width:100%;height:100%;border:0;background:#EFEDE6}.ta-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:11px;
-  background:#EFEDE6;color:#6F6D66;font-family:'IBM Plex Mono','D2Coding',monospace;font-size:12px;letter-spacing:.05em;
-  transition:opacity .35s ease}.ta-load.off{opacity:0;pointer-events:none}.ta-load span{width:14px;height:14px;border-radius:50%;border:2px solid rgba(175,47,38,.22);border-top-color:#AF2F26;animation:ta-spin .8s linear infinite}@keyframes ta-spin{to{transform:rotate(360deg)}}.ta-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
-  padding:9px clamp(14px,2vw,26px);background:#171a20;border-top:1px solid rgba(243,240,232,.08);
-  font-family:'IBM Plex Mono','D2Coding',monospace;font-size:9.5px;letter-spacing:.08em;color:rgba(243,240,232,.58)}body.ta-lock{overflow:hidden}@media(max-width:640px){.ta-modal{padding:0}.ta-panel{width:100%;height:100dvh;border-radius:0;border:0}.ta-head{padding:10px 12px;gap:10px}.ta-head-eyebrow{display:none}.ta-head h2{font-size:15px}.ta-new span{display:none}.ta-new{padding:9px}.ta-foot{display:none}
-}@media (prefers-reduced-motion:reduce){.ta-panel{transition:none;transform:none;opacity:1}.ta-backdrop{transition:none;opacity:1}
-}
-
-/* ===== 스레드 아카이브 팝업의 집 ===== */
-.ta-dot{width:6px;height:6px;border-radius:50%;background:#AF2F26;box-shadow:0 0 0 4px rgba(175,47,38,.18);flex:none}
-.ta-q{color:#E0553F;text-shadow:none}
-@media (prefers-reduced-motion:reduce){
-  .ta-panel{transition:none;transform:none;opacity:1}
-  .ta-backdrop{transition:none;opacity:1}
-}
-</style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -1067,7 +957,7 @@ table th { white-space: nowrap; }
         <div class="st-row" data-g="watch" hidden>
           <a class="st" href="dossier-index.html">청문회 감시</a>
           <a class="st" href="bills-watch-index.html">법률안-결정 감시</a>
-          <a class="st" href="thread-archive.html" data-ta-open aria-haspopup="dialog">스레드 카드뉴스 20장</a>
+          <a class="st" href="thread-archive.html">스레드 카드뉴스 20장</a>
         </div>
       </div>
     </nav>
@@ -1131,7 +1021,7 @@ table th { white-space: nowrap; }
         <div class="mm-l">
           <a href="dossier-index.html">청문회 감시</a>
           <a href="bills-watch-index.html">법률안-결정 감시</a>
-          <a href="thread-archive.html" data-ta-open aria-haspopup="dialog">스레드 카드뉴스 20장</a>
+          <a href="thread-archive.html">스레드 카드뉴스 20장</a>
         </div>
       </div>
     </div>
@@ -1165,8 +1055,8 @@ table th { white-space: nowrap; }
       <a href="#/home#problem" data-page="home" data-anchor="problem" class="rounded-full border border-ink/15 bg-white px-7 py-3.5 font-bold text-ink hover:border-teal hover:text-teal transition">
         무슨 얘기인지 알려줘
       </a>
-      <a href="thread-archive.html" data-ta-open aria-haspopup="dialog" class="rounded-full border border-clay/40 bg-white px-7 py-3.5 font-bold text-clay hover:bg-clay hover:text-white transition">너… 윤석열을 지지해? 왜? <i class="fa-solid fa-up-right-from-square ml-1"></i></a>
-      <a href="cho-yanggeuk.html" data-ta-open aria-haspopup="dialog" class="rounded-full border border-gold/50 bg-white px-7 py-3.5 font-bold text-ink hover:bg-gold hover:text-white transition">초양극화 경고! <i class="fa-solid fa-up-right-from-square ml-1"></i></a>
+      <a href="thread-archive.html" class="rounded-full border border-clay/40 bg-white px-7 py-3.5 font-bold text-clay hover:bg-clay hover:text-white transition">너… 윤석열을 지지해? 왜? <i class="fa-solid fa-up-right-from-square ml-1"></i></a>
+      <a href="cho-yanggeuk.html" class="rounded-full border border-gold/50 bg-white px-7 py-3.5 font-bold text-ink hover:bg-gold hover:text-white transition">초양극화 경고! <i class="fa-solid fa-up-right-from-square ml-1"></i></a>
     </div>
 
     <p class="mt-14 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-teal px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-white tracking-wide shadow-lg shadow-teal/25 reveal">
@@ -1828,10 +1718,10 @@ table th { white-space: nowrap; }
     </div>
 
     <div id="sns-links" class="mt-10 flex justify-center gap-5 text-ink/50 reveal">
-      <a href="https://www.instagram.com/digitaldaedong/" data-sns="instagram" data-handle="@digitaldaedong" data-label="인스타그램" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="인스타그램 @digitaldaedong" title="인스타그램 @digitaldaedong"><i class="fa-brands fa-instagram text-2xl"></i></a>
-      <a href="https://www.youtube.com/@landnliberty" data-sns="youtube" data-handle="@landnliberty" data-label="유튜브" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="유튜브 @landnliberty" title="유튜브 @landnliberty"><i class="fa-brands fa-youtube text-2xl"></i></a>
-      <a href="https://x.com/digitaldaedong" data-sns="x" data-handle="@digitaldaedong" data-label="X (트위터)" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="X @digitaldaedong" title="X @digitaldaedong"><i class="fa-brands fa-x-twitter text-2xl"></i></a>
-      <a href="https://www.threads.com/@digitaldaedong" data-sns="threads" data-handle="@digitaldaedong" data-label="스레드" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="스레드 @digitaldaedong" title="스레드 @digitaldaedong"><i class="fa-brands fa-threads text-2xl"></i></a>
+      <a href="https://www.instagram.com/digitaldaedong/" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="인스타그램 @digitaldaedong" title="인스타그램 @digitaldaedong"><i class="fa-brands fa-instagram text-2xl"></i></a>
+      <a href="https://www.youtube.com/@landnliberty" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="유튜브 @landnliberty" title="유튜브 @landnliberty"><i class="fa-brands fa-youtube text-2xl"></i></a>
+      <a href="https://x.com/digitaldaedong" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="X @digitaldaedong" title="X @digitaldaedong"><i class="fa-brands fa-x-twitter text-2xl"></i></a>
+      <a href="https://www.threads.com/@digitaldaedong" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="hover:text-teal transition" aria-label="스레드 @digitaldaedong" title="스레드 @digitaldaedong"><i class="fa-brands fa-threads text-2xl"></i></a>
     </div>
     <p class="mt-4 text-xs text-ink/40 reveal">
       <i class="fa-solid fa-shield-halved mr-1"></i>외부 SNS로 이동합니다. 이 사이트는 어떤 SNS 계정 정보에도 접근하지 않습니다.
@@ -1839,31 +1729,6 @@ table th { white-space: nowrap; }
   </div>
 </section>
 
-<!-- ===== SNS 이동 안내 모달 ===== -->
-<div id="sns-modal" class="sns-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sns-modal-title">
-  <div class="sns-modal-backdrop" data-sns-close></div>
-  <div class="sns-modal-card">
-    <button type="button" class="sns-modal-x" data-sns-close aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
-    <p class="text-xs font-mono text-teal mb-2"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>외부 사이트로 이동</p>
-    <h3 id="sns-modal-title" class="text-2xl font-extrabold mb-1"><span id="sns-modal-label">SNS</span></h3>
-    <div class="flex items-center gap-2 mb-5">
-      <code id="sns-modal-handle" class="font-mono text-teal text-lg">@handle</code>
-      <button type="button" id="sns-copy" class="rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold text-ink/70 hover:border-teal hover:text-teal transition"><i class="fa-regular fa-copy mr-1"></i>복사</button>
-    </div>
-    <ul class="text-sm text-ink/65 space-y-2 mb-6 leading-relaxed">
-      <li><i class="fa-solid fa-circle-info text-gold mr-2"></i>로그인 화면이 나오면 그건 <b class="text-ink">해당 SNS 플랫폼의 요구</b>입니다. 이 사이트와는 무관하며, 계정 정보는 이 사이트로 전달되지 않습니다.</li>
-      <li><i class="fa-solid fa-user-slash text-gold mr-2"></i>로그인 없이 보려면 <b class="text-ink">"나중에 / 취소"</b>를 누르거나, SNS 앱에서 위 계정명을 직접 검색하세요.</li>
-      <li><i class="fa-solid fa-user-check text-gold mr-2"></i>이미 로그인된 계정이 보인다면 <b class="text-ink">이 기기에 저장된 본인 로그인</b>입니다. 공용 기기라면 SNS에서 로그아웃하세요.</li>
-    </ul>
-    <div class="flex flex-col sm:flex-row gap-3">
-      <a id="sns-go" href="#" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="flex-1 text-center rounded-full bg-teal px-6 py-3 font-extrabold text-white hover:bg-tealdark transition">새 탭에서 열기 <i class="fa-solid fa-arrow-right ml-1"></i></a>
-      <button type="button" data-sns-close class="rounded-full border border-ink/15 px-6 py-3 font-semibold text-ink/70 hover:border-ink/40 transition">닫기</button>
-    </div>
-    <label class="mt-4 flex items-center gap-2 text-xs text-ink/50 cursor-pointer select-none">
-      <input id="sns-skip" type="checkbox" class="accent-teal" /> 다음부터 이 안내 없이 바로 열기
-    </label>
-  </div>
-</div>
 </main>
 
 <!-- ===== 푸터 ===== -->
@@ -1872,7 +1737,7 @@ table th { white-space: nowrap; }
     <p class="font-mono">© 2026 <b>토지와 자유</b> · www.landnliberty.kr</p>
     <ul class="flex flex-wrap gap-4 text-xs font-semibold">
       <li><a href="liberty-archive.html" class="hover:text-teal">자유 · Liberty</a></li><li><a href="forensic.html" class="hover:text-teal">감정 추적</a></li><li><a href="#/policy" data-page="policy" class="hover:text-teal">정책</a></li>
-      <li><a href="#/salriki" data-page="salriki" class="hover:text-teal">대한민국 살리기</a></li><li><a href="thread-archive.html" data-ta-open class="hover:text-teal">스레드 아카이브</a></li>
+      <li><a href="#/salriki" data-page="salriki" class="hover:text-teal">대한민국 살리기</a></li><li><a href="thread-archive.html" class="hover:text-teal">스레드 아카이브</a></li>
     </ul>
     <p>디지털 대동법 연구소(DDLI) · 
       <a href="#/admin" data-page="admin" class="ml-2 text-ink/25 hover:text-teal transition" aria-label="운영자 페이지" title="운영자 전용"><i class="fa-solid fa-lock text-xs"></i></a>
@@ -2702,60 +2567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* --- SNS 이동 안내 모달 --- */
-  (() => {
-    const modal = document.getElementById('sns-modal');
-    const links = document.querySelectorAll('#sns-links a[data-sns]');
-    if (!modal || !links.length) return;
-
-    const label = document.getElementById('sns-modal-label');
-    const handle = document.getElementById('sns-modal-handle');
-    const go = document.getElementById('sns-go');
-    const copyBtn = document.getElementById('sns-copy');
-    const skip = document.getElementById('sns-skip');
-    const SKIP_KEY = 'tlq_sns_skip_notice';
-    let lastFocus = null;
-
-    const open = (a) => {
-      label.textContent = a.dataset.label;
-      handle.textContent = a.dataset.handle;
-      go.href = a.href;
-      skip.checked = false;
-      lastFocus = a;
-      modal.hidden = false;
-      document.body.classList.add('sns-modal-open');
-      go.focus();
-    };
-    const close = () => {
-      modal.hidden = true;
-      document.body.classList.remove('sns-modal-open');
-      if (lastFocus) lastFocus.focus();
-    };
-
-    links.forEach((a) => {
-      a.addEventListener('click', (e) => {
-        if (localStorage.getItem(SKIP_KEY) === '1') return;
-        e.preventDefault();
-        open(a);
-      });
-    });
-    go.addEventListener('click', () => {
-      if (skip.checked) localStorage.setItem(SKIP_KEY, '1');
-      close();
-    });
-    modal.querySelectorAll('[data-sns-close]').forEach((el) => el.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) close();
-    });
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(handle.textContent);
-        copyBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>복사됨';
-        setTimeout(() => (copyBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>복사'), 1500);
-      } catch (_) {}
-    });
-  })();
-});
+  });
 
 </script><script>
   tailwind.config = { theme: { extend: {
@@ -3751,102 +3563,4 @@ body.admin-mode{background:#F5F7FA}
 <!-- ===== 스레드 아카이브 팝업창 ===== -->
 
 <!-- ===== 스레드 아카이브 팝업창(클릭 시 오픈) ===== -->
-<div id="ta-modal" class="ta-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ta-modal-title">
-  <div class="ta-backdrop" data-ta-close></div>
-  <div class="ta-panel" role="document">
-    <div class="ta-head">
-      <div class="ta-head-txt">
-        <p class="ta-head-eyebrow"><span class="ta-dot" aria-hidden="true"></span>Thread Archive · 20 Cards</p>
-        <h2 id="ta-modal-title">“너… 윤석열을 지지해?” <span class="ta-q">왜?</span></h2>
-      </div>
-      <div class="ta-head-act">
-        <a id="ta-new" class="ta-new" href="thread-archive.html" target="_blank" rel="noopener" title="새 창으로 열기"><i class="fa-solid fa-up-right-from-square"></i><span>새 창</span></a>
-        <button type="button" class="ta-x" data-ta-close aria-label="팝업 닫기"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-    </div>
-    <div class="ta-body">
-      <div class="ta-load" id="ta-load"><span></span>아카이브 불러오는 중…</div>
-      <iframe id="ta-frame" title="“너… 윤석열을 지지해?” 왜? — 스레드 카드뉴스 20장 아카이브" loading="lazy" referrerpolicy="no-referrer"></iframe>
-    </div>
-    <div class="ta-foot">
-      <span>원문: 스레드 카드뉴스 20장 · 작성자 미상</span>
-      <span>ESC 로 닫기</span>
-    </div>
-  </div>
-</div>
-<script id="ta-popup-js">
-(function(){
-  var modal=document.getElementById('ta-modal');
-  if(!modal) return;
-  var frame=document.getElementById('ta-frame'), load=document.getElementById('ta-load'), nw=document.getElementById('ta-new');
-  function open(e){
-    if(e) e.preventDefault();
-    var a=e&&e.currentTarget;
-    if(a&&frame){
-      var href=a.getAttribute('href');
-      if(href&&frame.getAttribute('data-src')!==href){
-        frame.setAttribute('data-src',href);
-        frame.src=href;
-        if(nw) nw.href=href;
-        if(load) load.style.display='';
-      }
-    }
-    var t=document.getElementById('ta-modal-title');
-    if(t&&a){ var txt=a.textContent.trim(); if(txt) t.textContent=txt; }
-    modal.hidden=false;
-    requestAnimationFrame(function(){ modal.classList.add('on'); });
-    document.body.style.overflow='hidden';
-  }
-  function close(){ modal.classList.remove('on'); setTimeout(function(){ modal.hidden=true; },260); document.body.style.overflow=''; }
-  if(frame&&load) frame.addEventListener('load',function(){ load.style.display='none'; });
-  document.querySelectorAll('[data-ta-open]').forEach(function(a){ a.addEventListener('click',open); });
-  modal.addEventListener('click',function(e){
-    if(e.target.classList.contains('ta-backdrop')||e.target.closest('[data-ta-close],.ta-close,.ta-x')) close();
-  });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) close(); });
-})();
-</script>
-<style id="cd-style">
-#cd-overlay{position:fixed;inset:0;background:rgba(10,15,30,.62);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px}
-#cd-panel{background:#fff;color:#111827;max-width:940px;width:100%;max-height:86vh;overflow:auto;border-radius:14px;padding:28px 30px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.35);font-size:15px;line-height:1.7}
-#cd-close{position:absolute;top:10px;right:12px;border:0;background:#0F766E;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;z-index:2}
-#cd-frame{width:100%;height:76vh;border:0;border-radius:8px}
-</style>
-<script>
-(function(){
-if(document.getElementById("cd-overlay"))return;
-var ov=document.createElement("div");ov.id="cd-overlay";
-var panel=document.createElement("div");panel.id="cd-panel";
-var btn=document.createElement("button");btn.id="cd-close";btn.textContent="✕ 닫기";
-panel.appendChild(btn);ov.appendChild(panel);document.body.appendChild(ov);
-var pinned=false,cur=null,timer=null;
-function hide(){ov.style.display="none";panel.innerHTML="";panel.appendChild(btn);document.body.style.overflow="";pinned=false;cur=null;}
-function showCard(card){
- var d=card.querySelector(".cd");var a=card.querySelector("a.card-more");
- panel.innerHTML="";panel.appendChild(btn);
- var h=document.createElement("div");
- if(d){h.innerHTML=d.innerHTML;}
- else if(a&&a.getAttribute("href")&&a.getAttribute("href")!=="#"){
-  var href=a.getAttribute("href");
-  var back=document.createElement("p");back.style.margin="0 0 8px";
-  back.innerHTML='<a href="'+href+'" target="_blank" rel="noopener">원문 페이지 열기 ↗</a>';
-  var f=document.createElement("iframe");f.id="cd-frame";f.src=href;
-  h.appendChild(back);h.appendChild(f);
- } else {return;}
- panel.appendChild(h);ov.style.display="flex";document.body.style.overflow="hidden";
-}
-function toggle(a){var card=a.closest(".card");if(ov.style.display==="flex"&&cur===card){hide();return;}cur=card;showCard(card);}
-document.querySelectorAll("#issueGrid .card a.card-more, #calendar .card a.card-more").forEach(function(a){
- var card=a.closest(".card");
- a.addEventListener("mouseenter",function(){if(!pinned){clearTimeout(timer);cur=card;showCard(card);}});
- a.addEventListener("mouseleave",function(){if(!pinned){timer=setTimeout(function(){hide();},250);}});
- a.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();pinned=!pinned;if(pinned){cur=card;showCard(card);}else{hide();}});
-});
-panel.addEventListener("mouseenter",function(){clearTimeout(timer);});
-btn.addEventListener("click",hide);
-ov.addEventListener("click",function(e){if(e.target===ov&&!pinned)hide();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
-})();
-</script>
-
 </body></html>
