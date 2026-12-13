@@ -3812,6 +3812,8 @@ body.admin-mode{background:#F5F7FA}
 .lnl-mini[hidden]{display:none!important}
 #lnlMiniCho{right:372px;top:calc(50% - 233px)}
 #lnlMiniYsn{right:18px;top:calc(50% - 233px)}
+#lnlMiniRally{left:18px;top:calc(50% - 233px)}
+.lnl-mini-img{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain;background:#101216}
 .lnl-mini-head{display:flex;align-items:center;gap:8px;padding:9px 10px 8px;background:linear-gradient(180deg,#14171C,#1d2127);color:#F3F0E8}
 .lnl-mini-dot{width:6px;height:6px;border-radius:50%;background:#AF2F26;box-shadow:0 0 0 3px rgba(175,47,38,.25);flex:none}
 .lnl-mini-title{flex:1;min-width:0;font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3826,6 +3828,7 @@ body.admin-mode{background:#F5F7FA}
   .lnl-mini-body{height:56vw}
   #lnlMiniCho{left:12px;bottom:12px;top:auto}
   #lnlMiniYsn{right:12px;bottom:12px;top:auto}
+  #lnlMiniRally{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + 56vw + 74px)}
 }
 </style>
 <div class="lnl-mini" id="lnlMiniCho" hidden>
@@ -3838,11 +3841,17 @@ body.admin-mode{background:#F5F7FA}
   <div class="lnl-mini-body"><iframe data-mini-src="thread-archive.html" title="너… 윤석열을 지지해? 왜?" referrerpolicy="no-referrer"></iframe></div>
   <div class="lnl-mini-foot"><span>카드뉴스 20장</span><button data-open-ta>크게 보기 &#8599;</button></div>
 </div>
+<div class="lnl-mini" id="lnlMiniRally" hidden>
+  <div class="lnl-mini-head"><span class="lnl-mini-dot"></span><span class="lnl-mini-title">사법파괴 저지 국민행동 1차 집회 안내</span><button class="lnl-mini-x" data-mini-close aria-label="닫기">&#10005;</button></div>
+  <div class="lnl-mini-body" style="height:auto"><a href="index-popup-img.png" target="_blank" rel="noopener" aria-label="집회 안내 이미지 크게 보기"><img class="lnl-mini-img" src="index-popup-img.png" alt="사법파괴저지 국민행동 1차 집회 — 12월 13일(일) 오후 2시, 안국역 4번 출구 앞" loading="lazy"></a></div>
+  <div class="lnl-mini-foot"><span>오늘 14:00 · 안국역 4번 출구</span><a href="index-popup-img.png" target="_blank" rel="noopener">크게 보기 &#8599;</a></div>
+</div>
 <script id="mini-popup-js">
 (function(){
   try{
   var cho=document.getElementById('lnlMiniCho'), ysn=document.getElementById('lnlMiniYsn');
   if(!cho||!ysn) return;
+  var rally=document.getElementById('lnlMiniRally');
   function show(el){ el.hidden=false; var f=el.querySelector('iframe'); if(f&&!f.src) f.src=f.getAttribute('data-mini-src'); requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on');});}); }
   function close(el){ el.classList.remove('on'); setTimeout(function(){ el.hidden=true; },400); }
   cho.addEventListener('click',function(e){ if(e.target.closest('[data-mini-close]')) close(cho); });
@@ -3850,6 +3859,7 @@ body.admin-mode{background:#F5F7FA}
     if(e.target.closest('[data-mini-close]')){ close(ysn); return; }
     if(e.target.closest('[data-open-ta]')){ close(ysn); var a=document.querySelector('[data-ta-open]'); if(a) a.click(); }
   });
+  if(rally){ rally.addEventListener('click',function(e){ if(e.target.closest('[data-mini-close]')) close(rally); }); setTimeout(function(){ show(rally); },400); }
   setTimeout(function(){ show(cho); },700);
   setTimeout(function(){ show(ysn); },1500);
   }catch(err){ console.warn('mini popup skipped:',err); }
