@@ -3565,14 +3565,14 @@ body.admin-mode{background:#F5F7FA}
 <!-- ===== 스레드 아카이브 팝업창(클릭 시 오픈) ===== -->
 <!-- ===== 한은 이전 이슈 미니 팝업 (12.20) ===== -->
 <style>
-#bok-pop{position:fixed;right:18px;bottom:18px;z-index:9998;max-width:330px;background:#0d1526;color:#e6ecff;border:1px solid rgba(60,240,197,.45);border-radius:14px;padding:14px 34px 14px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none;text-align:left}
+#bok-pop{position:fixed;left:18px;right:auto;bottom:18px;z-index:9998;max-width:330px;background:#0d1526;color:#e6ecff;border:1px solid rgba(60,240,197,.45);border-radius:14px;padding:14px 34px 14px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none;text-align:left}
 #bok-pop.on{display:block}
 #bok-pop .bp-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#04110d;background:#3cf0c5;border-radius:999px;padding:2px 8px;margin-bottom:6px}
 #bok-pop h4{margin:2px 0 6px;font-size:14.5px;line-height:1.45;color:#fff;font-weight:800}
 #bok-pop p{margin:0 0 9px;font-size:12.5px;line-height:1.6;color:#c4cce0}
 #bok-pop .bp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#3cf0c5;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(60,240,197,.4);padding-bottom:1px}
 #bok-pop .bp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#8b949e;font-size:15px;cursor:pointer;line-height:1;padding:2px}
-@media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:14px}}
+@media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:112px}}
 </style>
 <div id="bok-pop" role="dialog" aria-label="이슈 트래커 신규 알림">
 <button class="bp-x" id="bok-x" aria-label="닫기" type="button">✕</button>
@@ -3584,7 +3584,7 @@ body.admin-mode{background:#F5F7FA}
 <script>
 (function(){
   var pop=document.getElementById('bok-pop'); if(!pop) return;
-  var KEY='bok-pop-dismiss-1220';
+  var KEY='bok-pop-dismiss-1220-v2';
   try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
   setTimeout(function(){ pop.classList.add('on'); },1400);
   document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
