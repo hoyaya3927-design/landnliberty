@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>권력은 왜 중앙은행의 독립성을 견디지 못하는가</title>
+<meta name="description" content="중앙은행 독립성을 권력자가 싫어하는 이유를 여섯 각도에서 분석하고, 주요 중앙은행을 소유·임명·정책결정의 세 층으로 분류한 한국어 연구 브리프.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F2F3EE; --surface:#E6EAE2; --ink:#1B2A27; --muted:#52605C; --line:#C4CBC0;
+  --accent:#A33B2A; --deep:#15322E; --deep-ink:#EEF1E9; --deep-muted:#AEBCB5;
+  --display:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+  --body:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --step-0:clamp(1rem,0.95rem + 0.25vw,1.0625rem);
+  --step-1:clamp(1.1rem,1.02rem + 0.45vw,1.32rem);
+  --step-2:clamp(1.5rem,1.25rem + 1.1vw,2.05rem);
+  --step-3:clamp(2.15rem,1.45rem + 3.2vw,3.95rem);
+  --space:clamp(1.25rem,0.9rem + 1.6vw,2.5rem);
+  --gap:clamp(1.75rem,1.1rem + 2.6vw,3.75rem);
+  --radius:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:var(--step-0)/1.68 var(--body);word-break:keep-all;overflow-wrap:normal;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{width:min(100% - 2.5rem,1040px);margin-inline:auto}
+@media (max-width:480px){.wrap{width:calc(100% - 2rem)}}
+p{margin:0 0 1rem;max-width:68ch;text-wrap:pretty}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.02em;margin:0;color:var(--ink)}
+h1{font-size:var(--step-3);line-height:1.14;text-wrap:balance}
+h2{font-size:var(--step-2);line-height:1.24;text-wrap:balance;margin-bottom:1.25rem}
+h3{font-size:var(--step-1);line-height:1.35;margin-bottom:.4rem}
+sup{line-height:0}
+.cite{font-family:var(--body);font-size:.68em;font-weight:600;text-decoration:none;color:var(--accent);margin-left:.14em;padding:0 .04em}
+.cite:hover{text-decoration:underline}
+
+/* ── header ─────────────────────── */
+.site-head{padding-top:clamp(1.25rem,3vw,2rem);padding-bottom:1.25rem}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.85rem}
+.brand{font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:.01em}
+.stamp{font-size:.82rem;color:var(--muted)}
+
+/* ── hero ───────────────────────── */
+.hero{padding-top:clamp(2.2rem,5vw,4.2rem);padding-bottom:var(--gap);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.75rem,4vw,3.5rem);align-items:start}
+.hero .lede{font-size:var(--step-1);line-height:1.62;color:#2C3A36;margin-top:1.35rem;max-width:34em;font-weight:400}
+.hero .meta-line{font-size:.86rem;color:var(--muted);margin-bottom:.9rem}
+.thesis{background:var(--deep);color:var(--deep-ink);padding:clamp(1.5rem,2.4vw,2.3rem);border-radius:var(--radius)}
+.thesis .panel-label{font-size:.78rem;letter-spacing:.02em;color:var(--deep-muted);margin:0 0 .9rem}
+.thesis .panel-head{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.3vw,2.1rem);line-height:1.28;margin:0 0 1.1rem;color:var(--deep-ink)}
+.thesis ul{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.thesis li{position:relative;padding-left:1.1rem;font-size:.95rem;line-height:1.62;color:#DCE4DD}
+.thesis li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:#C77A5E}
+.reveal{animation:reveal .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}html{scroll-behavior:auto}}
+
+/* ── nav ────────────────────────── */
+.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 0}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.4rem}
+.toc a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500}
+.toc a:hover{color:var(--accent)}
+
+/* ── sections ───────────────────── */
+.section{padding-block:var(--gap)}
+.section + .section{border-top:1px solid var(--line)}
+.intro{font-size:var(--step-1);line-height:1.6;color:#2C3A36;max-width:40em;margin-bottom:1.75rem}
+.small{font-size:.9rem;color:var(--muted)}
+.subhead{font-family:var(--body);font-size:.84rem;font-weight:600;color:var(--muted);margin:2.25rem 0 .8rem}
+
+/* dimension list */
+.dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 2rem;margin:1.25rem 0 1.75rem;padding:0}
+.dims div{border-top:1px solid var(--line);padding-top:.75rem}
+.dims dt{font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.dims dd{margin:0;font-size:.92rem;line-height:1.6;color:#394743}
+
+/* reason blocks */
+.reasons{display:grid;margin-top:1rem}
+.reason{border-top:1px solid var(--line);padding:clamp(1.5rem,2.4vw,2.4rem) 0;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:.75rem clamp(1.5rem,3.5vw,3.25rem)}
+.reason .kicker{margin:.55rem 0 0;font-size:.9rem;color:var(--muted);line-height:1.55}
+.reason .body p:last-child{margin-bottom:0}
+.case-strip{background:var(--surface);border-radius:var(--radius);padding:.85rem 1.05rem;margin-top:1rem;font-size:.9rem;line-height:1.62;color:#2E3B37}
+.case-strip strong{font-weight:600;color:var(--ink)}
+
+/* argument box */
+.argument{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.argument-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.argument h4{font-family:var(--display);font-size:1.08rem;margin:0 0 .35rem;line-height:1.4}
+.argument p{font-size:.94rem;margin:0;color:#394743}
+
+/* cases */
+.cases{display:grid}
+.case{border-top:1px solid var(--line);padding:clamp(1.6rem,2.6vw,2.5rem) 0}
+.case-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.9rem}
+.case-head h3{font-size:var(--step-2);margin:0}
+.case-head .period{font-size:.85rem;color:var(--muted)}
+.figures{display:flex;flex-wrap:wrap;gap:.75rem 2.25rem;margin:0 0 1.15rem;padding:0;list-style:none}
+.figures li{display:flex;flex-direction:column;gap:.1rem}
+.figures .num{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,1.1rem + .8vw,1.85rem);line-height:1.25;color:var(--ink)}
+.figures .cap{font-size:.8rem;color:var(--muted);line-height:1.45;max-width:15rem}
+.lesson{margin:1.1rem 0 0;padding-top:.7rem;border-top:1px solid var(--line);font-size:.95rem;line-height:1.62;color:#2E3B37;max-width:66ch}
+.also{margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.also ul{margin:.5rem 0 0;padding-left:1.15rem;display:grid;gap:.6rem;max-width:72ch}
+.also li{font-size:.95rem;line-height:1.62}
+
+/* explorer */
+.explorer{background:var(--surface);border-radius:var(--radius);padding:clamp(1.1rem,2vw,1.75rem);margin:1.5rem 0 2.25rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.25rem}
+.tab{font:600 .9rem/1.2 var(--body);color:var(--ink);background:transparent;border:1px solid #AEB8AC;border-radius:var(--radius);padding:.7rem .95rem;min-height:44px;cursor:pointer}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:var(--deep-ink)}
+.panel-head-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin-bottom:.9rem}
+.panel-name{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.3}
+.badge{font-size:.78rem;color:var(--accent);border:1px solid rgba(163,59,42,.35);padding:.15rem .5rem;border-radius:2px;white-space:normal}
+.layers{margin:0;padding:0;display:grid;gap:0}
+.layer{display:grid;grid-template-columns:104px minmax(0,1fr);gap:.6rem 1.1rem;padding:.8rem 0;border-top:1px solid #C9D0C5}
+.layer dt{font-size:.82rem;font-weight:600;color:var(--muted);padding-top:.15rem}
+.layer dd{margin:0;font-size:.94rem;line-height:1.62}
+.panel-note{margin:1rem 0 0;padding-top:.85rem;border-top:1px solid #C9D0C5;font-size:.88rem;color:#3C4A45;line-height:1.6}
+.panel-fade{animation:fade .28s ease-out}
+@keyframes fade{from{opacity:.35}}
+
+/* tables */
+.table-block{margin:2rem 0 0}
+.table-caption{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.35;margin:0 0 .35rem}
+.table-note{font-size:.86rem;color:var(--muted);margin:0 0 .8rem;max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.58;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);border-bottom:1px solid #9FAA9D;padding-bottom:.5rem}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+col.c-name{width:17%} col.c-own{width:30%} col.c-app{width:27%} col.c-ind{width:26%}
+tbody tr:nth-child(even){background:rgba(230,234,226,.45)}
+.table-wrap{margin-top:.25rem}
+.fedbox{margin-top:2rem;background:var(--surface);border:1px solid #B9C3B6;border-radius:var(--radius);padding:clamp(1.2rem,2.2vw,1.9rem)}
+.fedbox h3{font-size:var(--step-2);margin-bottom:.35rem}
+.fedbox .fed-label{font-size:.8rem;font-weight:600;color:var(--accent);margin:0 0 .55rem}
+.fedbox p{font-size:.95rem;max-width:74ch}
+.fedbox ul{margin:.5rem 0 0;padding-left:1.15rem;display:grid;gap:.5rem;max-width:74ch}
+.fedbox li{font-size:.94rem;line-height:1.62}
+
+/* checklist */
+.checklist{margin:1rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 2rem}
+.checklist li{border-top:1px solid var(--line);padding-top:.6rem;font-size:.93rem;line-height:1.58}
+.checklist b{font-weight:600}
+
+/* sources */
+.sources h3{font-size:1.1rem;margin:1.75rem 0 .6rem}
+.sources ol{margin:0;padding-left:1.6rem;display:grid;gap:.5rem}
+.sources li{font-size:.86rem;line-height:1.55;color:#33413D;overflow-wrap:anywhere}
+.sources a{overflow-wrap:anywhere}
+.sources .pub{color:var(--muted)}
+.method{font-size:.92rem;color:#394743;max-width:74ch}
+.method p{margin-bottom:.7rem}
+
+/* footer */
+footer{background:var(--deep);color:var(--deep-ink);padding:clamp(2rem,4vw,3rem) 0;margin-top:var(--gap)}
+footer p{font-size:.88rem;color:var(--deep-muted);max-width:70ch;margin-bottom:.5rem}
+footer a{color:var(--deep-ink);text-decoration-color:var(--deep-muted)}
+footer .foot-title{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--deep-ink);margin-bottom:.6rem}
+
+/* responsive */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .reasons .reason{grid-template-columns:1fr;gap:.2rem}
+  .reason .kicker{margin-top:0}
+  .argument-grid{grid-template-columns:1fr}
+  .dims{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  table,tbody,tr,td{display:block;width:100%}
+  caption{display:block;width:100%}
+  colgroup,thead{display:none}
+  tbody tr{padding:.85rem 0;border-bottom:1px solid var(--line)}
+  tbody tr:nth-child(even){background:transparent}
+  td{display:block;position:relative;padding:.36rem 0 .36rem 100px;border:0;min-height:1.6em}
+  td:first-child{padding-left:0}
+  td::before{content:attr(data-label);position:absolute;left:0;top:.42rem;width:88px;font-size:.78rem;font-weight:600;color:var(--muted);line-height:1.4}
+  td.cell-name{display:block;padding:0 0 .3rem;font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.4}
+  td.cell-name::before{display:none}
+  .layers .layer{grid-template-columns:78px minmax(0,1fr)}
+}
+@media print{
+  body{background:#fff}
+  .tabs{display:none}
+  .reveal{animation:none}
+  .section,.case,.fedbox,table{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  footer{background:#fff;color:#000}
+  footer p,footer .foot-title{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <span class="brand"><a href="https://www.landnliberty.kr" target="_blank" rel="noopener">토지와 자유</a> · 중앙은행 독립성 연구 브리프</span>
+    <span class="stamp">기준일 2026년 12월 19일 (UTC)</span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title" class="reveal" style="--i:0">권력은 왜 중앙은행의 독립성을 견디지 못하는가</h1>
+      <p class="lede reveal" style="--i:1">중앙은행의 독립성은 금리를 정하는 기술적 규칙이 아니다. 정부가 적자를 돈으로 찍지 못하게 하고, 신용과 감독의 권한을 정파의 손에 넘기지 않게 하며, 그 결정을 공개하게 만드는 권력 제한 장치다. 이 페이지는 권력자가 독립성을 싫어하는 이유를 여섯 각도에서 정리하고, 주요 중앙은행을 소유·임명·정책결정의 세 층으로 나눠 본다.</p>
+    </div>
+    <aside class="thesis reveal" style="--i:2" aria-labelledby="thesis-title">
+      <p class="panel-label">핵심 결론</p>
+      <p class="panel-head" id="thesis-title">소유는 통제가 아니다.</p>
+      <ul>
+        <li>주요 중앙은행 가운데 민간 주주가 통화정책을 좌우하는 곳은 사실상 없다. 스위스·일본·남아프리카공화국의 민간 주주 권한은 법으로 제한돼 있다.</li>
+        <li>권력자가 원하는 것은 금리 하나가 아니라 적자 통화화, 신용 배분, 감독·정보, 그리고 선거 앞의 경기 부양이다.</li>
+        <li>독립성이 법으로 후퇴한 나라들은 대개 인플레이션과 통화가치 하락을 겪었다. 최근에는 법원·의회·새 정부가 독립성을 되살리는 사례도 나온다.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <nav class="toc" aria-label="이 페이지의 목차">
+    <ol>
+      <li><a href="#why">독립성이란</a></li>
+      <li><a href="#reasons">여섯 가지 이유</a></li>
+      <li><a href="#cases">사례</a></li>
+      <li><a href="#explorer">세 겹으로 보기</a></li>
+      <li><a href="#classification">주요 중앙은행 분류</a></li>
+      <li><a href="#limits">한계와 반론</a></li>
+      <li><a href="#landnliberty">토지와 자유</a></li>
+      <li><a href="#sources">출처와 방법</a></li>
+    </ol>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <h2 id="why-title">중앙은행 독립성이란 무엇인가</h2>
+    <p class="intro">독립성은 하나의 스위치가 아니라 여러 겹의 제도다. 법에 적힌 문구만으로는 지켜지지 않으며, 임명·임기·해임·예산·정보 공개의 구조가 함께 맞물려야 실제로 작동한다.</p>
+
+    <dl class="dims">
+      <div><dt>인사 독립</dt><dd>총재와 정책위원을 누가 임명하는지, 임기가 얼마인지, 어떤 사유로만 해임할 수 있는지. 임기가 짧거나 정부가 자유롭게 해임하면 법의 독립은 형식이 된다.</dd></div>
+      <div><dt>기능 독립</dt><dd>정부의 지시를 받지 않고 통화정책 목표(물가안정 등)를 설정하고 수행하는 권한.</dd></div>
+      <div><dt>수단 독립</dt><dd>정책금리·유동성·담보 기준을 어느 시점에 어떤 방식으로 조절할지 스스로 결정하는 권한.</dd></div>
+      <div><dt>재정 독립</dt><dd>의회의 예산 배정에 기대지 않고 자체 수입으로 운영되는 구조. 미국 연준과 유럽중앙은행이 대표적이다.<sup><a class="cite" id="r2" href="#s2">2</a></sup></dd></div>
+      <div><dt>감독·정보 독립</dt><dd>은행 인허가·검사·결제망·통계·외환보유고 정보를 정파의 지시 없이 다루는 권한. 감독 기능이 분리돼 있어도 정보가 정부로 흐르면 독립성은 약해진다.</dd></div>
+    </dl>
+
+    <p>독립성이 제도로 자리 잡은 이유는 시간불일치 문제다. 정부는 낮은 인플레이션을 약속해 놓고 나중에 깜짝 인플레이션으로 단기 경기를 부양할 유인이 있다. 시장이 이를 예상하면 약속은 믿을 수 없게 되고, 결국 더 높은 인플레이션만 남는다. 통화정책을 독립 기관에 위임하는 것은 이 유인을 제도적으로 차단하려는 시도다.<sup><a class="cite" href="#s73">71</a></sup><sup><a class="cite" href="#s74">72</a></sup></p>
+
+    <p>법적 독립성이 높은 나라에서 물가가 더 안정적이라는 연구는 오래 축적돼 왔다.<sup><a class="cite" href="#s75">73</a></sup><sup><a class="cite" href="#s76">74</a></sup><sup><a class="cite" href="#s77">75</a></sup> 최근 데이터는 범위를 넓혔다. 155개국·1923~2023년의 중앙은행 설계를 정리한 연구는 370건의 개혁 가운데 279건이 독립성을 높이는 방향, 91건이 후퇴 방향이었다고 집계했다.<sup><a class="cite" href="#s78">76</a></sup> 192개국·1970~2023년 데이터를 다룬 연구는 법적 독립(de jure)과 실제 독립(de facto)이 늘 같지는 않다고 지적한다.<sup><a class="cite" href="#s79">77</a></sup> IMF의 2026년 연구는 법적 독립성이 높을수록 자국통화 국채 금리가 낮아지는 경향을 보고했고, 정치적 목적의 총재 교체가 인플레이션 기대를 높인다는 최근 실증 연구도 함께 인용했다.<sup><a class="cite" href="#s80">78</a></sup></p>
+
+    <p class="small">법적 독립과 실제 독립의 간극은 라틴아메리카 연구에서 잘 드러난다. 정부가 제도적 장벽 때문에 독립성을 한 번에 폐지하기 어려우면, 총재를 잦게 교체하거나 정부 자금 조달을 겨냥한 작은 개정으로 실질 권한을 되찾으려 한다.<sup><a class="cite" href="#s45">45</a></sup></p>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="reasons" aria-labelledby="reasons-title">
+    <h2 id="reasons-title">권력이 독립성을 싫어하는 여섯 가지 이유</h2>
+    <p class="intro">이유들은 따로 떨어져 있지 않다. 발권·신용·감독 권한이 하나의 기관에 모여 있기 때문에, 독립성을 없애면 정권은 여러 개의 지렛대를 동시에 얻는다.</p>
+
+    <div class="reasons">
+
+      <article class="reason">
+        <div>
+          <h3>재정 적자를 돈으로 메우는 권력</h3>
+          <p class="kicker">세금 없이 지출하고 싶다</p>
+        </div>
+        <div class="body">
+          <p>정부가 지출을 늘리려면 세금을 올리거나 빚을 낸다. 빚을 계속 늘리기 어려워질 때 가장 손쉬운 방법은 중앙은행이 국채를 사주거나 정부에 직접 대출하는 것이다. 그러면 정부는 세금을 더 걷지 않아도 지출을 유지할 수 있다. 문제는 늘어난 돈이 물가를 올리고, 그 비용이 화폐 보유자와 예금자에게 ‘인플레이션세’로 돌아간다는 점이다.</p>
+          <p>그래서 많은 중앙은행법이 정부에 대한 직접 대출과 시장에서의 국채 매입을 제한한다. 유로존은 EU 기능조약 제123조로 중앙은행의 정부 자금 조달을 금지하고,<sup><a class="cite" href="#s9">9</a></sup> 아르헨티나는 2026년 12월 새 헌장에서 재정 대출을 금지했다.<sup><a class="cite" href="#s42">42</a></sup><sup><a class="cite" href="#s43">43</a></sup></p>
+          <div class="case-strip"><strong>베네수엘라</strong>는 2005년 중앙은행법 개정으로 초과 외환을 정부 펀드(FONDEN)로 옮겼고, 이후 발권이 재정을 사실상 대신했다. 2015년 말 물가 통계 발행이 끊겼고, 2018년에는 IMF가 연간 물가상승률을 100만% 수준으로 전망한 초인플레이션이 벌어졌다.<sup><a class="cite" href="#s71">71</a></sup> 2024년 48%로 둔화했다가 2025년 475.3%로 다시 치솟았다.<sup><a class="cite" href="#s44">44</a></sup><sup><a class="cite" href="#s46">46</a></sup><sup><a class="cite" href="#s47">47</a></sup></div>
+        </div>
+      </article>
+
+      <article class="reason">
+        <div>
+          <h3>신용을 어디에 넣을지 정하는 권력</h3>
+          <p class="kicker">은행 대출의 방향을 쥐겠다</p>
+        </div>
+        <div class="body">
+          <p>중앙은행은 금리만 정하지 않는다. 지급준비율, 담보 기준, 대출 프로그램, 국채 매입을 통해 자금이 어느 부문으로 흐르는지도 좌우한다. 정권이 신용 배분을 통제하면 우호적인 산업·사업·지역에 자금을 몰아주고, 반대 진영의 자금줄을 조일 수 있다. 경제 정책 수단인 동시에 정치적 자원인 셈이다.</p>
+          <p>중국 인민은행은 법상 국무원의 지도 아래 통화정책을 수행하며, 성장·산업정책과 맞물려 신용 배분이 작동한다.<sup><a class="cite" href="#s23">23</a></sup><sup><a class="cite" href="#s24">24</a></sup> 헝가리 중앙은행은 2013년 중소기업에 무이자 재융자 2,500억 포린트를 공급하는 ‘성장자금조달제도’를 도입해 산업정책의 대리인 역할까지 맡았다.<sup><a class="cite" href="#s57">57</a></sup> 튀르키예에서도 2021~2023년 저금리 요구와 함께 선택적 신용·담보 규정으로 대출 방향이 압박을 받았다.</p>
+          <div class="case-strip">신용 배분이 정치적 도구가 되면 중앙은행은 ‘물가안정 기관’이 아니라 ‘정부 산업정책의 금고’가 된다. 이때 손해를 보는 쪽은 신용에서 소외된 중소기업과 예금자다.</div>
+        </div>
+      </article>
+
+      <article class="reason">
+        <div>
+          <h3>선거 앞의 경기 부양</h3>
+          <p class="kicker">비용은 당선 뒤에 온다</p>
+        </div>
+        <div class="body">
+          <p>금리를 내리면 소비·투자·자산가격이 단기간에 밀려오른다. 그 효과는 선거 전에 나타나고 물가 상승은 선거 뒤에 온다. 집권 세력은 선거 주기에 맞춘 부양 유인을 갖고, 이것이 반복되면 ‘정치적 경기순환’이 된다. 독립 중앙은행은 금리 결정을 선거 주기에서 떼어내려는 제도다.</p>
+          <p>튀르키예가 대표적이다. 정부의 요구로 2021년 9월부터 금리를 연이어 내려 정책금리가 19%에서 14%로 낮아졌고, 2022년 10월 소비자물가 상승률은 85.51%에 달했다.<sup><a class="cite" href="#s48">48</a></sup> 2021년 한 해 리라의 달러 대비 가치는 약 44% 떨어졌다.<sup><a class="cite" href="#s72">72</a></sup> 폴란드에서는 2020~2021년 국채 매입 이후 물가가 올라 2023년 2월 18.4%를 기록했다.<sup><a class="cite" href="#s35">35</a></sup><sup><a class="cite" href="#s59">59</a></sup></p>
+          <div class="case-strip"><strong>튀르키예</strong>에서는 2019년 7월·2020년 11월·2021년 3월 세 차례 총재가 대통령령으로 해임됐다. 2021년 3월 해임은 정책금리를 17%에서 19%로 올린 지 이틀 만이었다.<sup><a class="cite" href="#s49">49</a></sup></div>
+        </div>
+      </article>
+
+      <article class="reason">
+        <div>
+          <h3>통화 가치와 저축자의 몫</h3>
+          <p class="kicker">빚은 가볍게, 저축은 가볍게</p>
+        </div>
+        <div class="body">
+          <p>인플레이션은 모든 가격을 함께 올리지 않는다. 현금·예금·연금·정액 월급을 받는 사람의 실질 구매력은 줄고, 부동산·채무를 가진 사람이나 정부의 실질 부채 부담은 줄어든다. 정부가 물가를 잡지 않으면 재정 부담을 줄이는 대신 국민의 저축을 녹이는 셈이다.</p>
+          <p>통화가치가 무너지면 장기 저축·연금·임금 계약의 기초가 흔들리고, 사람들은 자국 통화 대신 달러·금·암호자산으로 이동한다. 짐바브웨는 2009년 자국 통화를 포기하고 복수통화제로 전환했으며,<sup><a class="cite" href="#s54">54</a></sup> 베네수엘라와 아르헨티나는 수년째 저축의 실질가치가 급락한 사례다. 아르헨티나의 2023년 연간 물가상승률은 211.4%, 2026년 11월에는 31.9%였다.<sup><a class="cite" href="#s51">51</a></sup><sup><a class="cite" href="#s52">52</a></sup></p>
+          <div class="case-strip">인플레이션은 가장 눈에 잘 안 띄는 세금이다. 독립 중앙은행은 이 세금을 정부가 임의로 걷지 못하게 하는 장치다.</div>
+        </div>
+      </article>
+
+      <article class="reason">
+        <div>
+          <h3>감독권과 정보를 쥐는 권력</h3>
+          <p class="kicker">은행 검사와 통계가 무기가 된다</p>
+        </div>
+        <div class="body">
+          <p>중앙은행은 은행 인허가·검사·외환보유고·결제망·통계를 다룬다. 정권이 이 정보와 권한을 장악하면, 어떤 은행을 옥죄고 어떤 자금 흐름을 들여다볼지 정치적으로 결정할 수 있다. 독립성은 감독·정보 권한이 정파의 도구가 되지 않게 하는 장치이기도 하다.</p>
+          <p>러시아 중앙은행은 자본과 재산이 연방 소유이며, 법률상 독립 규정에도 불구하고 전시·제재 경제에서 정부의 외환·자본 통제와 밀착해 움직인다.<sup><a class="cite" href="#s25">25</a></sup><sup><a class="cite" href="#s26">26</a></sup> 베네수엘라는 2015년 말부터 물가 통계 발표를 중단했다.<sup><a class="cite" href="#s47">47</a></sup> 정보를 닫는 것은 시장의 신뢰를 훼손하고, 국민이 자기 저축의 가치를 가늠하지 못하게 만든다.</p>
+          <div class="case-strip"><strong>헝가리</strong> 중앙은행은 2014년부터 산하 재단들에 공적 자금을 출연했다. 재단 관리는 중앙은행 주변 인물이 맡아 정치·사적 네트워크라는 비판을 받았고, 2026년 10월 검찰은 전 총재를 ‘NBH 사건’으로 구속했다(혐의는 수사·재판 단계).<sup><a class="cite" href="#s58">58</a></sup></div>
+        </div>
+      </article>
+
+      <article class="reason">
+        <div>
+          <h3>독립 기관이라는 권력의 견제 장치</h3>
+          <p class="kicker">여당이 바뀌어도 남는 제약</p>
+        </div>
+        <div class="body">
+          <p>독립 중앙은행은 대법원·헌재·감사원·선거관리위원회처럼 정권이 마음대로 바꾸기 어려운 제도적 제약이다. 정부가 세금을 올리지 않고 지출을 늘리려 할 때 금리를 정부 통제에 두지 않는 것은 권력 분산의 한 형태다. 권력을 집중하려는 정권에 독립 기관은 하나같이 장애물로 보인다.</p>
+          <p>헝가리는 2011년 새 중앙은행법으로 총재·통화위원 해임 요건 등을 손봤고, 유럽연합 집행위원회는 2012년 1월 독립성 우려로 침해 절차를 시작했다.<sup><a class="cite" href="#s37">37</a></sup><sup><a class="cite" href="#s38">38</a></sup> 폴란드 의회는 2024년 이후 총재를 국고심판소에 회부하는 절차를 진행하고 있다.<sup><a class="cite" href="#s60">60</a></sup> 유로존 회원국에게 EU 조약의 독립성 조항은 정부가 싫어하는 외부 규율로 작동한다.<sup><a class="cite" href="#s9">9</a></sup></p>
+          <div class="case-strip">중앙은행 독립성은 정부를 견제하는 ‘비선출 기관’의 권한을 인정하는 일이다. 그래서 권력 집중을 원하는 정권은 사법부·언론·선거관리와 함께 중앙은행부터 해체하려 한다.</div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="argument" aria-labelledby="arg-title">
+      <h3 id="arg-title">권력은 어떻게 정당화하는가</h3>
+      <div class="argument-grid">
+        <div>
+          <h4>“민생·성장”</h4>
+          <p>“금리를 낮춰야 기업과 가계가 산다”는 주장은 언제나 인기가 있다. 그러나 선거 전 단기 부양은 물가와 통화가치로 청구서를 남긴다. 튀르키예의 2021~2022년이 그 예다.</p>
+        </div>
+        <div>
+          <h4>“경제 주권”</h4>
+          <p>“외국 금융자본에 휘둘리지 않아야 한다”는 언어도 자주 쓰인다. 그러나 독립성은 외국이 아니라 정부로부터 금리를 떼어내는 장치다. 통화가치를 지키는 데는 오히려 국내 정치로부터의 독립이 필요하다.</p>
+        </div>
+        <div>
+          <h4>“민주적 통제”</h4>
+          <p>선출되지 않은 기술관료에게 금리와 고용을 맡길 수 없다는 비판은 민주주의에서 정당한 문제제기다. 해법은 정부의 금리 지시가 아니라 목표·임기·투명성·책임의 법적 명확화다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <h2 id="cases-title">여섯 나라의 기록</h2>
+    <p class="intro">아래 사례는 ‘독립성 훼손 → 인플레이션’이라는 단순 공식이 아니라, 권력이 어떤 경로로 중앙은행을 통제하려 했고 그 결과가 무엇이었는지를 보여준다. 수치는 각국 공식 통계와 기관 발표를 기준으로 했다.</p>
+
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-head"><h3>베네수엘라</h3><span class="period">2001년~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">475.3%</span><span class="cap">2025년 연간 인플레이션, BCV</span></li>
+          <li><span class="num">48%</span><span class="cap">2024년 연간 인플레이션, BCV</span></li>
+          <li><span class="num">1,000,000%</span><span class="cap">2018년 전망치, IMF</span></li>
+        </ul>
+        <p>1999년 새 헌법 아래에서 2001년 중앙은행법이 개정되며 목표에 경제·사회 발전 기여가 들어갔다. 2005년에는 해외에서 들어오는 초과 외환을 정부 펀드(FONDEN)로 옮기도록 하는 개정이 이뤄졌다.<sup><a class="cite" href="#s44">44</a></sup> 이후 정부는 외환보유고와 화폐 발행을 재정에 활용했고, 중앙은행은 2015년 말부터 물가 통계 발행을 중단했다.<sup><a class="cite" href="#s47">47</a></sup></p>
+        <p>2024년에는 인플레이션이 48%로 둔화했다가 2025년 475.3%로 다시 치솟았다.<sup><a class="cite" href="#s46">46</a></sup> 정부가 외환·가격을 직접 통제하고 중앙은행이 재정을 지원하는 구조에서는 통화 개혁을 반복해도 저축의 실질가치는 회복되지 않았다.</p>
+        <p class="lesson">남긴 것: 독립성이 사라진 중앙은행은 재정 적자를 메우는 장치가 되고, 그 비용은 국민의 저축·임금·연금으로 돌아간다.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head"><h3>튀르키예</h3><span class="period">2001년~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">85.51%</span><span class="cap">2022년 10월 연간 CPI</span></li>
+          <li><span class="num">30.08%</span><span class="cap">2026년 11월 연간 CPI</span></li>
+          <li><span class="num">36%</span><span class="cap">2026년 12월 정책금리</span></li>
+        </ul>
+        <p>2001년 위기 뒤 개정으로 중앙은행에 수단 독립성을 부여했지만, 2018년 대통령제 전환 이후 총재와 부총재 임명권을 대통령이 직접 행사하게 됐다.<sup><a class="cite" href="#s31">31</a></sup><sup><a class="cite" href="#s32">32</a></sup> 2019~2021년 세 차례 총재 해임은 시장에 강한 신호를 보냈다.<sup><a class="cite" href="#s49">49</a></sup></p>
+        <p>2021년 9월부터 정부의 요구로 금리를 연이어 내리면서 정책금리는 19%에서 14%까지 낮아졌고, 2022년 10월 연간 물가는 85.51%에 달했다.<sup><a class="cite" href="#s48">48</a></sup> 2023년 선거 뒤 정책은 급격히 긴축으로 돌아 정책금리를 50%까지 올렸고(2024년 3월), 2026년 12월 현재는 36%까지 낮아졌다.<sup><a class="cite" href="#s50">50</a></sup> 2026년 11월 물가상승률은 30.08%로 여전히 높다.<sup><a class="cite" href="#s70">70</a></sup></p>
+        <p class="lesson">남긴 것: 총재 해임과 금리 지시가 반복되면 시장은 중앙은행의 약속을 믿지 않게 되고, 결국 더 높은 금리와 더 약한 통화로 갚아야 한다.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head"><h3>아르헨티나</h3><span class="period">2010년~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">211.4%</span><span class="cap">2023년 연간 인플레이션, INDEC</span></li>
+          <li><span class="num">31.9%</span><span class="cap">2026년 11월 연간 인플레이션, INDEC</span></li>
+          <li><span class="num">1.5%</span><span class="cap">2026년 11월 월간 상승률</span></li>
+        </ul>
+        <p>2010년 마르틴 레드라도 총재는 외환보유고를 국채 상환에 쓰라는 정부 요구를 거부했다가 해임됐다.<sup><a class="cite" href="#s45">45</a></sup> 2012년 헌장 개정(Ley 26.739)으로 중앙은행이 재정 적자를 지원할 수 있게 되면서 통화 발행이 늘었고, 2023년 연간 인플레이션은 211.4%로 32년 만의 최고치를 기록했다.<sup><a class="cite" href="#s51">51</a></sup><sup><a class="cite" href="#s45">45</a></sup></p>
+        <p>2023년 12월 취임한 밀레이 정부는 긴축과 재정 흑자, 규제 완화로 물가를 진정시켰다(2026년 11월 월간 1.5%, 연간 31.9%).<sup><a class="cite" href="#s52">52</a></sup> 2026년 12월 9~10일에는 새 중앙은행 헌장을 공포해 통화가치 보존을 단일 목표로 하고 재정 대출을 금지했으며 정치적 독립을 명문화했다.<sup><a class="cite" href="#s42">42</a></sup><sup><a class="cite" href="#s43">43</a></sup></p>
+        <p class="lesson">남긴 것: 독립성을 법으로 되돌리는 데는 수년이 걸린다. 새 헌장의 성패는 임명·예산·집행의 관행이 어디까지 바뀌는지에 달려 있다.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head"><h3>짐바브웨</h3><span class="period">2000년대~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">89.7×10²¹%</span><span class="cap">2008년 11월 연환산 초인플레이션(추정)</span></li>
+          <li><span class="num">796억%</span><span class="cap">2008년 11월 월간 상승률</span></li>
+          <li><span class="num">2.9%</span><span class="cap">2026년 8월 ZiG 기준 연간 물가</span></li>
+        </ul>
+        <p>2000년대 중반부터 중앙은행이 준재정 활동과 발권을 통해 정부 재정을 사실상 대신 메웠다. 2008년 11월 월간 796억%, 연환산 89.7×10²¹%의 초인플레이션으로 자국 화폐가 기능을 잃자 2009년 사실상 달러화(복수통화제)로 전환했다.<sup><a class="cite" href="#s53">53</a></sup><sup><a class="cite" href="#s54">54</a></sup></p>
+        <p>2019년 새 짐바브웨달러(ZWL)를 도입했지만 2024년 4월 금 보유고에 연동한 ZiG로 다시 개편했다. 중앙은행은 2026년 8월 ZiG 기준 연간 물가가 2.9%까지 내려왔다고 발표했다.<sup><a class="cite" href="#s55">55</a></sup> 다만 복수통화제는 2030년까지 유지되며, 공식 통계와 현장 환율의 괴리는 여전히 논쟁거리다.</p>
+        <p class="lesson">남긴 것: 중앙은행이 재정을 대신 메우면 화폐 자체가 사라진다. 통화에 대한 신뢰는 한 번 무너지면 회복에 수십 년이 걸린다.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head"><h3>헝가리</h3><span class="period">2011년~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">25.7%</span><span class="cap">2023년 1월 인플레이션, EU 최고</span></li>
+          <li><span class="num">2,660억 HUF</span><span class="cap">MNB 산하 재단에 출연한 공적 자금(2013~2025)</span></li>
+        </ul>
+        <p>2011년 새 중앙은행법은 총재·통화위원 해임 요건 등을 손봐 독립성 우려를 낳았다. 유럽연합 집행위원회는 2012년 1월 침해 절차를 시작했고, ECB도 해임 규정이 정치적 개입에 취약하다고 지적했다.<sup><a class="cite" href="#s37">37</a></sup><sup><a class="cite" href="#s38">38</a></sup></p>
+        <p>2013년 취임한 마톨치 총재 체제에서 중앙은행은 중소기업 저리대출 프로그램(성장자금조달제도)으로 신용 배분에 개입했고, 2014년부터는 산하 재단들에 약 2,660억 포린트(당시 약 6억 5,000만 유로)를 출연했다.<sup><a class="cite" href="#s57">57</a></sup><sup><a class="cite" href="#s58">58</a></sup> 2023년 1월 물가는 25.7%로 EU에서 가장 높았다.<sup><a class="cite" href="#s56">56</a></sup></p>
+        <p>2025년 3월 마톨치는 바르가 전 재무장관에게 총재직을 넘겼다. 2026년 10월 21일, 검찰은 재단 자금 관리와 관련한 ‘NBH 사건’으로 그를 구속했다. 혐의 인정 여부는 수사·재판에서 다퉈질 사안이다.<sup><a class="cite" href="#s58">58</a></sup></p>
+        <p class="lesson">남긴 것: 독립된 중앙은행이 감사·공개·책임의 장치 없이 운영되면 정권의 정치 자금처럼 쓰일 수 있다. 독립성은 책임성과 짝을 이뤄야 한다.</p>
+      </article>
+
+      <article class="case">
+        <div class="case-head"><h3>폴란드</h3><span class="period">2020년~현재</span></div>
+        <ul class="figures">
+          <li><span class="num">18.4%</span><span class="cap">2023년 2월 연간 인플레이션 정점</span></li>
+          <li><span class="num">8건</span><span class="cap">국고심판소 소추 사유(2026년 위원회 인정)</span></li>
+          <li><span class="num">2026년 12월</span><span class="cap">하원, 소추 표결 연기</span></li>
+        </ul>
+        <p>헌법 제227조와 1997년 법으로 독립성을 보장받았지만, 2020~2021년 중앙은행은 국채를 사들여 팬데믹 재정을 지원했다(양적완화). 2023년 2월 물가는 18.4%까지 올랐다.<sup><a class="cite" href="#s35">35</a></sup><sup><a class="cite" href="#s59">59</a></sup></p>
+        <p>2024년 야당 중심 연정은 총재를 국고심판소에 회부하는 안을 제출했다. 2026년 10월 의회 위원회는 국채 매입, 외환시장 개입, 재무부에 대한 오해 유발 등 8개 혐의를 모두 인정하며 본회의 표결을 권고했고, 12월 1일 하원은 올해 표결을 열지 않기로 했다.<sup><a class="cite" href="#s60">60</a></sup><sup><a class="cite" href="#s61">61</a></sup> 같은 해 9월에는 투스크 총리가 총재가 추천한 경영진 후보를 막아 '정치적 다툼'이라는 비판이 나왔다.<sup><a class="cite" href="#s62">62</a></sup> 총재는 혐의를 부인한다.</p>
+        <p class="lesson">남긴 것: 민주국가에서도 중앙은행은 정파 갈등의 대상이다. 이 경우 쟁점은 ‘독립성 대 민주적 책임’의 경계를 어디에 그을 것인가다.</p>
+      </article>
+
+    </div>
+
+    <div class="also">
+      <h3>최근의 시험대: 다른 나라들</h3>
+      <ul>
+        <li><strong>인도</strong>에서는 2018년 12월 우르지트 파텔 총재가 정부의 외환보유고·유동성 요구를 둘러싼 갈등 끝에 사임했다.<sup><a class="cite" href="#s63">63</a></sup></li>
+        <li><strong>브라질</strong>에서는 2021년 보완법 179호로 중앙은행의 자율성(고정 임기·임명 절차)이 제도화됐다. 2026년 11월 집권당이 이 법을 바꾸는 법안을 발의해 다시 논쟁이 붙었다.<sup><a class="cite" href="#s30">30</a></sup><sup><a class="cite" href="#s64">64</a></sup></li>
+        <li><strong>미국</strong>에서는 2025~2026년 트럼프 행정부가 금리 인하를 압박하고 연준 이사 해임을 시도했다. 연준 이사는 ‘정당한 사유’ 없이 해임할 수 없다는 대법원의 5대4 판단이 2026년 6월 나왔고,<sup><a class="cite" href="#s65">65</a></sup> 새 의장 워시는 2026년 12월 금리를 인상해 독립성을 보여줬다.<sup><a class="cite" href="#s66">66</a></sup><sup><a class="cite" href="#s67">67</a></sup><sup><a class="cite" href="#s69">69</a></sup></li>
+        <li><strong>일본</strong>에서는 2026년 7월 경제재정운영 기본방침에 일본은행법 제3조(통화정책의 자율성 존중)가 각주로 명시됐다. 초안이 제4조(정부와의 조화)만 인용해 논란이 된 뒤 나온 보완이다.<sup><a class="cite" href="#s68">68</a></sup></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4 + 5 -->
+  <section class="section" id="classification" aria-labelledby="class-title">
+    <h2 id="class-title">주요 중앙은행 분류: 소유·임명·정책결정</h2>
+    <p class="intro">분류 기준은 세 가지다. (1) 자본과 소유 구조, (2) 총재·정책기구의 임명 방식, (3) 정책 결정권과 독립성. 아래 표의 독립성 평가는 법령과 기관 공식 자료를 바탕으로 한 질적 정리이며, 단일 지수의 점수가 아니다.</p>
+
+    <p>OECD의 헌법 비교연구도 중앙은행의 임명·거버넌스 구조를 주요 제도 비교 대상으로 다룬다.<sup><a class="cite" href="#s81">81</a></sup></p>
+
+    <p>가장 중요한 결론은 <strong>‘민간 주도’라는 말을 소유만 보고 붙이면 틀린다</strong>는 것이다. 스위스 국립은행은 주식의 약 절반을 민간이 보유하지만 의결권은 1인 100주로 제한되고 정책은 정부 지시에서 자유롭다.<sup><a class="cite" href="#s10">10</a></sup><sup><a class="cite" href="#s11">11</a></sup> 일본은행 자본의 약 45%도 민간 출자지만 출자자에게 경영 참여권이 없다.<sup><a class="cite" href="#s13">13</a></sup> 남아프리카공화국 준비은행은 민간 주주가 이사 7인을 선출하지만 통화정책 권한은 없다.<sup><a class="cite" href="#s33">33</a></sup><sup><a class="cite" href="#s34">34</a></sup> 반대로 미국 연준은 회원 상업은행이 지역 연방은행 주식을 보유하지만, 공식 설명은 '누구의 소유도 아니다'이며 정책은 공적 기구가 결정한다.<sup><a class="cite" href="#s1">1</a></sup></p>
+
+    <div class="explorer" id="explorer" aria-labelledby="explorer-title">
+      <h3 id="explorer-title" style="font-size:1.35rem;margin-bottom:.3rem">세 겹으로 보는 중앙은행</h3>
+      <p class="small" style="margin-bottom:1rem">기관을 골라 소유·임명·정책결정의 세 층을 따로 확인해 보라.</p>
+      <div class="tabs" role="tablist" aria-label="중앙은행 선택">
+        <button class="tab" role="tab" id="tab-fed" aria-controls="bank-panel" aria-selected="true" data-bank="fed">연준</button>
+        <button class="tab" role="tab" id="tab-ecb" aria-controls="bank-panel" aria-selected="false" data-bank="ecb">ECB</button>
+        <button class="tab" role="tab" id="tab-boe" aria-controls="bank-panel" aria-selected="false" data-bank="boe">영란은행</button>
+        <button class="tab" role="tab" id="tab-boj" aria-controls="bank-panel" aria-selected="false" data-bank="boj">일본은행</button>
+        <button class="tab" role="tab" id="tab-snb" aria-controls="bank-panel" aria-selected="false" data-bank="snb">스위스</button>
+        <button class="tab" role="tab" id="tab-sarb" aria-controls="bank-panel" aria-selected="false" data-bank="sarb">남아공</button>
+        <button class="tab" role="tab" id="tab-bok" aria-controls="bank-panel" aria-selected="false" data-bank="bok">한국은행</button>
+        <button class="tab" role="tab" id="tab-pboc" aria-controls="bank-panel" aria-selected="false" data-bank="pboc">인민은행</button>
+      </div>
+      <div id="bank-panel" role="tabpanel" aria-labelledby="tab-fed" tabindex="0">
+        <div class="panel-head-row">
+          <span class="panel-name" id="p-name"></span>
+          <span class="badge" id="p-badge"></span>
+        </div>
+        <dl class="layers">
+          <div class="layer"><dt>소유</dt><dd id="p-own"></dd></div>
+          <div class="layer"><dt>임명</dt><dd id="p-app"></dd></div>
+          <div class="layer"><dt>정책결정</dt><dd id="p-pol"></dd></div>
+        </dl>
+        <p class="panel-note" id="p-note"></p>
+      </div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="table-caption">1. 국영·공공 소유 중앙은행</h3>
+      <p class="table-note">국가 또는 회원국 중앙은행이 소유하거나 공법상 공공기관인 경우. ‘국영’이 곧 정부 통제를 뜻하지는 않으며, 다수는 운영 독립을 법으로 보장받는다.</p>
+      <div class="table-wrap">
+      <table>
+        <caption class="small" style="text-align:left;padding-bottom:.6rem">표 1. 주요 국영·공공 소유 중앙은행의 소유·임명·독립성 (기준일 2026-12-19)</caption>
+        <colgroup><col class="c-name"><col class="c-own"><col class="c-app"><col class="c-ind"></colgroup>
+        <thead>
+          <tr><th scope="col">기관(국가)</th><th scope="col">소유·자본 구조</th><th scope="col">총재·정책기구 임명</th><th scope="col">독립성 평가·비고</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-name" data-label="기관">영란은행<br><span class="small">영국</span></td>
+            <td data-label="소유">1946년 국유화로 정부(재무부)가 100% 소유.<sup><a class="cite" href="#s6">6</a></sup></td>
+            <td data-label="임명">총재·이사는 국왕이 총리·재무장관의 조언으로 임명. MPC 9인(외부 4인은 재무장관 임명).<sup><a class="cite" href="#s4">4</a></sup></td>
+            <td data-label="독립성">1998년 운영 독립. 다만 재무부는 ‘극단적 경제상황’에서 28일 내 의회 승인을 조건으로 지시할 수 있음(법 제19조). 높음.<sup><a class="cite" href="#s5">5</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">유럽중앙은행<br><span class="small">유로존</span></td>
+            <td data-label="소유">회원국 중앙은행이 자본 출자(2026년 1월 기준 약 108억 2,500만 유로). 정부·민간 주주 없음.<sup><a class="cite" href="#s7">7</a></sup></td>
+            <td data-label="임명">집행위원 6인: 유럽이사회가 이사회 추천·유럽의회 및 ECB 정책위 협의 후 임명(8년, 연임 불가).<sup><a class="cite" href="#s8">8</a></sup></td>
+            <td data-label="독립성">조약상 최상위 독립(TFEU 제130조), 정부 자금 조달 금지(제123조). 2026년 1월 불가리아 합류로 유로존 21개국. 매우 높음.<sup><a class="cite" href="#s7">7</a></sup><sup><a class="cite" href="#s9">9</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">독일 연방은행<br><span class="small">독일</span></td>
+            <td data-label="소유">연방 공법상 법인(국가 소유).</td>
+            <td data-label="임명">총재는 연방 대통령이 연방정부 제청으로 임명.</td>
+            <td data-label="독립성">유로시스템 일원. 법적 독립 높음.</td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">릭스방크<br><span class="small">스웨덴</span></td>
+            <td data-label="소유">국가 소유, 의회(Riksdag) 아래.</td>
+            <td data-label="임명">집행이사 5인을 의회가 선출한 일반이사회가 임명(5~6년).<sup><a class="cite" href="#s16">16</a></sup></td>
+            <td data-label="독립성">1668년 설립. 1999년 이후 법적 독립 높음(2022:1568법, 2023년 시행).</td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">캐나다은행<br><span class="small">캐나다</span></td>
+            <td data-label="소유">재무장관이 정부를 대표해 100% 소유하는 왕실법인(Crown corporation).<sup><a class="cite" href="#s17">17</a></sup></td>
+            <td data-label="임명">총재·수석부총재는 이사회가 임명하되 총독위원회(내각) 승인, 7년.<sup><a class="cite" href="#s17">17</a></sup></td>
+            <td data-label="독립성">운영 독립 높음. 정부와 물가목표 협정을 맺는 구조.</td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">호주준비은행<br><span class="small">호주</span></td>
+            <td data-label="소유">연방 소유.</td>
+            <td data-label="임명">총재는 재무장관이 임명. 2024년 개편으로 통화정책이사회(9인, 외부 6인은 재무장관 임명)를 별도 구성.<sup><a class="cite" href="#s18">18</a></sup><sup><a class="cite" href="#s19">19</a></sup></td>
+            <td data-label="독립성">운영 독립 높으나, 법령상 재무장관의 지시권(제11조)은 폐지되지 않음.<sup><a class="cite" href="#s20">20</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">한국은행<br><span class="small">대한민국</span></td>
+            <td data-label="소유">주주·자본금이 없는 무자본 특수법인.</td>
+            <td data-label="임명">총재는 국회 동의를 얻어 대통령이 임명(4년). 금통위 7인(총재·부총재+각 추천기관 추천 5인을 대통령 임명).<sup><a class="cite" href="#s21">21</a></sup><sup><a class="cite" href="#s22">22</a></sup></td>
+            <td data-label="독립성">법적 독립 인정. 다만 기재부장관의 재의요구·대통령 최종결정 조항(법 제92조)이 남아 있음. 중상.<sup><a class="cite" href="#s21">21</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">인민은행<br><span class="small">중국</span></td>
+            <td data-label="소유">국가 소유, 국무원의 지도 아래.</td>
+            <td data-label="임명">총재는 국무총리 지명, 전국인민대표대회 결정.<sup><a class="cite" href="#s23">23</a></sup></td>
+            <td data-label="독립성">법적·실제 독립 낮음. 정책 목표가 정부 경제정책에 종속.<sup><a class="cite" href="#s23">23</a></sup><sup><a class="cite" href="#s24">24</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">중앙은행<br><span class="small">러시아</span></td>
+            <td data-label="소유">자본·재산 모두 연방 소유.<sup><a class="cite" href="#s25">25</a></sup></td>
+            <td data-label="임명">총재는 대통령 지명, 국가두마가 임명(5년).<sup><a class="cite" href="#s26">26</a></sup></td>
+            <td data-label="독립성">헌법·법률상 독립 규정. 실제로는 전시·제재 경제에서 정부 정책과 밀착. 중하.</td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">준비은행<br><span class="small">인도</span></td>
+            <td data-label="소유">인도 정부가 100% 소유.<sup><a class="cite" href="#s27">27</a></sup></td>
+            <td data-label="임명">총재는 중앙정부가 임명. 중앙이사회 구성.</td>
+            <td data-label="독립성">법령상 정부 지시권(법 제7조) 존재. 운영 독립은 중간~높음.<sup><a class="cite" href="#s28">28</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">멕시코 중앙은행<br><span class="small">멕시코</span></td>
+            <td data-label="소유">공법상 자율기관(국가 소유).</td>
+            <td data-label="임명">총재는 대통령 지명·상원 승인(6년), 부총재 4인.<sup><a class="cite" href="#s29">29</a></sup></td>
+            <td data-label="독립성">헌법 제28조가 자율성을 보장. 높음.</td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">브라질 중앙은행<br><span class="small">브라질</span></td>
+            <td data-label="소유">연방 자치기구.</td>
+            <td data-label="임명">총재·이사는 대통령 지명·상원 승인, 고정 임기.<sup><a class="cite" href="#s30">30</a></sup></td>
+            <td data-label="독립성">보완법 179/2021로 제도적 자율성 부여. 2026년 법 개정 논쟁 재점화. 중상.<sup><a class="cite" href="#s30">30</a></sup><sup><a class="cite" href="#s64">64</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">튀르키예 중앙은행<br><span class="small">튀르키예</span></td>
+            <td data-label="소유">주식회사. 의결권 있는 A주식 최소 51%를 국고가 소유.<sup><a class="cite" href="#s31">31</a></sup></td>
+            <td data-label="임명">총재·부총재는 대통령이 임명(4년).<sup><a class="cite" href="#s32">32</a></sup></td>
+            <td data-label="독립성">법적 독립 규정은 있으나 실제 낮음. 2019~2021년 총재 3명 해임.<sup><a class="cite" href="#s49">49</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">국립은행<br><span class="small">폴란드</span></td>
+            <td data-label="소유">국가 법인.</td>
+            <td data-label="임명">총재는 하원이 대통령 제청으로 임명(6년). 통화정책위 9인.<sup><a class="cite" href="#s35">35</a></sup></td>
+            <td data-label="독립성">헌법 제227조. 법적 독립 높으나 2024~2026년 정치 갈등·국고심판소 소추 논란.<sup><a class="cite" href="#s60">60</a></sup><sup><a class="cite" href="#s61">61</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">중앙은행<br><span class="small">헝가리</span></td>
+            <td data-label="소유">국가 소유.</td>
+            <td data-label="임명">총재는 대통령이 총리 추천으로 임명(6년).<sup><a class="cite" href="#s36">36</a></sup></td>
+            <td data-label="독립성">법적 독립 규정. 실제로는 정치적 영향 논란, 2026년 전 총재 구속.<sup><a class="cite" href="#s37">37</a></sup><sup><a class="cite" href="#s58">58</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">국립은행<br><span class="small">체코</span></td>
+            <td data-label="소유">국가 소유.</td>
+            <td data-label="임명">이사회 7인을 대통령이 임명(최대 2회 6년).<sup><a class="cite" href="#s39">39</a></sup></td>
+            <td data-label="독립성">법적 독립 높음.<sup><a class="cite" href="#s39">39</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">이스라엘 은행<br><span class="small">이스라엘</span></td>
+            <td data-label="소유">국가 소유.</td>
+            <td data-label="임명">총재는 대통령이 정부 추천으로 임명(5년).<sup><a class="cite" href="#s40">40</a></sup></td>
+            <td data-label="독립성">2010년 법으로 독립·거버넌스 강화. 높음.<sup><a class="cite" href="#s40">40</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">중앙은행<br><span class="small">아르헨티나</span></td>
+            <td data-label="소유">국유.</td>
+            <td data-label="임명">새 헌장(2026년 12월 시행)이 독립성·임명 절차를 규정.</td>
+            <td data-label="독립성">2010년대 후퇴 뒤 2026년 새 헌장: 통화가치 보존 단일 목표, 재정 대출 금지. 집행이 관건.<sup><a class="cite" href="#s41">41</a></sup><sup><a class="cite" href="#s42">42</a></sup><sup><a class="cite" href="#s43">43</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">중앙은행<br><span class="small">베네수엘라</span></td>
+            <td data-label="소유">국유.</td>
+            <td data-label="임명">총재·이사회를 대통령이 임명.</td>
+            <td data-label="독립성">사실상 부재. 2000년대 법 개정으로 재정 지원·외환보유고 활용.<sup><a class="cite" href="#s44">44</a></sup><sup><a class="cite" href="#s45">45</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="table-caption">2. 하이브리드: 공공과 민간이 섞인 구조</h3>
+      <p class="table-note">민간 주주가 있지만 정책 결정권은 주주에게 없고, 정부와 민간의 소유·법적 성격이 섞인 기관.</p>
+      <div class="table-wrap">
+      <table>
+        <caption class="small" style="text-align:left;padding-bottom:.6rem">표 2. 하이브리드 중앙은행 (기준일 2026-12-19)</caption>
+        <colgroup><col class="c-name"><col class="c-own"><col class="c-app"><col class="c-ind"></colgroup>
+        <thead>
+          <tr><th scope="col">기관(국가)</th><th scope="col">소유·자본 구조</th><th scope="col">총재·정책기구 임명</th><th scope="col">독립성 평가·비고</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-name" data-label="기관">스위스 국립은행<br><span class="small">스위스</span></td>
+            <td data-label="소유">특수법률 주식회사. 자본 2,500만 스위스프랑, 주식 10만 주. 2025년 말 공공부문(주·주립은행·공공기관) 약 51%, 민간 약 49%. 연방은 주식 없음. 주주 의결권은 1인 100주로 제한.<sup><a class="cite" href="#s10">10</a></sup></td>
+            <td data-label="임명">은행위원회 11인(연방정부 6인·주총 5인 선출). 집행이사회 3인은 은행위원회 추천으로 연방정부가 임명(6년).<sup><a class="cite" href="#s10">10</a></sup><sup><a class="cite" href="#s12">12</a></sup></td>
+            <td data-label="독립성">기능적 독립(법 제6조: 지시 요구·수용 금지). 배당 상한 법정. 높음.<sup><a class="cite" href="#s11">11</a></sup></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="기관">일본은행<br><span class="small">일본</span></td>
+            <td data-label="소유">자본 1억 엔 가운데 정부가 5,500만 엔 이상(약 55%) 출자, 나머지 민간. 출자증권 보유자는 경영 참여권 없음.<sup><a class="cite" href="#s13">13</a></sup></td>
+            <td data-label="임명">정책위원회 9인(총재·부총재 2인·위원 6인)을 내각이 양원 동의로 임명.<sup><a class="cite" href="#s14">14</a></sup></td>
+            <td data-label="독립성">1997년 법 개정(1998년 시행)으로 독립·투명성 명문화. 법 제3조는 통화정책 자율성을 존중하도록 규정. 높음.<sup><a class="cite" href="#s15">15</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="table-caption">3. 민간 주주 보유: 사실상 한 곳</h3>
+      <p class="table-note">주요 중앙은행 가운데 민간 주주가 존재하는 곳은 남아프리카공화국 준비은행이 사실상 유일하다. 과거에는 영란은행(1694~1946)과 일본은행(1882~1945)도 민간 주식회사였으나 국유화·개편됐다.</p>
+      <div class="table-wrap">
+      <table>
+        <caption class="small" style="text-align:left;padding-bottom:.6rem">표 3. 민간 주주가 있는 중앙은행 (기준일 2026-12-19)</caption>
+        <colgroup><col class="c-name"><col class="c-own"><col class="c-app"><col class="c-ind"></colgroup>
+        <thead>
+          <tr><th scope="col">기관(국가)</th><th scope="col">소유·자본 구조</th><th scope="col">총재·정책기구 임명</th><th scope="col">독립성 평가·비고</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-name" data-label="기관">남아프리카공화국 준비은행<br><span class="small">남아공</span></td>
+            <td data-label="소유">약 800명의 민간 주주 보유. 이사회 15인 중 7인은 주주총회 선출(업종별 자격), 4인은 대통령 임명, 4인은 총재·부총재.<sup><a class="cite" href="#s33">33</a></sup></td>
+            <td data-label="임명">총재·부총재 3인은 대통령이 재무장관·이사회와 협의해 임명(5년).<sup><a class="cite" href="#s33">33</a></sup></td>
+            <td data-label="독립성">주주는 통화정책에 관여하지 못함. 운영 독립 높음.<sup><a class="cite" href="#s34">34</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="fedbox" aria-labelledby="fed-title">
+      <p class="fed-label">별도 분류: 어느 쪽에도 딱 맞지 않는 기관</p>
+      <h3 id="fed-title">미국 연방준비제도(연준)</h3>
+      <p>연준은 ‘민간 은행’도 ‘국영 은행’도 아니라고 공식 설명한다. 연준의 FAQ는 “연방준비제도는 누구의 소유도 아니다(The Federal Reserve System is not ‘owned’ by anyone)”라고 못 박는다. 1913년 연방법으로 설립됐고, 워싱턴의 이사회는 연방정부 기관으로 의회에 책임을 진다.<sup><a class="cite" href="#s1">1</a></sup></p>
+      <p>민간 은행으로 오해받는 이유는 지역 연방준비은행의 구조 때문이다. 12개 지역 연방준비은행은 따로 설립된 법인이고 회원 상업은행이 주식을 보유하지만, 이는 연준 가입의 법적 조건이다. 연방준비은행은 영리 목적이 아니며, 필요 경비·법정 배당·유보금을 뺀 순이익은 재무부로 이전된다. 회원은행의 주식은 금리 결정권을 주지 않는다.<sup><a class="cite" href="#s1">1</a></sup></p>
+      <p>반대로 단순한 국영 기관도 아니다. 이사회 7인은 대통령이 지명하고 상원이 인준하며 14년 교차 임기다. 의장은 4년 임기로 따로 임명된다. 연준은 의회 예산 배정 없이 운영되고, 공개시장위원회(FOMC)의 결정은 대통령이나 의회의 승인을 받지 않는다.<sup><a class="cite" href="#s1">1</a></sup><sup><a class="cite" href="#s2">2</a></sup><sup><a class="cite" href="#s3">3</a></sup></p>
+      <p>연준은 스스로를 ‘정부 안의 독립(independent within the government)’ 기관으로 규정한다. 의회가 목표를 정하고, 연준은 그 목표를 달성하는 수단을 정치 권력의 승인 없이 선택한다.<sup><a class="cite" href="#s2">2</a></sup></p>
+      <p>2025~2026년의 시험도 이 구조 안에서 진행됐다. 트럼프 행정부는 쿡 이사 해임을 시도했으나, 연방대법원은 2026년 6월 29일 5대4로 해임을 막으며 연준 이사는 ‘정당한 사유’ 없이 해임할 수 없다고 확인했다. 워시 의장은 2026년 5월 상원에서 54대45로 인준됐고,<sup><a class="cite" href="#s65">65</a></sup><sup><a class="cite" href="#s66">66</a></sup> 2026년 12월 FOMC는 대통령의 인하 압박에도 금리를 인상했다. 2026년 11월 중간선거에서 민주당이 크게 이겨 상원 인준을 통한 연준 재편도 어려워졌다.<sup><a class="cite" href="#s67">67</a></sup></p>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">독립성은 만능이 아니다: 한계와 반론</h2>
+    <p class="intro">독립성을 옹호하는 논리는 조건부다. 중앙은행이 선출되지 않은 기관인 만큼, 그 권한이 어디까지 정당한지는 계속 검증돼야 한다.</p>
+
+    <dl class="dims">
+      <div><dt>대표성의 문제</dt><dd>금리와 양적완화는 채무자와 저축자, 수출업자와 수입업자 사이에 소득을 재분배한다. 이런 결정을 선출되지 않은 기관에 맡기는 것에 대한 민주적 통제 요구는 정당하다. 해법은 정부의 금리 지시가 아니라 목표·수단·책임의 법적 명확화다.</dd></div>
+      <div><dt>책임의 문제</dt><dd>독립된 기관이 감사·투명성·공개에서 멀어지면 사적·정파적 이익에 포획될 수 있다. 헝가리 중앙은행 재단 사례(2014~2026)는 독립성만 있고 책임성이 없을 때 벌어지는 일을 보여준다.<sup><a class="cite" href="#s58">58</a></sup></dd></div>
+      <div><dt>법과 실제의 간극</dt><dd>많은 독립성 지수는 법 조항(de jure)을 잰다. 실제 독립(de facto)은 총재 교체 빈도, 정부의 공개 압박, 예산·인사 관행으로 드러난다. 두 지표를 함께 봐야 한다.<sup><a class="cite" href="#s79">77</a></sup></dd></div>
+      <div><dt>경계의 흐림</dt><dd>팬데믹 양적완화, 에너지 위기 지원처럼 통화정책과 재정정책의 경계가 흐려질 때 독립성과 민주적 재정 통제의 충돌이 커진다. 폴란드의 2020~2021년 국채 매입 논란과 헝가리의 재단 출연이 그 예다.<sup><a class="cite" href="#s60">60</a></sup><sup><a class="cite" href="#s58">58</a></sup></dd></div>
+    </dl>
+
+    <p>그래도 독립성을 지키는 이유는 비교적 분명한 실증 기록이다. 법적 독립성이 높은 나라는 인플레이션이 더 낮고 변동성이 작은 경향이 있으며,<sup><a class="cite" href="#s75">73</a></sup><sup><a class="cite" href="#s76">74</a></sup> 최근 연구는 자국통화 국채의 차입비용까지 낮춘다고 보고한다.<sup><a class="cite" href="#s80">78</a></sup> 반대로 정치적 목적의 총재 교체는 인플레이션 기대를 높이고 정책 규칙에 대한 신뢰를 훼손한다.</p>
+
+    <h3 class="subhead" style="margin-bottom:.4rem">제도 설계 체크리스트</h3>
+    <ul class="checklist">
+      <li><b>정부 직접 대출 금지</b> — 적자 통화화를 막는 명시적 조항과 예외의 범위.</li>
+      <li><b>임기와 해임 사유</b> — 총재·정책위원의 고정 임기, 제한된 해임 사유, 사법 심사.</li>
+      <li><b>정책위 구성의 다원성</b> — 정부 추천 인원을 소수로 제한하고 임기를 교차.</li>
+      <li><b>의회 보고·감사·공개</b> — 정기 보고, 독립 감사, 회의록·결정 근거 공개.</li>
+      <li><b>명확한 목표와 예외</b> — 물가안정 목표, 위기 시 정부와의 조정 절차를 법에 규정.</li>
+      <li><b>외부 규율과 견제</b> — 조약(EU), 헌법, 사법부가 독립성을 보호하는 안전장치.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION: LandnLiberty -->
+  <section class="section" id="landnliberty" aria-labelledby="land-title">
+    <h2 id="land-title">토지와 자유에서 이어지는 논점</h2>
+    <p class="intro">이 페이지는 <strong>토지와 자유(landnliberty.kr)</strong>가 내건 “권력기관은 투명하게, 정치는 반값으로, 토지가치는 국민에게”라는 의제 위에서 쓰였다. 중앙은행의 독립성도, 선거·사법·검찰의 투명성도 같은 질문의 다른 얼굴이다. 권력을 어디에 두고, 누가 견제하며, 그 결정을 누구에게 설명하게 할 것인가.</p>
+    <div class="also">
+      <h3>토지와 자유 · 디지털 대동법 연구소(DDLI)</h3>
+      <ul>
+        <li><a href="https://www.landnliberty.kr" target="_blank" rel="noopener"><strong>토지와 자유</strong></a> — 3대 특권 해체를 위한 플랫폼. “노력의 열매는 개인에게 · 땅의 이익은 국민에게 · 금융의 위험은 숨김없이.”</li>
+        <li><a href="https://www.landnliberty.kr/assembly-reset.html" target="_blank" rel="noopener"><strong>실질적 국회 해산</strong></a> — 2028 국회 리셋과 현역 검증 로드맵.</li>
+        <li><a href="https://www.landnliberty.kr/juguon-watch.html" target="_blank" rel="noopener"><strong>주권자 감시</strong></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section class="section sources" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">출처와 방법</h2>
+    <div class="method">
+      <p><strong>기준일 2026년 12월 19일(UTC).</strong> 모든 링크는 이 날 확인했다. 제도·법령 사실은 중앙은행 법령 원문, 각국 중앙은행·정부의 공식 페이지, EU·ECB·IMF·OECD 문서를 우선했다. 물가·성장 등 수치는 각국 통계청·중앙은행·IMF 발표를 따랐고, 사건은 주요 통신·언론 보도로 확인했다.</p>
+      <p>독립성 평가는 법적 지표와 최근 사건을 종합한 질적 판단이며, 단일 지수의 점수가 아니다. 헝가리 전 총재 구속, 폴란드 국고심판소 절차, 미국 연준 관련 소송 등 2026년 사안 일부는 수사·재판·표결이 진행 중이어서 확정 판단이 아니다. 물가 지표는 기준 연도·통화에 따라 달라질 수 있다.</p>
+    </div>
+
+    <h3>1차 법령·기관 자료</h3>
+    <ol start="1">
+      <li><a href="https://www.federalreserve.gov/faqs/about_14986.htm">Federal Reserve, “Who owns the Federal Reserve?”</a> <span class="pub">(2026-05-28 갱신)</span> <span id="s1"></span></li>
+      <li><a href="https://www.federalreserve.gov/faqs/about_12799.htm">Federal Reserve, “What does it mean that the Federal Reserve is ‘independent within the government’?”</a> <span id="s2"></span></li>
+      <li><a href="https://www.federalreserve.gov/aboutthefed/bios/board/default.htm">Federal Reserve, “Board Members”</a> <span id="s3"></span></li>
+      <li><a href="https://www.bankofengland.co.uk/about/people/court-of-directors/governance-of-the-bank-of-england-including-matters-reserved-to-court">Bank of England, “Governance of the Bank of England including Matters Reserved to Court”</a> <span class="pub">(2026-10-20)</span> <span id="s4"></span></li>
+      <li><a href="https://www.legislation.gov.uk/ukpga/1998/11/section/19">Bank of England Act 1998, section 19</a> <span id="s5"></span></li>
+      <li><a href="https://www.bankofengland.co.uk/-/media/boe/files/about/legislation/boe-charter.pdf">Bank of England, “The Bank of England Act 1998, the Charters of the Bank and Related Documents”</a> <span id="s6"></span></li>
+      <li><a href="https://www.ecb.europa.eu/ecb/orga/capital/html/index.en.html">European Central Bank, “Capital subscription”</a> <span class="pub">(2026-01-01 갱신)</span> <span id="s7"></span></li>
+      <li><a href="https://www.consilium.europa.eu/en/policies/appointment-of-the-european-central-bank-executive-board/">European Council (Consilium), “Appointment of the European Central Bank executive board”</a> <span id="s8"></span></li>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E/TXT">Treaty on the Functioning of the European Union (consolidated), Arts. 123, 130</a> <span id="s9"></span></li>
+      <li><a href="https://www.snb.ch/en/services-events/digital-services/faq-overview/qas_unternehmen">Swiss National Bank, “Questions and answers on the SNB as a company”</a> <span id="s10"></span></li>
+      <li><a href="https://www.snb.ch/en/services-events/digital-services/faq-overview/qas_unabhaengigkeit">Swiss National Bank, “Questions and answers on the SNB's independence and its relationship with the Confederation”</a> <span id="s11"></span></li>
+      <li><a href="https://www.snb.ch/en/the-snb/organisation/supervisory-management-boards">Swiss National Bank, “The supervisory and executive bodies”</a> <span id="s12"></span></li>
+      <li><a href="https://www.boj.or.jp/en/about/outline/index.htm">Bank of Japan, “Outline of the Bank of Japan”</a> <span id="s13"></span></li>
+      <li><a href="https://www.boj.or.jp/en/about/education/oshiete/outline/a07.htm">Bank of Japan, “What is the Policy Board of the Bank?”</a> <span id="s14"></span></li>
+      <li><a href="https://www.boj.or.jp/en/about/outline/data/foboj12.pdf">Bank of Japan Act (Act No. 89 of 1997)</a> <span id="s15"></span></li>
+      <li><a href="https://www.riksbank.se/en-gb/about-the-riksbank/organisation/the-executive-board/">Sveriges Riksbank, “The Executive Board”</a> <span id="s16"></span></li>
+      <li><a href="https://www.bankofcanada.ca/about/board-of-directors/">Bank of Canada, “Board of Directors”</a> <span id="s17"></span></li>
+      <li><a href="https://www.rba.gov.au/publications/annual-reports/rba/2025/pdf/rba-annual-report-2025.pdf">Reserve Bank of Australia, Annual Report 2025</a> <span id="s18"></span></li>
+      <li><a href="https://www.ato.gov.au/law/view/pdf/acts/20240096.pdf">Treasury Laws Amendment (Reserve Bank Reforms) Act 2024 (No. 96, 2024)</a> <span id="s19"></span></li>
+      <li><a href="https://www.elibrary.imf.org/view/journals/002/2026/038/article-A001-en.pdf">IMF, Australia: 2025 Article IV Consultation (Country Report)</a> <span id="s20"></span></li>
+      <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%EB%B2%95/(19409,20230516)">한국은행법 (법률 제19409호, 2024-05-17 시행)</a> <span id="s21"></span></li>
+      <li><a href="https://www.bok.or.kr/portal/main/contents.do?menuNo=200180">한국은행, “금융통화위원회”</a> <span id="s22"></span></li>
+      <li><a href="http://www.china.org.cn/english/DAT/214826.htm">Law of the People's Republic of China on the People's Bank of China</a> <span id="s23"></span></li>
+      <li><a href="https://www.rba.gov.au/publications/rdp/2019/2019-11/the-institutional-design-framework-for-monetary-policy.html">RBA Research Discussion Paper 2019-11, “The Institutional Design Framework for Monetary Policy”</a> <span id="s24"></span></li>
+      <li><a href="http://www.cbr.ru/eng/about_BR/bankstatus/">Bank of Russia, “Legal Status and Functions”</a> <span id="s25"></span></li>
+      <li><a href="https://www.elibrary.imf.org/view/journals/002/2016/303/article-A001-en.pdf">IMF, Russian Federation: 2016 Article IV Consultation (Country Report 16/303)</a> <span id="s26"></span></li>
+      <li><a href="https://financialservices.gov.in/sites/default/files/Act-Policies/2026-01/The-Reserve-Bank-of-India-Act--1934.pdf">Reserve Bank of India Act, 1934 (as amended)</a> <span id="s27"></span></li>
+      <li><a href="https://www.marshalattorneysandcounsels.com/bare-act.php?a=reserve-bank-of-india-act&amp;s=S7">Reserve Bank of India Act, 1934, section 7</a> <span id="s28"></span></li>
+      <li><a href="https://www.oas.org/ext/Portals/33/Files/Member-States/Mex_intro_txtfun_eng.pdf">Political Constitution of the United Mexican States (Art. 28)</a> <span id="s29"></span></li>
+      <li><a href="https://www.elibrary.imf.org/view/journals/002/2026/192/article-A001-en.xml">IMF, Brazil: Financial System Stability Assessment (2026)</a> <span id="s30"></span></li>
+      <li><a href="https://tcmb.gov.tr/wps/wcm/connect/d6ac47f4-379f-43da-bf2b-7ad855dca0ff/The_Law_on_the_Central_Bank_of_the_Republic_of_Turkiye_2026.pdf">TCMB, Law on the Central Bank of the Republic of Türkiye, Law No. 1211 (2026 consolidated)</a> <span id="s31"></span></li>
+      <li><a href="https://www3.tcmb.gov.tr/yillikrapor/2024/pdf/TCMB-Annual-Report-2024.pdf">TCMB, Annual Report 2024</a> <span id="s32"></span></li>
+      <li><a href="https://www.resbank.co.za/en/home/about-us/governance">South African Reserve Bank, “Governance”</a> <span id="s33"></span></li>
+      <li><a href="https://www.resbank.co.za/content/dam/sarb/publications/media-releases/2024/imf/imf-sa-transparency.pdf">IMF, South Africa: Central Bank Transparency Code Review (Country Report 24/320, 2024-11)</a> <span id="s34"></span></li>
+      <li><a href="https://journals.umcs.pl/sil/article/download/15067/pdf">“The Legal Position of the National Bank of Poland as a Guardian of Price Stability” (UMCS)</a> <span id="s35"></span></li>
+      <li><a href="https://www.mnb.hu/letoltes/mnb-torveny-2024-04-04-en.pdf">Magyar Nemzeti Bank, Act CXXXIX of 2013 on the Magyar Nemzeti Bank (English, effective 2024-04-04)</a> <span id="s36"></span></li>
+      <li><a href="https://www.portfolio.hu/en/economy/20120328/hungary-cbank-continues-to-protest-to-amendments-to-central-bank-act-374009">Portfolio.hu, “Hungary c.bank continues to protest to amendments to Central Bank Act” (2012-03-28)</a> <span id="s37"></span></li>
+      <li><a href="https://gmtlegal.hu/ilo/new_central_bank_law_comes_into_effect.php?lang=hun">GMT Legal, “New central bank law comes into effect”</a> <span id="s38"></span></li>
+      <li><a href="https://www.cnb.cz/en/monetary-policy/education/2.-the-czech-national-bank-and-its-role-in-the-economy/">Czech National Bank, “The Czech National Bank and its role in the economy”</a> <span id="s39"></span></li>
+      <li><a href="https://israelilegislation.com/laws/bank-of-israel-law-2010/">Bank of Israel Law, 5770-2010 (English translation)</a> <span id="s40"></span></li>
+      <li><a href="https://www.elibrary.imf.org/view/journals/002/2026/105/article-A001-en.xml">IMF, Argentina: 2026 Article IV Consultation (Country Report 2026/105)</a> <span id="s41"></span></li>
+      <li><a href="https://buenosairesherald.com/politics/milei-marks-central-bank-charter-reform-with-campaign-style-event">Buenos Aires Herald, “Milei marks Central Bank charter reform with campaign-style event” (2026-12-10)</a> <span id="s42"></span></li>
+      <li><a href="https://www.centralbanking.com/central-banks/governance/7978191/argentina-enshrines-central-bank-independence-into-law">Central Banking, “Argentina enshrines central bank independence into law” (2026-12-10)</a> <span id="s43"></span></li>
+    </ol>
+
+    <h3>사례·통계·보도</h3>
+    <ol start="44">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/103198/000119312511261702/d237375dex99d.htm">“Bolivarian Republic of Venezuela” prospectus (July 2005 amendment to the Central Bank Law; FONDEN)</a> <span id="s44"></span></li>
+      <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/gove.12706">Bodea, C. &amp; Hicks, R. (2023), “Central bank independence in Latin America: Politicization and de-delegation”, <em>Governance</em></a> <span id="s45"></span></li>
+      <li><a href="https://www.tradingview.com/news/afp:053497b9de18c:0/">AFP, “Venezuela: l'inflation a bondi à 475% en 2025 (banque centrale)” (2026-03-06)</a> <span id="s46"></span></li>
+      <li><a href="https://www.eurasiagroup.net/live-post/the-5-countries-that-illustrate-the-decline-of-the-latin-american-left">Eurasia Group, “The 5 Countries That Illustrate the Decline of the Latin American Left” (2017)</a> <span id="s47"></span></li>
+      <li><a href="https://www.reuters.com/markets/asia/turkeys-inflation-hits-24-year-high-855-after-rate-cuts-2022-11-03/">Reuters, “Turkey's inflation hits 24-year high of 85.5% after rate cuts” (2022-11-03)</a> <span id="s48"></span></li>
+      <li><a href="https://www.dw.com/en/turkey-mulls-capital-controls-amid-currency-crisis-and-record-inflation/a-62326997">DW, “Turkey mulls capital controls as lira slumps” (2022-07-01)</a> <span id="s49"></span></li>
+      <li><a href="https://www.dailysabah.com/business/economy/turkish-central-bank-keeps-key-rate-on-hold-at-last-meeting-in-2026">Daily Sabah, “Turkish central bank keeps key rate on hold at last meeting in 2026” (2026-12-10)</a> <span id="s50"></span></li>
+      <li><a href="https://www.batimes.com.ar/news/economy/inflation-in-argentina-surpassed-211-in-2023-reveals-indec.phtml">Buenos Aires Times, “Inflation in Argentina surpassed 211% in 2023, reveals INDEC” (2024-01-11)</a> <span id="s51"></span></li>
+      <li><a href="https://www.reuters.com/world/americas/argentina-monthly-inflation-slows-15-november-2026-12-15/">Reuters, “Argentina monthly inflation slows to 1.5% in November” (2026-12-15)</a> <span id="s52"></span></li>
+      <li><a href="https://sites.krieger.jhu.edu/iae/files/2018/07/Zimbabwe-Hyperinflates-Again-Hanke-Bostrom-.pdf">Hanke, S. &amp; Bostrom, E. (2017), “Zimbabwe Hyperinflates, Again”, Johns Hopkins University</a> <span id="s53"></span></li>
+      <li><a href="https://www.imf.org/external/pubs/ft/scr/2009/cr09139.pdf">IMF, Zimbabwe: 2009 Article IV Consultation (Country Report 09/139)</a> <span id="s54"></span></li>
+      <li><a href="https://pulseofafrica.info/business/570">Pulse of Africa, “Zimbabwe Inflation Falls to Record-Low 2.9%” (2026-08-27)</a> <span id="s55"></span></li>
+      <li><a href="https://www.portfolio.hu/en/economy/20230222/why-is-hungarys-inflation-the-highest-in-europe-heres-the-painful-answer-598596">Portfolio.hu, “Why is Hungary's inflation the highest in Europe?” (2023-02-22)</a> <span id="s56"></span></li>
+      <li><a href="https://www.mnb.hu/letoltes/jelentes-penzugyi-stabilitas-201305-en.pdf">MNB, Report on Financial Stability (May 2013) — Funding for Growth Scheme</a> <span id="s57"></span></li>
+      <li><a href="https://www.euronews.com/2026/10/21/former-hungarian-central-bank-chief-gyorgy-matolcsy-detained-in-financial-fraud-probe">Euronews, “Former Hungarian central bank chief György Matolcsy detained in financial fraud probe” (2026-10-21)</a> <span id="s58"></span></li>
+      <li><a href="https://documents1.worldbank.org/curated/en/099207410152442478/pdf/IDU-e1f14a40-903b-46cc-850b-e2e544ffd25e.pdf">World Bank, Poland country document (inflation peak 18.4% in February 2023)</a> <span id="s59"></span></li>
+      <li><a href="https://www.reuters.com/business/finance/polish-parliament-delays-vote-central-bank-governor-tribunal-case-2026-12-01/">Reuters, “Polish parliament delays vote on central bank governor tribunal case” (2026-12-01)</a> <span id="s60"></span></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2026-10-09/polish-commission-recommends-vote-on-putting-glapinski-on-trial">Bloomberg, “Polish Commission Recommends Vote on Putting Glapinski on Trial” (2026-10-09)</a> <span id="s61"></span></li>
+      <li><a href="https://www.ft.com/content/ee21c2fa-c87a-4e6d-b94c-37439e7bc7e9">Financial Times, “Poland's central bank trapped in ‘political contest’” (2026-09-25)</a> <span id="s62"></span></li>
+      <li><a href="https://www.reuters.com/article/business/rbi-governor-urjit-patel-quits-after-months-of-government-pressure-idUSKBN1O91AR/">Reuters, “RBI Governor Urjit Patel quits after months of government pressure” (2018-12-10)</a> <span id="s63"></span></li>
+      <li><a href="https://www.riotimesonline.com/lula-workers-party-brazil-central-bank-independence-bill/">Rio Times, “Lula's Party Files Central Bank Bill” (2026-11-16)</a> <span id="s64"></span></li>
+      <li><a href="https://www.reuters.com/world/us-supreme-court-rejects-trumps-unprecedented-bid-fire-feds-cook-2026-06-29/">Reuters, “Supreme Court rejects Trump bid to fire Fed's Cook but expands presidential powers” (2026-06-29)</a> <span id="s65"></span></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/5/13/kevin-warsh-confirmed-as-new-us-federal-reserve-chair-amid-controversy">Al Jazeera, “Kevin Warsh confirmed as new US Federal Reserve chair amid controversy” (2026-05-13)</a> <span id="s66"></span></li>
+      <li><a href="https://www.reuters.com/business/fed-rate-hike-exposes-trumps-dimming-influence-over-us-central-bank-2026-12-10/">Reuters, “Fed rate hike exposes Trump's dimming influence over US central bank” (2026-12-10)</a> <span id="s67"></span></li>
+      <li><a href="https://www5.cao.go.jp/keizai-shimon/kaigi/cabinet/honebuto/2026/2026_basicpolicies_en.pdf">Cabinet Office (Japan), Basic Policy on Economic and Fiscal Management and Reform 2026 (2026-07-21)</a> <span id="s68"></span></li>
+      <li><a href="https://thehill.com/homenews/administration/5879153-powell-warsh-fed-transition/">The Hill, “Jerome Powell ends term as Federal Reserve chief clouded by Trump tumult” (2026-05-15)</a> <span id="s69"></span></li>
+      <li><a href="https://www.reuters.com/world/middle-east/turkish-inflation-nudges-above-30-november-food-prices-jump-2026-12-03/">Reuters, “Turkish inflation nudges above 30% in November as food prices jump” (2026-12-03)</a> <span id="s70"></span></li>
+      <li><a href="https://www.imf.org/en/Publications/WEO/Issues/2018/09/24/world-economic-outlook-october-2018">IMF, <em>World Economic Outlook</em>, October 2018 (Venezuela inflation projection)</a> <span id="s71"></span></li>
+      <li><a href="https://www.i24news.tv/en/news/middle-east/levant-turkey/1641109552-turkey-s-lira-logs-worst-year-in-two-decades-under-erdogan">AFP/i24NEWS, “Turkey's Lira Logs Worst Year In Two Decades Under Erdogan” (2022-01-04)</a> <span id="s72"></span></li>
+    </ol>
+
+    <h3>연구 문헌</h3>
+    <ol start="73">
+      <li>Kydland, F. &amp; Prescott, E. (1977), “Rules Rather than Discretion: The Inconsistency of Optimal Plans”, <em>Journal of Political Economy</em> 85(3). <span id="s73"></span></li>
+      <li>Rogoff, K. (1985), “The Optimal Degree of Commitment to an Intermediate Monetary Target”, <em>Quarterly Journal of Economics</em> 100(4). <span id="s74"></span></li>
+      <li>Alesina, A. &amp; Summers, L. (1993), “Central Bank Independence and Macroeconomic Performance: Some Comparative Evidence”, <em>Journal of Money, Credit and Banking</em> 25(2). <span id="s75"></span></li>
+      <li>Cukierman, A., Webb, S. &amp; Neyapti, B. (1992), “Measuring the Independence of Central Banks and Its Effect on Policy Outcomes”, <em>World Bank Economic Review</em> 6(3). <span id="s76"></span></li>
+      <li>Grilli, V., Masciandaro, D. &amp; Tabellini, G. (1991), “Political and Monetary Institutions and Public Financial Policies in the Industrial Countries”, <em>Economic Policy</em> 6(13). <span id="s77"></span></li>
+      <li><a href="https://www.suerf.org/publications/suerf-policy-notes-and-briefs/new-data-and-recent-trends-in-central-bank-independence/">Romelli, D. (2024), “New data and recent trends in central bank independence”, SUERF Policy Brief</a> <span id="s78"></span></li>
+      <li><a href="https://academic.oup.com/isq/article/69/2/sqaf024/8108275">Garriga, A. C. (2025), “Revisiting Central Bank Independence in the World: An Extended Dataset”, <em>International Studies Quarterly</em> 69(2)</a> <span id="s79"></span></li>
+      <li><a href="https://www.elibrary.imf.org/view/journals/001/2026/058/article-A001-en.xml">Alter, A. et al. (2026), “The Credibility Premium: Central Bank Independence and Local-Currency Sovereign Yields”, IMF Working Paper 2026/058</a> <span id="s80"></span></li>
+      <li><a href="https://www.oecd.org/en/publications/constitutions-in-oecd-countries-a-comparative-study_ccb3ca1b-en/full-report/component-12.html">OECD, “Constitutions in OECD Countries: A Comparative Study” (central bank governance chapter)</a> <span id="s81"></span></li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-title">토지와 자유 · 중앙은행 독립성과 권력</p>
+    <p>발행: <a href="https://www.landnliberty.kr" target="_blank" rel="noopener">토지와 자유 (landnliberty.kr)</a> · 디지털 대동법 연구소(DDLI)</p>
+    <p>기준일 2026년 12월 19일(UTC). 공개된 법령과 기관 자료, 주요 보도를 정리한 참고용 분석이며 투자 권유가 아니다. 2026년 사건 중 일부는 수사·재판·표결이 진행 중이다.</p>
+    <p>이 페이지의 모든 수치는 출처 목록의 발표 자료를 따른다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var BANKS = {
+    fed: {
+      name: "미국 연방준비제도(연준)",
+      badge: "별도 표시 · 공적 기구 + 회원은행 소유 연방은행",
+      own: "연준 공식 설명은 “누구의 소유도 아니다”다. 1913년 연방법으로 만들어졌고, 이사회는 연방정부 기관이다. 12개 지역 연방준비은행은 따로 설립된 법인으로, 회원 상업은행이 가입 조건으로 주식을 보유한다. 수익 대부분은 재무부로 이전된다.",
+      app: "이사회 7인은 대통령이 지명하고 상원이 인준한다(14년 교차 임기). 의장은 4년 임기로 지명·인준된다.",
+      pol: "공개시장위원회(FOMC)가 금리를 정한다. 결정은 대통령이나 의회의 승인을 받지 않으며, 의회의 예산 배정도 받지 않는다.",
+      note: "2025~2026년 트럼프 행정부의 압박과 해임 시도가 있었지만, 대법원이 2026년 6월 연준 이사 해임을 5대4로 막았고, 새 의장은 2026년 12월 금리를 인상했다."
+    },
+    ecb: {
+      name: "유럽중앙은행(ECB)",
+      badge: "국영·공공 소유 (회원국 중앙은행 출자)",
+      own: "유로존·EU 회원국 중앙은행들이 자본을 출자한다(2026년 1월 1일 기준 총 약 108억 2,500만 유로). 정부나 민간 주주는 없다.",
+      app: "집행위원 6인은 유럽이사회가 이사회 추천을 받고 유럽의회·ECB 정책위원회와 협의해 임명한다(8년, 연임 불가).",
+      pol: "유로존 통화정책은 ECB 정책위원회가 정한다. EU 조약(TFEU 제130조)은 ECB와 회원국 중앙은행이 어떤 EU 기구·정부로부터도 지시를 구하거나 받지 말라고 규정한다.",
+      note: "2026년 1월 불가리아 합류로 유로존은 21개국이 됐다. 각국 중앙은행은 국유 또는 공법상 법인이다."
+    },
+    boe: {
+      name: "영란은행(Bank of England)",
+      badge: "국영·공공 소유",
+      own: "1694년 민간 주식회사로 출발했으나 1946년 법으로 국유화되어 정부(재무부)가 100% 소유한다.",
+      app: "총재와 이사는 국왕이 총리·재무장관의 조언으로 임명한다. 통화정책위원회(MPC)는 9인이며 외부위원 4인은 재무장관이 임명한다.",
+      pol: "통화정책위원회가 금리를 정하고, 1998년 법으로 운영 독립성을 받았다. 다만 재무부는 ‘극단적 경제상황’에서 의회 승인을 조건으로 지시할 수 있는 예외 권한을 갖는다.",
+      note: "독립성은 1997년 노동당 정부의 결정으로 시작됐다. 2008년 금융위기 이후 감독 기능은 다시 중앙은행 안으로 들어왔다."
+    },
+    boj: {
+      name: "일본은행(Bank of Japan)",
+      badge: "하이브리드 (정부 55% 출자 + 민간 45%)",
+      own: "자본금 1억 엔 가운데 정부가 5,500만 엔 이상(약 55%)을 출자하고 나머지는 민간이 보유한다. 출자증권 보유자에게는 경영 참여권이 없고 배당도 제한된다.",
+      app: "정책위원회 9인(총재·부총재 2인·위원 6인)을 내각이 임명하되 양원(중의원·참의원)의 동의를 받는다.",
+      pol: "1997년 법 개정(1998년 시행)으로 ‘독립’과 ‘투명성’을 원칙으로 세웠다. 법 제3조는 통화정책의 자율성을 존중해야 한다고 규정한다.",
+      note: "2026년 7월 정부의 경제재정운영 기본방침 초안이 정부와의 조화(제4조)만 인용해 논란을 빚자, 정책 자율성(제3조) 각주가 추가됐다."
+    },
+    snb: {
+      name: "스위스 국립은행(SNB)",
+      badge: "하이브리드 (공공 약 51% + 민간 약 49%, 특수법률 주식회사)",
+      own: "특수법률에 따라 설립된 주식회사다. 2025년 말 기준 주식의 약 51%를 주(州)·주립은행·공공기관이, 나머지를 민간이 보유한다. 연방정부는 주식을 갖지 않는다. 주주 의결권은 1인당 100주로 제한된다.",
+      app: "은행위원회 11인 중 6인은 연방정부가, 5인은 주주총회가 선출한다. 집행이사회 3인은 은행위원회 추천으로 연방정부가 임명한다(6년).",
+      pol: "집행이사회가 통화정책을 결정하며, 법은 연방정부·의회 등 어떤 기관의 지시도 구하거나 받지 못하게 한다(국민은행법 제6조).",
+      note: "민간 주주가 있어도 경영과 정책은 통제하지 못한다. 순이익은 법정 배당을 뺀 나머지가 연방정부와 주에 귀속된다."
+    },
+    sarb: {
+      name: "남아프리카공화국 준비은행(SARB)",
+      badge: "민간 주주 보유 (주요 중앙은행 중 사실상 유일)",
+      own: "약 800명의 민간 주주가 주식을 보유한다. 이사회 15인 중 7인은 주주총회에서 선출되며(업종별 자격 요건), 4인은 대통령이 임명한다. 나머지 4인은 총재·부총재다.",
+      app: "총재와 부총재 3인은 대통령이 재무장관·이사회와 협의해 임명한다(5년).",
+      pol: "주주는 통화정책에 관여하지 못한다. 통화정책위원회가 금리를 정하며, 중앙은행은 물가안정 목표를 수행한다.",
+      note: "IMF는 2024년 보고서에서 주주들이 이사를 선출하지만 정책에는 영향력이 없다고 정리했다. 소유 구조와 정책 통제가 분리된 대표 사례다."
+    },
+    bok: {
+      name: "한국은행",
+      badge: "국영·공공 소유 (무자본 특수법인)",
+      own: "주주나 자본금이 없는 특수법인이다. 정부·민간의 지분 보유 구조 자체가 없다.",
+      app: "총재는 국회 동의를 얻어 대통령이 임명한다(4년). 금융통화위원회는 7인으로, 총재·부총재와 각 추천기관(기획재정부·한국은행 총재·금융위원회·대한상공회의소·전국은행연합회)이 추천한 위원 5인을 대통령이 임명한다.",
+      pol: "금융통화위원회가 금리를 정한다. 다만 기획재정부 장관은 의결이 정부 경제정책과 상충된다고 판단하면 재의를 요구할 수 있고, 위원 5인 이상이 재의결하면 대통령이 최종 결정하는 조항(한국은행법 제92조)이 남아 있다.",
+      note: "법적 독립성은 1997년 개정으로 강화됐다. 재의요구 조항은 실제로 거의 쓰이지 않았지만 제도상 한계로 지적된다."
+    },
+    pboc: {
+      name: "중국 인민은행(PBOC)",
+      badge: "국영·공공 소유 (국무원 지도)",
+      own: "국가가 소유하며, 법상 국무원의 지도 아래 통화정책을 수립·집행한다.",
+      app: "총재는 국무총리가 지명하고 전국인민대표대회가 결정한다.",
+      pol: "금리·신용·외환 정책은 당과 국무원의 경제정책 목표 안에서 결정된다. 독립적인 목표 설정·금리 결정 권한은 제도적으로 보장되지 않는다.",
+      note: "정책 목표에 성장·고용·산업정책이 포함되어 있어, 신용 배분이 거시정책과 산업정책의 도구로 쓰인다."
+    }
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panel = document.getElementById("bank-panel");
+  var elName = document.getElementById("p-name");
+  var elBadge = document.getElementById("p-badge");
+  var elOwn = document.getElementById("p-own");
+  var elApp = document.getElementById("p-app");
+  var elPol = document.getElementById("p-pol");
+  var elNote = document.getElementById("p-note");
+
+  function render(key){
+    var b = BANKS[key];
+    if(!b) return;
+    elName.textContent = b.name;
+    elBadge.textContent = b.badge;
+    elOwn.textContent = b.own;
+    elApp.textContent = b.app;
+    elPol.textContent = b.pol;
+    elNote.textContent = b.note;
+    panel.setAttribute("aria-labelledby", "tab-" + key);
+    panel.classList.remove("panel-fade");
+    void panel.offsetWidth;
+    panel.classList.add("panel-fade");
+  }
+
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    render(tab.getAttribute("data-bank"));
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.setAttribute("tabindex", idx === 0 ? "0" : "-1");
+    tab.addEventListener("click", function(){ select(tab); });
+    tab.addEventListener("keydown", function(e){
+      var next = null;
+      if(e.key === "ArrowRight"){ next = tabs[(idx + 1) % tabs.length]; }
+      if(e.key === "ArrowLeft"){ next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+      if(e.key === "Home"){ next = tabs[0]; }
+      if(e.key === "End"){ next = tabs[tabs.length - 1]; }
+      if(next){ e.preventDefault(); select(next); next.focus(); }
+    });
+  });
+
+  render("fed");
+})();
+</script>
+</body>
+</html>

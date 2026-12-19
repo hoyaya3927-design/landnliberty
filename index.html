@@ -894,218 +894,6 @@ table th { white-space: nowrap; }
 .tk7 a{color:#0F766E;font-weight:700;text-decoration:none}
 @media(max-width:640px){.tk7{padding:16px}}
 </style>
-<style id="tabsync-gt-sync">
-.gt-shell{max-width:1152px;margin:0 auto;padding:6px 20px 0}
-.gt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
-.gt-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink,#14213D);font-weight:800;font-size:17px;letter-spacing:-.02em}
-.gt-logo{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:var(--teal,#0F766E);color:#fff;font-size:15px;font-weight:700}
-.gt-actions{display:flex;align-items:center;gap:8px}
-.gt-cta{display:inline-flex;align-items:center;gap:6px;background:var(--teal,#0F766E);color:#fff;font-weight:800;font-size:12.5px;padding:7px 15px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(15,118,110,.22)}
-.gt-burger{width:34px;height:34px;border-radius:999px;border:1px solid rgba(20,33,61,.14);background:#fff;color:rgba(20,33,61,.7);cursor:pointer}
-.gt-wrap{display:block}
-@media(min-width:768px){
-  .gt-wrap{display:block;margin-top:2px}
-  .gt-burger{display:none}
-  body:not(.sal-mode){padding-top:14px}
-  body:not(.sal-mode){scroll-padding-top:158px}
-}
-.gt-row{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(20,33,61,.06);overflow-x:auto;scrollbar-width:none}
-.gt-row::-webkit-scrollbar{display:none}
-.gt{position:relative;flex:0 0 auto;padding:9px 14px;font-size:14px;font-weight:800;color:rgba(20,33,61,.62);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;border-radius:10px 10px 0 0;transition:color .15s,background .15s}
-.gt:hover{color:var(--teal,#0F766E);background:rgba(15,118,110,.05)}
-.gt.is-on{color:#fff;background:var(--teal,#0F766E)}
-.gt.is-on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0F766E,#2feaa8)}
-.st-wrap{border-top:1px solid rgba(20,33,61,.10);padding:3px 0 0}
-.st-row{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 0 5px}
-.st-row::-webkit-scrollbar{display:none}
-.st-row[hidden]{display:none}
-.st{flex:0 0 auto;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:rgba(20,33,61,.58);text-decoration:none;white-space:nowrap;letter-spacing:-.01em;transition:color .15s,background .15s}
-.st:hover{color:var(--teal,#0F766E);background:rgba(15,118,110,.07)}
-.st.is-on{color:#fff;background:var(--teal,#0F766E);box-shadow:0 2px 8px rgba(15,118,110,.25)}
-/* ===== 탭 기본 상태: 흰 바탕 + 초록 글씨 ===== */
-#site-header .gt-cta.is-current,#mobile-menu a.gt-cta.is-current{color:#fff!important}
-#site-header .gt,#site-header .st{background:transparent!important;color:var(--teal,#0F766E)!important}
-#site-header .gt:hover,#site-header .st:hover{background:transparent!important;color:var(--teal,#0F766E)!important}
-#site-header .gt.is-current,#site-header .st.is-current{background:transparent!important;color:var(--teal,#0F766E)!important}
-#site-header .gt.is-on{background:transparent!important;color:var(--teal,#0F766E)!important;box-shadow:inset 0 -2px 0 0 var(--teal,#0F766E)}
-#site-header .st.is-on{background:transparent!important;color:var(--teal,#0F766E)!important;box-shadow:inset 0 0 0 1.5px rgba(15,118,110,.55)}
-#site-header .gt.is-on::after{display:none}
-.st-row[data-g="land"] .st[data-page="policy"],.st-row[data-g="land"] .st[href="land-dividend-manifesto.html"]{color:var(--teal,#0F766E)!important;font-weight:800}
-#site-header .st-row[data-g="land"] .st[data-page="policy"].is-on,#site-header .st-row[data-g="land"] .st[href="land-dividend-manifesto.html"].is-on{background:#fff!important;color:var(--teal,#0F766E)!important}
-
-/* ===== 호버 반전 렌즈: 커서를 따라오는 색반전 ===== */
-.gt,.st{position:relative;isolation:isolate}
-.inv-lens{position:absolute;top:0;left:calc(var(--mx,0px) - var(--sd,52px)/2);
-  width:var(--sd,52px);height:100%;padding:inherit;box-sizing:border-box;border-radius:inherit;overflow:hidden;
-  background:var(--teal,#0F766E);pointer-events:none;z-index:5;opacity:0;
-  transition:opacity .14s ease,left .12s cubic-bezier(.22,.61,.36,1);will-change:left,opacity}
-.gt.is-lens .inv-lens,.st.is-lens .inv-lens{opacity:1}
-.inv-lens .lens-t{position:absolute;display:block;box-sizing:border-box;padding:inherit;
-  font:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;white-space:nowrap;color:#fff;
-  left:calc(var(--sd,52px)/2 - var(--mx,0px));top:0}
-@media (prefers-reduced-motion: reduce){
-  .inv-lens{display:none!important}
-  #site-header .gt:hover,#site-header .st:hover{background:var(--teal,#0F766E)!important;color:#fff!important}
-}
-#mobile-menu{display:none}
-#mobile-menu.open{display:block;max-height:calc(100vh - 56px);overflow-y:auto;border-top:1px solid rgba(20,33,61,.10);background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.mm-in{max-width:1152px;margin:0 auto;padding:12px 20px 18px}
-.mm-g{margin-bottom:12px}
-.mm-g>b{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--teal,#0F766E);font-weight:800;margin-bottom:5px}
-.mm-l{display:flex;flex-wrap:wrap;gap:4px}
-.mm-l a{font-size:13px;font-weight:700;color:rgba(20,33,61,.74);text-decoration:none;padding:6px 10px;border-radius:9px;background:rgba(20,33,61,.035)}
-.mm-l a:active{background:rgba(15,118,110,.12);color:var(--teal,#0F766E)}
-@media(min-width:768px){#mobile-menu{display:none !important}}
-
-/* ===== 한 번 = 반전·펼침 / 두 번 = 이동 ===== */
-#site-header .gt,#site-header .st,#site-dock a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-#site-header .gt,#site-header .st{transition:background .14s ease,color .14s ease,box-shadow .14s ease,transform .14s ease}
-#site-header .gt.is-press,#site-header .gt:hover,#site-header .gt:focus-visible{
-  background:var(--teal,#0F766E)!important;color:#fff!important;
-  box-shadow:0 6px 18px rgba(15,118,110,.22)!important}
-#site-header .st.is-press,#site-header .st:hover,#site-header .st:focus-visible{
-  background:var(--teal,#0F766E)!important;color:#fff!important;
-  box-shadow:0 2px 10px rgba(15,118,110,.28)!important}
-#site-header .gt.is-on{box-shadow:none}
-#site-header .gt.is-on.is-press,#site-header .gt.is-on:hover{box-shadow:0 6px 18px rgba(15,118,110,.22)!important}
-#site-header .gt:active,#site-header .st:active{transform:scale(.97)}
-.st-row.is-open{animation:tabRowIn .18s cubic-bezier(.22,.61,.36,1)}
-@keyframes tabRowIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.inv-lens{display:none!important}
-#site-dock a{transition:background .14s ease,color .14s ease,transform .14s ease}
-#site-dock a:active{transform:scale(.94)}
-#site-dock a.cur{box-shadow:0 0 0 1px rgba(60,240,197,.55),0 4px 14px rgba(60,240,197,.22)}
-#tab-tap-hint{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;opacity:0;
-  transform:translate(-50%,calc(-100% - 4px));transition:opacity .18s ease,transform .18s ease;
-  background:#0B1220;color:#fff;border:1px solid rgba(60,240,197,.5);
-  font:700 11.5px/1 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
-  padding:8px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.32);white-space:nowrap}
-#tab-tap-hint.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
-@media(prefers-reduced-motion:reduce){.st-row.is-open{animation:none}#site-header .gt:active,#site-header .st:active,#site-dock a:active{transform:none}}
-
-/* 큰 탭 5개: 좁은 화면에서 간격을 줄이고 자동으로 줄바꿈 (가로 스크롤 없음) */
-.gt-row{flex-wrap:wrap;overflow-x:visible;row-gap:2px}
-.gt{flex:0 0 auto}
-@media (max-width:1023px){
-  .gt-row{gap:0;row-gap:2px}
-  .gt{padding:8px 10px;font-size:13.5px}
-}
-@media (max-width:767px){
-  .gt{padding:8px 8px;font-size:13px;letter-spacing:-.02em}
-}
-@media (max-width:640px){
-  .gt{padding:7px 7px;font-size:12.5px}
-  .gt-row{gap:0 1px;row-gap:2px}
-  body:not(.sal-mode){scroll-padding-top:190px}
-}
-@media (max-width:400px){
-  .gt{padding:7px 6px;font-size:12px}
-}
-
-/* 작은 탭 줄: 좁은 화면에서 잘리지 않고 자동 줄바꿈 */
-.st-row{flex-wrap:wrap;overflow-x:visible;row-gap:4px}
-</style>
-<style id="fix1130">
-.lnl-sal #issues .tk7,.lnl-sal #issues .tk7 h3,.lnl-sal #issues .tk7 td,.lnl-sal #issues .tk7 b{color:#14213D}
-.lnl-sal #issues .tk-fix,.lnl-sal #issues .tk-fix div,.lnl-sal #issues .tk-fix p,.lnl-sal #issues .tk-fix li,.lnl-sal #issues .tk-fix h3{color:#14213D}
-.lnl-sal #issues .tk-fix div[style*="font-weight:800"]{color:#14213D}
-.lnl-sal details.wiz{background:rgba(255,255,255,.045);border:1px solid rgba(60,240,197,.28);border-radius:14px;padding:16px 18px;margin:18px 0}
-.lnl-sal details.wiz>summary{color:#3cf0c5;font-weight:800;font-size:16px;cursor:pointer}
-.lnl-sal details.draft{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;margin:10px 0}
-.lnl-sal details.draft>summary{font-weight:800;color:#e6ecff;cursor:pointer}
-.lnl-sal details.draft .body p{font-size:14px;color:#c4cce0;margin:8px 0}
-.lnl-sal details.draft .body b{color:#3cf0c5}
-.lnl-sal details.draft .dm{font-weight:700;font-size:11px;color:#ffc94d;margin-left:8px}
-.lnl-sal .axmap table{font-size:12.5px}
-.lnl-sal .axmap td,.lnl-sal .axmap th{color:#c4cce0}
-.lnl-sal .hint{font-size:12px;color:#8b949e}
-.lnl-sal #calendar .cd{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.lnl-sal #calendar .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:46px;font-weight:800;color:#3cf0c5;line-height:1.05}
-.lnl-sal #calendar .card h3{font-size:16px;margin:6px 0 6px}
-.lnl-sal #calendar .card p{color:#c4cce0}
-.lnl-sal #calendar .card-more{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#3cf0c5}
-.lnl-sal #calendar .dd-date b{color:#9fb0cf}
-</style>
-<style id="patch-1201">
-#issues .s119{display:block!important;width:auto!important;max-width:none!important;clear:both;position:relative;z-index:2;opacity:1!important;visibility:visible!important;height:auto!important;overflow:visible!important}
-#issues .s119 .hd,#issues .s119 h3{color:#14213D}
-#issues .tk7{display:block!important;position:relative;z-index:2}
-.slogan b{color:#FF2D43!important;text-shadow:0 0 14px rgba(255,45,67,.35)}
-.formsx{display:grid;gap:10px;margin-top:14px}
-.formsx details.draft{border:1px solid rgba(20,33,61,.14);border-radius:12px;background:#fff;padding:0;margin:0}
-.formsx details[open]{box-shadow:0 10px 26px rgba(20,33,61,.07)}
-.formsx summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#14213D;font-size:14.5px;list-style:none}
-.formsx summary::-webkit-details-marker{display:none}
-.formsx summary .dm{display:inline-block;margin-left:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:#DC2626;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);border-radius:999px;padding:2px 8px;vertical-align:2px}
-.formsx .fgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));padding:0 16px 16px}
-.formsx .fco{border:1px solid rgba(220,38,38,.18);border-radius:10px;background:#FFFBFB;padding:12px 14px}
-.formsx .fco b{display:block;font-size:11.5px;letter-spacing:.05em;color:#DC2626;margin-bottom:6px}
-.formsx pre{white-space:pre-wrap;word-break:keep-all;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:12.8px;line-height:1.72;color:#374151;margin:0}
-.rednew td{background:#FFF7F7}
-</style>
-<style id="contrast-1201">
-/* 12.01 대비 교정 — 밝은 바탕 위에서 사라지던 글자 */
-/* 1) 새로 추가된 레드라인 행(밝은 분홍 배경) 글자를 진한 색으로 */
-#page-salriki tr.rednew td{background:#FFF1F1!important;color:#2A0E14!important}
-#page-salriki tr.rednew td.bad{color:#B42318!important;font-weight:700}
-#page-salriki tr.rednew td.good{color:#0B6B4F!important}
-/* 2) 흰 카드 안에서 다크테마 밝은 글자색이 상속되는 문제 */
-#page-salriki .s119, #page-salriki .tk7{color:#242F4B}
-#page-salriki .s119 p, #page-salriki .s119 li, #page-salriki .s119 td, #page-salriki .s119 th,
-#page-salriki .s119 ul, #page-salriki .s119 ol, #page-salriki .s119 dl, #page-salriki .s119 dt,
-#page-salriki .s119 dd, #page-salriki .s119 summary, #page-salriki .s119 .body,
-#page-salriki .tk7 p, #page-salriki .tk7 li, #page-salriki .tk7 td, #page-salriki .tk7 th,
-#page-salriki .tk7 ul, #page-salriki .tk7 ol, #page-salriki .tk7 span, #page-salriki .tk7 small{color:#242F4B}
-#page-salriki .tk7 th{color:#5B6B8C!important}
-#page-salriki .tk7 a, #page-salriki .s119 a{color:#0F766E}
-/* 3) 흰 카드 안 상태색(빨강/초록)도 진하게 */
-#page-salriki .s119 .bad, #page-salriki .tk7 .bad{color:#B42318!important}
-#page-salriki .s119 .good, #page-salriki .tk7 .good{color:#0B6B4F!important}
-/* 4) 청구서 서식 아코디언 색 복원 */
-#page-salriki .formsx .fco b{color:#DC2626}
-#page-salriki .formsx summary .dm{color:#DC2626}
-</style>
-<style id="contrast-1201b">#page-salriki [style*="#fff"] table td,#page-salriki [style*="#FFF"] table td,#page-salriki [style*="#fffafa"] td,#page-salriki [style*="#fffdf5"] td{color:#242F4B}#page-salriki [style*="#fff"] table th,#page-salriki [style*="#FFF"] table th{color:#0F766E}#page-salriki [style*="#fff"] p,#page-salriki [style*="#fff"] li,#page-salriki [style*="#fff"] dl,#page-salriki [style*="#fff"] dd,#page-salriki [style*="#fff"] dt,#page-salriki [style*="#fff"] small{color:#242F4B}#page-salriki [style*="#fff"] a,#page-salriki [style*="#FFF"] a{color:#0F766E}#page-salriki tr[style*="#fff"] td{color:#242F4B!important}</style>
-<style id="contrast-1201c">#page-salriki .tk7 td{color:#242F4B!important}#page-salriki .tk7 td span,#page-salriki .tk7 td b,#page-salriki .tk7 td strong,#page-salriki .tk7 td em,#page-salriki .tk7 td small,#page-salriki .tk7 td div,#page-salriki .tk7 td a{color:#242F4B!important}#page-salriki .tk7 td a{text-decoration:underline}#page-salriki .tk7 td .good{color:#0B6B4F!important}#page-salriki .tk7 td .bad{color:#B42318!important}#page-salriki .tk7 td mark{color:#111!important}</style>
-<style id="fix1213">
-/* 12.13 이슈 트래커 표 — 다크테마 색 상속 차단(글씨 안 보임 해결) */
-#issues .tk7,#issues .tk7 div,#issues .tk7 h3,#issues .tk7 p,#issues .tk7 li,#issues .tk7 span,#issues .tk7 b,#issues .tk7 strong{color:#14213D !important}
-#issues .tk7{background:#fff !important;border:1px solid rgba(20,33,61,.14) !important;border-radius:14px}
-#issues .tk7 .hd{color:#14213D !important}
-#issues .tk7 .sub{color:#455471 !important}
-#issues .tk7 th{color:#40507A !important;background:#F3F7FB !important;font-weight:700}
-#issues .tk7 td,#issues .tk7 td *{color:#1F2C48 !important}
-#issues .tk7 td a,#issues .tk7 a{color:#0F766E !important;text-decoration:underline}
-#issues .tk7 .ax{background:#F7FAFD !important;border-color:rgba(20,33,61,.14) !important}
-#issues .tk7 .ax span{color:#455471 !important}
-/* 자세히 보기 */
-#issues .cd{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,33,61,.20)}
-#issues .cd[hidden]{display:none !important}
-#issues a.card-more[data-cd]{display:inline-block;margin-top:10px;font-weight:800;color:#0F766E;text-decoration:none}
-#issues mark{background:#FFE94A;color:#111;padding:0 2px;border-radius:3px}
-</style>
-<style id="basis1213">
-#issues .basis12{display:inline-block;margin:8px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#B42318;background:#FFF1F1;border:1px solid rgba(220,38,38,.25);border-radius:999px;padding:3px 10px}
-</style>
-<style id="fix1213b">#cd-overlay,#cd-frame{display:none!important}</style>
-<style id="tw-static">
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Pretendard,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Space Grotesk,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0;right:0}.bottom-8{bottom:2rem}.left-1\/2{left:50%}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-px{height:1px}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-4{width:1rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0,.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-none{list-style-type:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-1{row-gap:.25rem}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-clay\/30{border-color:rgba(224,85,63,.3)}.border-gold\/40{border-color:rgba(201,162,39,.4)}.border-ink\/10{border-color:rgba(20,33,61,.1)}.border-ink\/15{border-color:rgba(20,33,61,.15)}.border-ink\/5{border-color:rgba(20,33,61,.05)}.border-teal{--tw-border-opacity:1;border-color:rgb(15 118 110/var(--tw-border-opacity,1))}.border-teal\/20{border-color:rgba(15,118,110,.2)}.border-teal\/25{border-color:rgba(15,118,110,.25)}.border-teal\/30{border-color:rgba(15,118,110,.3)}.bg-ink\/10{background-color:rgba(20,33,61,.1)}.bg-mist{--tw-bg-opacity:1;background-color:rgb(238 243 241/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(250 250 247/var(--tw-bg-opacity,1))}.bg-teal{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-teal{--tw-gradient-from:#0f766e var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,118,110,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-gold\/10{--tw-gradient-to:rgba(201,162,39,.1) var(--tw-gradient-to-position)}.to-mist{--tw-gradient-to:#eef3f1 var(--tw-gradient-to-position)}.to-tealdark{--tw-gradient-to:#0b5a54 var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-28{padding-top:7rem;padding-bottom:7rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-16{padding-bottom:4rem}.pl-4{padding-left:1rem}.pt-28{padding-top:7rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:Space Grotesk,monospace}.font-sans{font-family:Pretendard,system-ui,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.not-italic{font-style:normal}.leading-\[1\.05\]{line-height:1.05}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-clay{--tw-text-opacity:1;color:rgb(224 85 63/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(201 162 39/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(20 33 61/var(--tw-text-opacity,1))}.text-ink\/25{color:rgba(20,33,61,.25)}.text-ink\/30{color:rgba(20,33,61,.3)}.text-ink\/40{color:rgba(20,33,61,.4)}.text-ink\/45{color:rgba(20,33,61,.45)}.text-ink\/50{color:rgba(20,33,61,.5)}.text-ink\/55{color:rgba(20,33,61,.55)}.text-ink\/60{color:rgba(20,33,61,.6)}.text-ink\/65{color:rgba(20,33,61,.65)}.text-ink\/70{color:rgba(20,33,61,.7)}.text-ink\/75{color:rgba(20,33,61,.75)}.text-ink\/80{color:rgba(20,33,61,.8)}.text-teal{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.underline{text-decoration-line:underline}.decoration-teal\/40{text-decoration-color:rgba(15,118,110,.4)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-ink\/40::-moz-placeholder{color:rgba(20,33,61,.4)}.placeholder-ink\/40::placeholder{color:rgba(20,33,61,.4)}.accent-teal{accent-color:#0f766e}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-teal\/25{--tw-shadow-color:rgba(15,118,110,.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem}.hover\:-translate-y-0\.5:hover,.hover\:scale-105:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05}.hover\:border-ink\/40:hover{border-color:rgba(20,33,61,.4)}.hover\:border-teal:hover{--tw-border-opacity:1;border-color:rgb(15 118 110/var(--tw-border-opacity,1))}.hover\:bg-teal:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.hover\:bg-tealdark:hover{--tw-bg-opacity:1;background-color:rgb(11 90 84/var(--tw-bg-opacity,1))}.hover\:text-teal:hover{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-teal:hover{text-decoration-color:#0f766e}.focus\:border-teal:focus{--tw-border-opacity:1;border-color:rgb(15 118 110/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-teal\/20:focus{--tw-ring-color:rgba(15,118,110,.2)}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:text-7xl{font-size:4.5rem;line-height:1}}
-</style>
-<style id="demands-fix1213">
-#demands .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;align-items:stretch}
-#demands .card{height:196px;padding:15px 15px 13px;display:flex;flex-direction:column;overflow:hidden}
-#demands .card .dnum{width:22px;height:22px;line-height:22px;font-size:11px;margin-bottom:6px;flex:0 0 auto}
-#demands .card h3{font-size:15.5px;line-height:1.35;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#demands .card p{font-size:13px;line-height:1.55;margin:0;color:#c4cce0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-#demands .note{display:block}
-</style>
-<style id="demands-links1213">
-#demands a.card{color:inherit;text-decoration:none;position:relative;display:flex;flex-direction:column}
-#demands a.card h3{padding-right:14px}
-#demands a.card::after{content:"\2197";position:absolute;top:9px;right:11px;font-size:12px;line-height:1;color:var(--neon);opacity:.5}
-#demands a.card:hover::after{opacity:1}
-#demands a.card:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
-</style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased overflow-x-hidden">
 
@@ -1169,7 +957,7 @@ table th { white-space: nowrap; }
         <div class="st-row" data-g="watch" hidden>
           <a class="st" href="dossier-index.html">청문회 감시</a>
           <a class="st" href="bills-watch-index.html">법률안-결정 감시</a>
-          <a class="st" href="thread-archive.html">스레드 카드뉴스 20장</a>
+          <a class="st" href="thread-archive.html">너... 윤석열을 지지해?</a>
         </div>
       </div>
     </nav>
@@ -1233,7 +1021,7 @@ table th { white-space: nowrap; }
         <div class="mm-l">
           <a href="dossier-index.html">청문회 감시</a>
           <a href="bills-watch-index.html">법률안-결정 감시</a>
-          <a href="thread-archive.html">스레드 카드뉴스 20장</a>
+          <a href="thread-archive.html">너... 윤석열을 지지해?</a>
         </div>
       </div>
     </div>
@@ -2183,11 +1971,11 @@ table th { white-space: nowrap; }
   <b><i class="fa-solid fa-bolt bolt" aria-hidden="true"></i>대한민국 살리기</b>
   <a class="tab" href="#/salriki#calendar" data-page="salriki" data-anchor="calendar">D-Day</a>
           <a class="tab" href="#/salriki#principle" data-page="salriki" data-anchor="principle">원칙</a>
-          
+          <a class="tab" href="#/salriki#frame" data-page="salriki" data-anchor="frame">프레임</a>
           <a class="tab" href="#/salriki#issues" data-page="salriki" data-anchor="issues">이슈</a>
           <a class="tab" href="#/salriki#toolkit" data-page="salriki" data-anchor="toolkit">툴킷</a>
           <a class="tab" href="#/salriki#demands" data-page="salriki" data-anchor="demands">요구안</a>
-          <a class="tab" href="#/salriki#pledge" data-page="salriki" data-anchor="pledge">참여 체크</a>
+          <a class="tab" href="#/salriki#pledge" data-page="salriki" data-anchor="pledge">참여 체크</a><a class="tab" href="teukgeom.html" title="선관위 특검 수사 파일 (별도 페이지 · 기준일 2026.11.06)">선관위 특검</a>
   <a class="tab" href="index-chaohan.html" title="중국의 한국 흡수 전략 — 총론 + 관련 5개 문서">중국의 한국 흡수 전략</a>
   <div class="cn-docs" style="flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0 2px;border-top:1px solid rgba(20,33,61,.10);margin-top:6px">
     <a class="tab" style="font-size:12px" href="index-chaohan.html">총론</a>
@@ -2203,17 +1991,13 @@ table th { white-space: nowrap; }
 <small>CIVIC CAMPAIGN 2026</small>
 <h1>망가져 가는 대한민국<br><span>살리기</span></h1>
 <p>단정 말고 <b style="color:#fff">검증</b>. 분노 말고 <b style="color:#fff">절차</b>.<br>헌법이 이미 우리 손에 쥐여 준 도구로 권력을 감시합니다.</p>
-<p class="slogan" style="color:#FFC9CE;text-shadow:0 0 20px rgba(255,45,67,.42)">안보는 빈틈없이. <b style="color:#FF2D43">재정</b>을 <b style="color:#FF2D43">책임</b> 있게. 권력은 헌법 안에.</p>
+<p class="slogan">안보는 빈틈없이. <b>재정</b>을 <b>책임</b> 있게. 권력은 헌법 안에.</p>
 <p class="os">정권은 <b>앱</b>, 헌법은 <b>OS</b>. 앱이 OS 권한을 흡수하는 순간을 시민이 문서로 감시합니다.</p>
-<p class="clockline">현재 기준 <b data-date="today" data-date-format="fulltime">2026년 12월 13일 (일)</b> · 시각은 1분마다 자동 갱신됩니다</p>
+<p class="clockline">현재 기준 <b data-date="today" data-date-format="fulltime">2026년 11월 9일 (월)</b> · 시각은 1분마다 자동 갱신됩니다</p>
 <a class="btn p" href="#/salriki#toolkit" data-page="salriki" data-anchor="toolkit">지금 할 수 있는 일 보기</a>
 <a class="btn g" href="#/salriki#issues" data-page="salriki" data-anchor="issues">이슈 팩트 체크</a>
-<a class="btn g" href="#/salriki#demands" data-page="salriki" data-anchor="demands">30대 요구안 보기</a>
+<a class="btn g" href="#/salriki#demands" data-page="salriki" data-anchor="demands">16대 요구안 보기</a>
 </header>
-
-<div style="max-width:72rem;margin:18px auto 0;padding:14px 18px;border:2px solid #FFD400;border-radius:14px;background:#FFFBE6;font-size:15px;font-weight:800;color:#111">🚨 <mark style="background:#FFE94A;color:#111;padding:0 3px;border-radius:3px">지금이 골든타임</mark> — 2027 예산안은 12.2 가결(총지출 825조, 준증분 4.1조는 국채 발행으로 충당)됐습니다. 선관위 특검은 30일 연장돼 <b>2027.1.4까지</b> 수사 중이고, 조작기소 특검(이임성)이 본수사에 들어갔으며, 내란 합동특수본이 출범해 대통령 12.4 방문 → 경찰청장 12.7 "수사 보고 받지 않아" 논란이 이어집니다. 조희대 대법원장 탄핵 추진(12.9 의총)과 국정원장 후보 국보법 발언(청문회 12.10 개시)까지 — 헌정질서·법치·안보·재정의 격전지가 한꺼번에 열렸습니다.</div>
-
-
 
 <section id="principle">
 <h2>🧭 하나의 원칙</h2>
@@ -2245,49 +2029,61 @@ table th { white-space: nowrap; }
 <tr><td><b>기본권</b></td><td>안보·개혁·효율의 명분으로 권리가 과도히 제한되는가?</td></tr>
 </table>
 </div></div>
-<div class="card"><span class="tag fact">원칙</span><h3>저항권은 메뉴에 넣지 않습니다</h3>
-<p>청원·집회·소송·선거·정보공개가 열려 있는 한, 저항권의 <b>보충성 요건</b>을 못 채웁니다(헌재 97헌가4 취지). 도구가 남아 있는 동안 우리는 도구를 씁니다. 저항권은 최후의 비상구이지, 첫 번째 버튼이 아닙니다.</p>
-<div class="act"><b>할 일 →</b> 도구함 5종을 먼저 소진하고, 그 기록을 남기기</div></div>
 </div>
 </section>
 
+<section id="frame">
+<h2>🧠 우리의 프레임</h2>
+<p class="sub">사실을 나열하는 것과, 사실을 꿰는 관점은 다릅니다. 캠페인이 어떤 눈으로 세상을 읽는지 먼저 밝힙니다.</p>
+<div class="grid">
+<div class="card"><span class="tag frame">프레임</span><h3>정권은 앱, 헌법은 OS</h3>
+<p>정권은 5년마다 갈아 끼우는 <b>앱</b>이고, 헌법은 그 앱들이 돌아가는 <b>OS</b>입니다. 문제는 앱이 자기 권한을 넘어 OS 권한을 흡수할 때 생깁니다. 어느 앱이 깔려도 OS는 같아야 합니다.</p>
+<p style="margin-top:10px">업데이트는 환영, 권한 요청은 심사.</p>
+<div class="act"><b>할 일 →</b> 모든 개혁을 “이게 OS를 고치는가, 앱 권한을 키우는가”로 분류</div></div>
 
+<div class="card"><span class="tag frame">프레임</span><h3>카드마다 4칸을 반드시</h3>
+<p>상태 · 출처·날짜 · 다음 확인일 · 청구할 문서. 이 네 칸이 비어 있는 문장은 홈에 올리지 않습니다. 빈 칸은 약점이 아니라 <b>신뢰의 표시</b>입니다.</p>
+<table style="margin-top:8px">
+<tr><th>칸</th><th>의미</th><th>사이트에서 하는 일</th></tr>
+<tr><td>확정</td><td>판결·공포된 법·공식 통계·감사 결과</td><td>본문</td></tr>
+<tr><td>진행</td><td>수사·소송·감사 중</td><td>“결론 전” 배지, 단정 금지</td></tr>
+<tr><td>해석</td><td>여야 명분, 인과 추론</td><td>별도 탭, 사실 카드와 분리</td></tr>
+<tr><td>확인 문서</td><td>시민이 직접 청구할 문서명</td><td>버튼 하나</td></tr>
+</table></div>
+
+<div class="card"><span class="tag frame">프레임</span><h3>저항권은 메뉴에 넣지 않습니다</h3>
+<p>청원·집회·소송·선거·정보공개가 열려 있는 한, 저항권의 <b>보충성 요건</b>을 못 채웁니다(헌재 97헌가4 취지). 도구가 남아 있는 동안 우리는 도구를 씁니다. 저항권은 최후의 비상구이지, 첫 번째 버튼이 아닙니다.</p>
+<div class="act"><b>할 일 →</b> 도구함 5종을 먼저 소진하고, 그 기록을 남기기</div></div>
+
+<div class="card"><span class="tag frame">프레임</span><h3>다음 정권 테스트용 3가지 질문</h3>
+<p>오늘의 개혁이 내일의 무기가 되지 않는지, 세 질문으로 검사합니다.</p>
+<ul>
+<li><b>① 특정인, 특정 사건 겨냥인가</b> — 이름·사건을 겨눈 조항인가?</li>
+<li><b>② 다음 정권에도 같은가</b> — 일반 규범으로 남는가?</li>
+<li><b>③ 당사자 의견을 반영했나</b> — 절차가 열려 있었나?</li>
+</ul>
+<div class="act"><b>할 일 →</b> 모든 법안·기금·개편안에 이 3가지 질문 체크리스트 적용</div></div>
+</div>
+</section>
 
 <section id="issues">
 <h2>📡 이슈 트래커</h2>
-<p class="sub"><b data-date="today" data-date-format="fulltime">2026년 12월 13일 (일)</b> · <b style="color:#DC2626">11.30 전수 재점검</b> 기준 · 시각은 1분마다 자동 갱신. 새로운 사실이 나오면 업데이트합니다. · <a href="issue-tracker-1130.html" style="color:#DC2626;font-weight:800;text-decoration:none;border-bottom:2px solid rgba(220,38,38,.35);white-space:nowrap">📄 11.30 전수 재점검표 전문 →</a></p>
+<p class="sub"><b data-date="today" data-date-format="fulltime">2026년 11월 9일 (월)</b> 기준 · 시각은 1분마다 자동 갱신. 새로운 사실이 나오면 업데이트합니다.</p>
 <div class="legend"><span><span class="tag fact">확정</span> 공식 확인</span><span><span class="tag press">보도</span> 언론 확인(원문 확보 전)</span><span><span class="tag probe">진행</span> 수사·심사 중</span><span><span class="tag debate">논쟁</span> 해석 대립</span></div>
-<div class="s119" style="margin:0 0 26px;padding:20px 22px;border:1px solid rgba(220,38,38,.22);border-left:5px solid #DC2626;border-radius:14px;background:linear-gradient(180deg,#fff,#fff5f5)">
-  <div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;color:#DC2626;font-weight:700;margin-bottom:10px">12.12 NEW BRIEF · 이번 주 바뀐 것</div>
-  <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:10px;padding:12px 14px;background:#fff"><div style="color:#14213D;font-weight:800;font-size:14.5px;margin-bottom:5px">계수기 담합 · 10년 수의계약 175억<span style="display:inline-block;background:#DC2626;color:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 5px;border-radius:4px;vertical-align:middle;margin-left:4px">NEW</span></div><p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.65">11.9 업체 2곳 사무실·주거지 수색(34명). <a href="tl-1109.html" style="color:#0F766E;font-weight:700">자세히 보기 →</a></p></div>
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:10px;padding:12px 14px;background:#fff"><div style="color:#14213D;font-weight:800;font-size:14.5px;margin-bottom:5px">투표록 조직적 위·변조 단서<span style="display:inline-block;background:#DC2626;color:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 5px;border-radius:4px;vertical-align:middle;margin-left:4px">NEW</span></div><p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.65">11.4 "경찰 수사 전 사후 수정 지시" — 10개 부서 수색. <a href="tl-1104.html" style="color:#0F766E;font-weight:700">자세히 보기 →</a></p></div>
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:10px;padding:12px 14px;background:#fff"><div style="color:#14213D;font-weight:800;font-size:14.5px;margin-bottom:5px">국과수·공소청 감정 의뢰 확정<span style="display:inline-block;background:#DC2626;color:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 5px;border-radius:4px;vertical-align:middle;margin-left:4px">NEW</span></div><p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.65">11.8 700여 장 분야별 선별 의뢰 + 보전 조치. <a href="tl-1108.html" style="color:#0F766E;font-weight:700">자세히 보기 →</a></p></div>
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:10px;padding:12px 14px;background:#fff"><div style="color:#14213D;font-weight:800;font-size:14.5px;margin-bottom:5px">2027 예산 본심사 돌입<span style="display:inline-block;background:#DC2626;color:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 5px;border-radius:4px;vertical-align:middle;margin-left:4px">NEW</span></div><p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.65">예결특위 종합정책질의 11.4~5 — </p></div>
-  </div>
-</div>
-<div class="s119" style="max-width:none;margin:0 0 26px;padding:18px 22px;border:1px solid rgba(20,33,61,.12);border-radius:14px;background:#fff">
-  <div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;color:#14213D;font-weight:700;margin-bottom:12px">11.9 심층 브리핑 · 안보 × 재정 × 헌정</div>
-  <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:12px;padding:14px 16px;background:#fffafa"><div style="color:#14213D;font-weight:800;font-size:15px;margin-bottom:8px">🛡 안보</div><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:#374151"><li>김여정 대남 확성기 재개 예고(10.19) — 군 "비례적 대응", <mark style="background:#FFE94A;color:#111">1년 4개월 만에 재가동</mark> 되나 <a href="https://www.yna.co.kr/view/AKR20261021174000504" style="color:#0F766E">연합 10.21</a></li><li>남북 군사회담 제의에 북한 <mark style="background:#FFE94A;color:#111">묵묵부답</mark> <a href="https://www.mk.co.kr/news/politics/12185257" style="color:#0F766E">매경 10.25</a></li><li>DMZ 지뢰 폭발(9.21)·국경 요새화 — <a href="issue-02.html" style="color:#0F766E">지뢰 이슈 →</a></li></ul></div>
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:12px;padding:14px 16px;background:#fbfdff"><div style="color:#14213D;font-weight:800;font-size:15px;margin-bottom:8px">💰 재정</div><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:#374151"><li>2027 예산안 <mark style="background:#FFE94A;color:#111">12.2 가결 — 총지출 825조 확정</mark>(원안 825조 → 감액 6.2조·증액 10.3조, 순증 +4.1조, 전년 대비 +13.3%) <a href="dday-budget.html" style="color:#0F766E">결과 →</a></li><li><mark style="background:#FFE94A;color:#111">예산 심사와 특검 1차 수사기한(12월 초)이 겹친다</mark> — 감액 논리를 공개 기록으로</li><li>미래대응기금 162.3조(5년 적립 총규모)·교부금 개편 — <a href="issue-10.html" style="color:#0F766E">기금 →</a> <a href="issue-14.html" style="color:#0F766E">교부금 →</a></li></ul></div>
-    <div style="border:1px solid rgba(20,33,61,.10);border-radius:12px;padding:14px 16px;background:#fffdf5"><div style="color:#14213D;font-weight:800;font-size:15px;margin-bottom:8px">⚖ 헌정</div><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:#374151"><li>특검-법원 영장 기각 공방 — <mark style="background:#FFE94A;color:#111">영장 기각은 무혐의가 아니다</mark> <a href="teukgeom.html#court" style="color:#0F766E">쟁송 →</a></li><li>개헌: 4년 중임·연임 재논의(8월), "여야 합의 시 임기 단축도" <a href="https://www.yna.co.kr/view/AKR20260814151351001" style="color:#0F766E">연합 8.14</a></li><li>선관위는 <mark style="background:#FFE94A;color:#111">감사원 감사 대상 아님</mark>(헌재 2023헌라5) — 특검 수사가 사실상 유일한 외부 검증 통로 <a href="issue-20.html" style="color:#0F766E">선관위 이슈 →</a></li></ul></div>
-  </div>
-</div>
-<div class="tk7 tk-fix s119">
+<div class="tk7">
 <div class="hd">2026.11.30 전수 재점검 · 7축 × 42건</div>
-<h3>이슈 트래커 — 12.13 보강판</h3>
-<div class="sub">기존 30건을 전수 재점검하고, 10~12월 레거시 미디어·SNS에서 확인된 12건에 더해 12.13 기준 최신 동향(선관위 특검 연장 수사·내란 합동특수본·조작기소 특검 본수사·조희대 탄핵 추진·국정원장 후보 국보법 발언·825조 예산 후속)을 반영했습니다.</div>
-<div class="axes"><div class="ax"><b>안보 <span style="color:#DC2626">11</span></b><span>경계 · 능력이 약화됐는가</span></div><div class="ax"><b>재정 <span style="color:#DC2626">18</span></b><span>경계 · 근거·성과·부담이 설명되는가</span></div><div class="ax"><b>헌정 <span style="color:#DC2626">26</span></b><span>위험 · 견제 수단이 함께 강화됐는가</span></div><div class="ax"><b>내 정보 <span style="color:#DC2626">7</span></b><span>위험 · 기록을 국민이 확인할 수 있는가</span></div><div class="ax"><b>표현 <span style="color:#DC2626">3</span></b><span>주의 · 사전억제가 없는가</span></div><div class="ax"><b>미래세대 <span style="color:#DC2626">4</span></b><span>경계 · 부담을 전가하지 않는가</span></div><div class="ax"><b>기본권 <span style="color:#DC2626">10</span></b><span>위험 · 명분으로 권리를 제한하는가</span></div></div>
+<h3>이슈 트래커 — 12.12 보강판</h3>
+<div class="sub">기존 30건을 전수 재점검하고, 10~12월 레거시 미디어·SNS에서 확인된 12건을 추가했습니다. 카드에는 핵심 4줄만, 전문은 '자세히 보기'에 있습니다.</div>
+<div class="axes"><div class="ax"><b>안보 <span style="color:#DC2626">9</span></b><span>경계 · 능력이 약화됐는가</span></div><div class="ax"><b>재정 <span style="color:#DC2626">14</span></b><span>경계 · 근거·성과·부담이 설명되는가</span></div><div class="ax"><b>헌정 <span style="color:#DC2626">19</span></b><span>위험 · 견제 수단이 함께 강화됐는가</span></div><div class="ax"><b>내 정보 <span style="color:#DC2626">7</span></b><span>위험 · 기록을 국민이 확인할 수 있는가</span></div><div class="ax"><b>표현 <span style="color:#DC2626">3</span></b><span>주의 · 사전억제가 없는가</span></div><div class="ax"><b>미래세대 <span style="color:#DC2626">4</span></b><span>경계 · 부담을 전가하지 않는가</span></div><div class="ax"><b>기본권 <span style="color:#DC2626">6</span></b><span>위험 · 명분으로 권리를 제한하는가</span></div></div>
 <table><tr><th>오늘의 급소</th><th>왜</th><th>다음 확인일</th></tr>
-<tr><td><a href="issue-31.html">선관위 특검 — 직원 8명 영장</a></td><td>선거관리 기관의 문서·돈이 동시에 수사 대상</td><td>완료 — 11.24 7명 기각·1명 구속</td></tr>
+<tr><td><a href="issue-31.html">선관위 특검 — 직원 8명 영장</a></td><td>선거관리 기관의 문서·돈이 동시에 수사 대상</td><td>11.23 심사 결과</td></tr>
 <tr><td><a href="issue-35.html">대장동 항소·공소 지휘</a></td><td>판결을 멈추는 권한이 누구에게 있는가</td><td>공소취소 발표</td></tr>
-<tr><td><a href="issue-32.html">2027 예산 825조 본심사</a></td><td>지출 근거와 수사 일정이 같은 달에 겹침</td><td>완료 — 12.2 가결(825조, 준증분 국채 충당)</td></tr><tr><td><a href="jojakkiso_teukgeom_factsheet.html">조작기소 특검 본수사</a></td><td>이미 기소된 재판의 공소유지를 뒤집을 수 있는 수사</td><td>특별수사관 구성 · 공소취소 여부</td></tr><tr><td>내란 합동특수본 — 대통령 방문 논란</td><td>수사기관 지휘선의 독립성이 견제 없이 재편되는가</td><td>50건 수사 진행 상황</td></tr><tr><td><a href="https://www.everynews.co.kr/news/articleView.html?idxno=48968" target="_blank" rel="noopener">조희대 대법원장 탄핵 추진</a></td><td>사법부 견제와 사법독립의 경계 — 헌정질서 시험대</td><td>12.8 발의 → 12.10 본회의 가결</td></tr>
+<tr><td><a href="issue-32.html">2027 예산 825조 본심사</a></td><td>지출 근거와 수사 일정이 같은 달에 겹침</td><td>12.2 가결(825조)</td></tr>
 </table>
-</div><div class="tk7 tk-fix s119">
-<div class="hd">기존 30건 진행 업데이트 · 11.9 → 12.13</div>
-<table><tr><th>이슈</th><th>변동일</th><th>12.13 현재</th><th>카드</th></tr>
-<tr><td>선관위 직원 8명 구속영장</td><td>11.18</td><td>11.24 결과 — 7명 기각·1명 구속</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>2027 예산 본심사</td><td>11.4~5 → 12.2</td><td>완료 — 12.2 가결(825조, 준증분 4.1조 국채 충당)</td><td><a href="issue-32.html">열기</a></td></tr><tr><td>개헌 논의</td><td>11.16</td><td>국회의장 긴급 기자회견·자문위 출범</td><td><a href="issue-33.html">열기</a></td></tr><tr><td>검찰청 폐지·중수청 인사</td><td>11.29</td><td>이용철 법무장관 지명</td><td><a href="issue-41.html">열기</a></td></tr><tr><td>대장동 항소</td><td>11.30</td><td>항소심 진행·공소취소 미확인</td><td><a href="issue-35.html">열기</a></td></tr><tr><td>계수기 담합 175억</td><td>11.9 → 11.18</td><td>직원 영장 청구로 수사 정점 접근</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>감정 의뢰 700여 장</td><td>11.8</td><td>선별 의뢰 확정</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>투표록 위조 지시</td><td>11.4</td><td>10개 부서·44명 투입</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>선관위 특검 연장 수사</td><td>11.30 → 12.6</td><td>30일 연장 확정 — 2027.1.4까지 · 기소 0건, 구속영장 11명 청구 중 1명 발부</td><td><a href="tl-1207.html">열기</a></td></tr><tr><td>조작기소 특검 (이임성)</td><td>11.30</td><td>임명 — 12.4 특별수사관 추천 요청, 수사팀 구성 중(최장 200일)</td><td><a href="jojakkiso_teukgeom_factsheet.html">열기</a></td></tr><tr><td>내란 합동특수본</td><td>12.4 → 12.6</td><td>대통령 방문 · 추경호 대구시장 소환 — 12.7 경찰청장 "수사 보고 받지 않아"</td><td><a href="https://www.chosun.com/national/national_general/2026/12/07/SLKKTQGRXNBDHMDAMGOCJJJN7A/" target="_blank" rel="noopener">보도</a></td></tr><tr><td>국정원장 후보 강금실 — 국보법 발언</td><td>12.6 → 12.10</td><td>"폐지는 안보 지형상 현명한 선택 아냐" — 청문회 12.10 개시</td><td><a href="kang-geumsil-dossier.html">열기</a></td></tr><tr><td>조희대 대법원장 탄핵 추진</td><td>11.20 → 12.10</td><td>의총 채택(11.20) → 5당 연대(11.30) → 발의(12.8) → 본회의 가결(12.10) → 헌재 탄핵심판(2026헌나1)</td><td><a href="https://www.everynews.co.kr/news/articleView.html?idxno=48968" target="_blank" rel="noopener">보도</a></td></tr>
+</div><div class="tk7">
+<div class="hd">기존 30건 진행 업데이트 · 11.9 → 11.30</div>
+<table><tr><th>이슈</th><th>변동일</th><th>11.30 현재</th><th>카드</th></tr>
+<tr><td>선관위 직원 8명 구속영장</td><td>11.18</td><td>11.23 영장실질심사</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>2027 예산 본심사</td><td>11.4~5 → 12.2</td><td>예결특위 질의 종료, 본심사 D-2</td><td><a href="issue-32.html">열기</a></td></tr><tr><td>개헌 논의</td><td>11.16</td><td>국회의장 긴급 기자회견·자문위 출범</td><td><a href="issue-33.html">열기</a></td></tr><tr><td>검찰청 폐지·중수청 인사</td><td>11.29</td><td>이용철 법무장관 지명</td><td><a href="issue-41.html">열기</a></td></tr><tr><td>대장동 항소</td><td>11.30</td><td>항소심 진행·공소취소 미확인</td><td><a href="issue-35.html">열기</a></td></tr><tr><td>계수기 담합 175억</td><td>11.9 → 11.18</td><td>직원 영장 청구로 수사 정점 접근</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>감정 의뢰 700여 장</td><td>11.8</td><td>선별 의뢰 확정</td><td><a href="issue-31.html">열기</a></td></tr><tr><td>투표록 위조 지시</td><td>11.4</td><td>10개 부서·44명 투입</td><td><a href="issue-31.html">열기</a></td></tr>
 </table>
 </div><div class="filters">
 <button class="on" data-f="all">전체</button><button data-f="sec">🛡 안보</button>
@@ -2295,83 +2091,65 @@ table th { white-space: nowrap; }
 <button data-f="exp">🗣 표현</button><button data-f="future">🌱 미래세대</button><button data-f="rights">🧍 기본권</button>
 </div>
 <div class="grid" id="issueGrid">
-<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag probe">진행</span>  <span class="tag" style="background:#DC2626;color:#fff">12.12 NEW</span> <h3>조희대 대법원장 탄핵소추 가결 — 헌정사상 첫, 직무정지·헌재 심판 개시</h3><div class="steps"><span>11.20 의총 채택</span><span>11.30 5당 연대</span><span>12.8 5당 발의</span><span>12.10 본회의 가결</span><span>12.11 헌재 주심 지정</span><span>12.14 재판관회의</span></div><ul class="mc"><li><b>가결</b> — 12.10 국회 본회의에서 총투표 180표 중 찬성 169·반대 4·기권 3·무효 4로 소추안 가결. 헌정사상 처음으로 대법원장이 탄핵심판을 받게 됐고, 소추의결서 송달과 함께 <b>즉시 직무정지</b>.</li><li><b>헌재 심판</b> — 사건번호 2026헌나1. 헌재는 12.11 주심 재판관을 지정하고 브리핑으로 심판 절차에 착수, 12.14 재판관 전원 회의에서 심리 일정을 확정한다. 조 전 원장의 정년(2027.6) 전에 결론이 나느냐가 관건.</li><li><b>사법 공백</b> — 법원조직법에 따라 최선임 대법관 천대엽이 대법원 업무를 대행. "사법 대혼란" 우려와 함께 국민의힘은 "헌정사에 남을 폭거", 여권은 12·3 계엄 이후 '사법부에 의한 사법부 수호 조치'라는 입장으로 연말 정국이 냉각.</li></ul><a class="card-more" href="https://www.hani.co.kr/arti/politics/politics_general/1291449.html" target="_blank" rel="noopener">한겨레 · 가결 표결 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8734068" target="_blank" rel="noopener">KBS · 5당 발의 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8736733" target="_blank" rel="noopener">KBS · 헌재 주심 지정 ▸</a> <a class="card-more" href="https://www.joongang.co.kr/article/25482066" target="_blank" rel="noopener">중앙 · 직무정지 쟁점 ▸</a></div>
-<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag press">보도</span> <span class="tag probe">진행</span>  <h3>내란 합동특수본 출범 — 대통령 방문 '수사 개입' 논란</h3><ul class="mc"><li>이 대통령이 12.4 내란특수본 사무실을 방문(중수청장·경찰청장 동석)했고, 특수본은 방문 이틀 만인 12.6 추경호 대구시장을 소환조사했다.</li><li>김종철 경찰청장은 12.7 "격려 차원 방문"이며 "특수본 수사 진행사항은 경찰청장과 수사본부장도 보고받지 않는다"고 해명 — 야당은 "노골적인 수사 개입·내란 몰이 중독"이라 비판.</li><li>특수본은 2차 종합특검 46건 + 3대 특검 인계 4건 등 총 50건을 수사 중(통일교 관련 1건은 중수청 전담) — 수사 독립성 확보 장치의 실효성이 쟁점.</li></ul><a class="card-more" href="https://www.chosun.com/national/national_general/2026/12/07/SLKKTQGRXNBDHMDAMGOCJJJN7A/" target="_blank" rel="noopener">조선일보 12.7 ▸</a> <a class="card-more" href="https://www.newdaily.co.kr/site/data/html/2026/12/07/2026120750162.html" target="_blank" rel="noopener">뉴데일리 12.7 ▸</a></div>
-<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag probe">진행</span>  <h3>조작기소 특검 본수사 — 공소유지·공소취소가 새 쟁점</h3><ul class="mc"><li>이임성 특검(11.30 임명)이 12.4 조순열 서울지변회장에 특별수사관 추천을 요청하는 등 수사팀 구성에 속도 — 20일 준비 후 최장 200일 수사.</li><li>수사대상 12건 중 6건은 이재명 대통령이 기소된 사건(취임 후 재판 중단), 대장동 민간업자(항소심)·탈북어민 강제북송(상고심) 등은 재판이 진행 중.</li><li>특검 결론이 공소사실의 증거를 뒤집으면 국가기관이 법정에서 모순되는 주장을 펼치게 돼 공소유지가 어려워지고, 공소취소 논의로 이어질 수 있다 — 법치주의의 양면 시험.</li></ul><a class="card-more" href="jojakkiso_teukgeom_factsheet.html">팩트시트 ▸</a> <a class="card-more" href="https://www.khan.co.kr/article/202612071414001" target="_blank" rel="noopener">경향 12.7 ▸</a></div>
-<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag press">보도</span>  <h3>강금실 국정원장 후보 "국보법 폐지는 안보 지형상 현명한 선택 아냐"</h3><ul class="mc"><li>후보자가 12.6 국정원 입장문에서 "남북 군사 대치, 북한 핵 위협 등 국가안보에 대한 실질적 위협이 상시 도사리고 있는 상황"이라며 국가보안법 폐지 반대 입장을 표명.</li><li>여야가 국보법 폐지·유지를 두고 정면 대립하는 가운데 인사청문회는 12.11 개시 — 국가 안보 기본 노선을 가르는 논쟁이 청문회 최대 쟁점으로 부상했다. 12.11 모두발언에서 강 후보자는 "한 번도 국보법 폐지 발언을 한 적 없다"고 해명했다(연합·KBS 12.11).</li></ul><a class="card-more" href="kang-geumsil-dossier.html">인사 도시어전 ▸</a> <a class="card-more" href="https://www.yna.co.kr/amp/view/AKR20261206045051001" target="_blank" rel="noopener">연합뉴스 12.6 ▸</a></div>
-<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag press">보도</span>  <h3>한·미·일·중 전문가 "북핵 중단부터" — 4자 협력·단계적 비핵화 제안</h3><ul class="mc"><li>4국 전문가들이 12.7 북핵 문제 해결을 위한 4자 협력과 '북핵 중단에서 출발하는 단계적 비핵화' 제안을 내놓았다.</li><li>북한 핵 위협이 상시화된 안보 지형에서 주변 4국 협력의 현실성과 한반도 주도권이 함께 논의된다.</li></ul><a class="card-more" href="https://www.sandtimes.co.kr/news/articleView.html?idxno=5381" target="_blank" rel="noopener">모래시계 12.7 ▸</a></div>
-<div class="card" data-p="fis con"><span class="pillar">재정·헌정</span> <span class="tag fact">확정</span>  <h3>825조 예산 가결 후속 — 증액분은 미래대응기금으로, 국채는 축소</h3><ul class="mc"><li>12.2 가결된 2027년 예산(총지출 825조)은 정부 원안(820조 9,000억) 대비 4조 1,000억 순증(감액 6.2조·증액 10.3조)이며, 증액 재원은 추가 국채 발행 없이 미래대응기금 적립금으로 충당한다 — 기금 지출사업은 45.4조 → 39조로 조정, 자체변경 범위는 30% → 20%로 축소됐다.</li><li>민주당은 12.7 자본시장 안정화·친밀 범죄 대응·주거 불안 해소 등을 이유로 12월 임시국회 소집을 국회의장에게 요청 — 가결 후속 민생 입법이 다음 격전지.</li></ul><a class="card-more" href="https://www.jodaleconomy.com/news/articleView.html?idxno=3712" target="_blank" rel="noopener">조달경제 12.7 ▸</a></div>
-<div class="card" data-p="con me"><span class="pillar">헌정·내 정보</span> <span class="tag probe">진행</span> <span class="tag fact">확정</span>  <h3>선관위 특검, 출범 후 첫 신병확보 — 직원 8명 구속영장</h3> <a class="card-more" href="issue-31.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>11.18 특검팀이 선관위 직원 8명(중앙선관위 3·시도선관위 5)에 대해 구속영장을 청구했다. 6·3 지방선거 투표용지 부족 사태 수사의 첫 신병확보 시도다.</li><li>청구 사유는 실시간 투표율 허위 입력, 투표록 위·변조, 개표상황표 위조, 공문서위조, 직권남용 권리행사방해 등 9가지 혐의다.</li><li>11.23 서울중앙지법에서 영장실질심사가 열렸고 11.24 결과가 나왔다. 8명 중 7명은 "구속의 필요성·상당성을 인정하기 어렵다"며 기각됐고, 경기 광주시 선관위 직원 1명(개표상황표 위조 혐의)만 구속됐다.</li><li>11.9 계수기 담합(10년 수의계약 175억, 34명 투입)과는 별개 트랙으로 병행 수사 중이다.</li></ul></div></div>
-<div class="card" data-p="fis con"><span class="pillar">재정·헌정</span> <span class="tag press">보도</span> <span class="tag probe">진행</span>  <h3>2027 예산 825조 — 12.2 본회의 가결, 특검 기한과 겹친다</h3> <a class="card-more" href="issue-32.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>2027년 예산안은 825조 원(전년 대비 +13.3%, 역대 최대 증가율)으로 가결됐고, 예결특위 종합정책질의가 11.4~5일 진행됐다.</li><li>12.2 밤 본회의에서 찬성 181·반대 34·기권 36으로 가결됐다. 선관위 특검 수사기한(1차 12.5 → 30일 연장 2027.1.4)이 예산 집행기와 겹친다.</li><li>11.2 공추비 9.5억 원이 18개 부서에서 압수수색됐다. 예산 편성·집행 경위 자체가 수사 대상이 된 첫 사례다.</li><li>미래대응기금 162.3조(5년 적립 총규모) 원, 지방교육재정교부금 개편은 본예산과 별도 트랙으로 심사된다.</li></ul></div></div>
-<div class="card" data-p="con rights"><span class="pillar">헌정·기본권</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>조정식 의장 개헌 기자회견 - 토지와 자유의 요구 "개헌이 먼저가 아니다"</h3> <a class="card-more" href="issue-33.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>11.16 오전 10시 국회의장 접견실에서 긴급 기자회견이 열렸다. 의장 직속 헌법개정자문위원회 출범(공동위원장 김형오·정세균 전 국회의장)이 발표됐다.</li><li>2027년은 1987년 헌법체제 40주년이다. 의장은 국회 주도·여야 합의·국민 동의 3원칙을 직접 제시했다.</li><li>토지와 자유의 요구는 순서가 다르다. "개헌이 먼저가 아니다, 2028 국회 리셋" — 선관위법·공직선거법 개정 → 당일 개표 → 현역 전원 국민검증 → 23대 개헌특위 → 대통령 재신임 5단계.</li><li>개헌 절차(헌법 128~130조)는 재적 과반 발의 → 20일 이상 공고 → 60일 내 3분의 2 의결 → 30일 내 국민투표 과반을 요구한다.</li></ul></div></div>
-<div class="card" data-p="con me"><span class="pillar">헌정·내 정보</span> <span class="tag probe">진행</span> <span class="tag debate">검증</span>  <h3>2차 중폭 개각 — 5개 부처 후보자 검증 파일</h3> <a class="card-more" href="issue-34.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>국정원장 강금실, 외교부 장관 임웅순, 통일부 장관 홍익표, 행정안전부 장관 한준호, 문화체육관광부 장관 강유정 후보자가 지명됐다.</li><li>11.30 기준 후보자별 쟁점 4~6건이 공개 검증 파일로 정리됐다. 인사청문 준비가 진행 중이다.</li><li>강금실 — 중국 지방정부 특별고문 2관왕, 2016년 사드 배치 "결사반대" 발언, 코딩-삼성 기술유출 피고인 변호 전력.</li><li>홍익표 — 박사논문 "자기표절" 의혹, 2016년 본회의 대북 발언("응징은 하책"), 북한인권법 관련 발언.</li></ul></div></div>
-<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag probe">진행</span>  <span class="tag" style="background:#DC2626;color:#fff">12.12 NEW</span> <h3>대장동 2심 결심 마쳤다 — 공소청 "1심 유지", 선고는 2027.2.3</h3> <a class="card-more" href="https://www.joongang.co.kr/article/25482622" target="_blank" rel="noopener">중앙 · 공소청 요청 ▸</a><div class="cd" style="display:none"><div class="steps"><span>10.31 1심 전원 실형</span><span>11월 초 검찰 항소 포기</span><span>11.27 결심공판</span><span>2027.2.3 선고</span></div><ul class="mc"><li><b>결심공판</b> — 공소청은 검찰이 항소를 포기한 만큼 2심 법원에 "각 피고인에 대해 1심 선고형 유지"를 요청. 불이익 변경 금지 원칙상 1심보다 무거운 형은 불가능.</li><li><b>피고인 항변</b> — 유동규 등이 4시간에 걸쳐 "객관적 증거 없이 남욱 진술에만 근거한 판단은 위법하다"고 항변했으나 검사 측은 침묵.</li><li><b>내부 논란</b> — "당초 항소 방침이 내부 결재까지 끝났는데 윗선 부당 지시로 좌절됐다"는 검찰 내부 주장이 나오며 공소지휘권 남용 논란이 별도의 쟁점으로.</li></ul>   </div></div>
-<div class="card" data-p="sec fis"><span class="pillar">안보·재정</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>한중 FTA 2단계 실질 타결 — 데이터·서비스로 확장</h3> <a class="card-more" href="issue-36.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>2026.11.18 한중 FTA 2단계가 실질 타결됐다. 협상 범위가 상품에서 서비스·데이터·서사(서비스·투자)로 확장됐다.</li><li>한국 측 발표 — 네거티브 개방, 역진방지(래칫) 원칙 도입, 설립 전 ISDS 보호, 기술이전 강제 금지.</li><li>중국 측 구조 — K팝 공연은 제외됐고, 사전심의권·판호 발급 권한은 유지됐다. "인터넷 서비스 협력 실행계획"은 한국 발표에서 빠졌다.</li><li>미 의회 국방위의 "한국 내 중국 악영향력 평가"가 진행되는 시점과 겹친다. 한미 군사정보공유 축소·OPCON 전환 지연 리스크와 충돌한다.</li></ul></div></div>
-<div class="card" data-p="future exp rights"><span class="pillar">미래세대·표현·기본권</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>국가고시·수능 AI 부정 파동 — 교육부 수장 교체</h3> <a class="card-more" href="issue-37.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>11.15 제63회 세무사 시험 수석 합격자가 AI·초소형 장비 부정행위를 인정했다. 100% 적발 자신감과 정면으로 충돌하는 사건이었다.</li><li>11.16 최교진 교육부 장관은 국회 교육위에서 "전 못 할 것 같다. 제 나이가 있어서"라고 답변해 여야·수험생의 비판을 샀다.</li><li>11.17 야당 해임건의안 압박, 여당 대표 우려 표명. 수능 직전 "단추에 스티커 붙이기" 급조 지침으로 현장 혼란.</li><li>11.22 장관이 사의를 표명했고, 이재명 대통령이 54분 만에 재가했다. 사실상 경질로 읽힌다.</li></ul></div></div>
-<div class="card" data-p="exp rights"><span class="pillar">표현·기본권</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span>  <h3>혐오표현·집회규제 3대 법안 — 표현의 경계선</h3> <a class="card-more" href="issue-38.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>형법 일부개정법률안(혐오표현), 집회 및 시위에 관한 법률 개정안, 교육환경 보호에 관한 법률 개정안이 동시에 발의됐다.</li><li>형법 개정 — 차별적 동기에 의한 모욕·위협을 가중처벌하는 구조. "차별적 동기"의 입증 책임과 표현 범위가 쟁점.</li><li>집회·시위법 — 시간·장소 제한과 야간 집회 규제 강화. 헌법 21조 집회의 자유와 충돌 지점.</li><li>교육환경보호법 — 학교 주변 집회 제한. 2023년 이후 반복된 입법 시도.</li></ul></div></div>
-<div class="card" data-p="sec rights"><span class="pillar">안보·기본권</span> <span class="tag debate">논쟁</span> <span class="tag probe">진행</span>  <h3>국가보안법 폐지 추진 — 안보와 기본권의 맞물림</h3> <a class="card-more" href="issue-39.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>국가보안법 폐지·대체입법 논의가 22대 국회에서 다시 진행 중이다. 여당 일부와 시민단체가 폐지를, 야권과 안보 전문가가 반대한다.</li><li>22대 국회 당선인 중 국가보안법 위반 전과 보유자는 23명으로 집계됐다. 정당별 분포가 쟁점의 정치적 성격을 보여준다.</li><li>비교 연구 — 홍콩 국가보안법은 사법 통제와 적용 추이가 한국과 다르다. 폐지론의 논거로도, 반대론의 경고로도 인용된다.</li><li>쟁점 — 폐지 시 대체 입법(형법·군형법)의 빈틈, 반국가활동 처벌의 최소선, 표현의 자유와의 경계.</li></ul></div></div>
-<div class="card" data-p="me rights con"><span class="pillar">내 정보·기본권·헌정</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>외국인 정치활동 금지, 헌법불합치 — 참정권의 경계</h3> <a class="card-more" href="issue-40.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>헌법재판소가 외국인 정치활동 금지 조항에 헌법불합치 결정(6:3)을 내렸다. 재판관 의견이 갈린 이유는 참정권과 주권의 관계다.</li><li>입법 일정 — 국회는 개정 시한 내 대체 입법을 마련해야 한다. 미이행 시 해당 조항은 효력을 잃는다.</li><li>쟁점 — 영주권자의 지방선거권, 상호주의 원칙, 정당 가입·창설 허용 범위.</li><li>중국인 입국 비자 완화 논의와 맞물려 "정치적 영향력 확대" 우려가 제기된다. 제도 설계와 외교가 분리되지 않는 지점.</li></ul></div></div>
-<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag fact">확정</span>  <span class="tag" style="background:#DC2626;color:#fff">12.12 NEW</span> <h3>법무부 장관 공백 해소 — 이용철 임명, '공소취소' 카드는 남았다</h3> <a class="card-more" href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230263" target="_blank" rel="noopener">로타임스 · 임명안 재가 ▸</a><div class="cd" style="display:none"><div class="steps"><span>8.26 정성호 이임</span><span>8.30 김승원 지명</span><span>11.24 인사청문회</span><span>11.29 이용철 임명안 재가</span></div><ul class="mc"><li><b>임명</b> — 이재명 대통령이 11.29 이용철 법무부장관 임명안을 재가하면서 8.26 정성호 전 장관 이임 후 3개월에 달했던 법무부 장관 공백이 해소. '공취모'(공소취소 의원 모임) 출신 인사라는 논란은 여전.</li><li><b>공소취소</b> — 이용철 장관은 "공소취소 진상 규명에 집중하겠다"며 수사지휘권 발동 여부는 즉답을 피했다. 법무부 장관의 공소취소 지휘는 <b>1심 판결 선고 전에만</b> 가능하다는 점이 시한 조건.</li></ul>  </div></div>
-<div class="card" data-p="fis con rights"><span class="pillar">재정·헌정·기본권</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span>  <h3>화천대유·"50억 클럽" 재판 — 항소심 시계는 특검과 무관하게 간다</h3> <a class="card-more" href="issue-42.html">자세히 보기 ▸</a><div class="cd" style="display:none"><ul class="mc"><li>권순일 전 대법관의 화천대유 관련 "재판거래" 의혹 항소심이 11.11 진행 중이다. 특검 수사와 별개로 법원 절차는 계속된다.</li><li>2019도13328 판결 — 12명 심리, 7대5로 확인된 사실. 판결문은 "관여하지 않았다"를 인정한 것이 아니라 의혹의 연결고리를 인정한 것이다.</li><li>"50억 클럽" 6인 중 기소 4명·미기소 2명. 곽상도 부자 재판은 별도로 진행 중이다.</li><li>박영수 전 특검도 피고인이 된 사건으로, 특검 제도 자체의 신뢰 문제와 연결된다.</li></ul></div></div>
+<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag probe">진행</span>  <span class="tag" style="background:#DC2626;color:#fff">12.19 NEW</span> <h3>조희대 대법원장 탄핵소추 가결 — 헌정사상 첫, 직무정지·헌재 심판 개시</h3><div class="steps"><span>11.20 의총 채택</span><span>11.30 5당 연대</span><span>12.8 5당 발의</span><span>12.10 본회의 가결</span><span>12.11 헌재 주심 지정</span><span>12.14 재판관회의</span></div><ul class="mc"><li><b>가결</b> — 12.10 국회 본회의에서 총투표 180표 중 찬성 169·반대 4·기권 3·무효 4로 소추안 가결. 헌정사상 처음으로 대법원장이 탄핵심판을 받게 됐고, 소추의결서 송달과 함께 <b>즉시 직무정지</b>.</li><li><b>헌재 심판</b> — 사건번호 2026헌나1. 헌재는 12.11 주심 재판관을 지정하고 브리핑으로 심판 절차에 착수, 12.14 재판관 전원 회의에서 심리 일정을 확정한다. 조 전 원장의 정년(2027.6) 전에 결론이 나느냐가 관건.</li><li><b>사법 공백</b> — 법원조직법에 따라 최선임 대법관 천대엽이 대법원 업무를 대행. "사법 대혼란" 우려와 함께 국민의힘은 "헌정사에 남을 폭거", 여권은 12·3 계엄 이후 '사법부에 의한 사법부 수호 조치'라는 입장으로 연말 정국이 냉각.</li></ul><a class="card-more" href="https://www.hani.co.kr/arti/politics/politics_general/1291449.html" target="_blank" rel="noopener">한겨레 · 가결 표결 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8734068" target="_blank" rel="noopener">KBS · 5당 발의 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8736733" target="_blank" rel="noopener">KBS · 헌재 주심 지정 ▸</a> <a class="card-more" href="https://www.joongang.co.kr/article/25482066" target="_blank" rel="noopener">중앙 · 직무정지 쟁점 ▸</a></div>
+<div class="card" data-p="con me"><span class="pillar">헌정·내 정보</span> <span class="tag probe">진행</span> <span class="tag fact">확정</span>  <h3>선관위 특검, 출범 후 첫 신병확보 — 직원 8명 구속영장</h3><ul class="mc"><li>11.18 특검팀이 선관위 직원 8명(중앙선관위 3·시도선관위 5)에 대해 구속영장을 청구했다. 6·3 지방선거 투표용지 부족 사태 수사의 첫 신병확보 시도다.</li><li>청구 사유는 실시간 투표율 허위 입력, 투표록 위·변조, 개표상황표 위조, 공문서위조, 직권남용 권리행사방해 등 9가지 혐의다.</li><li>11.23 서울중앙지법에서 영장실질심사가 열렸고 11.24 결과가 나왔다. 8명 중 7명은 "구속의 필요성·상당성을 인정하기 어렵다"며 기각됐고, 경기 광주시 선관위 직원 1명(개표상황표 위조 혐의)만 구속됐다.</li><li>11.9 계수기 담합(10년 수의계약 175억, 34명 투입)과는 별개 트랙으로 병행 수사 중이다.</li></ul><a class="card-more" href="issue-31.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fin"><span class="pillar">재정·예산</span> <span class="tag fact">확정</span>  <span class="tag" style="background:#DC2626;color:#fff">12.19 NEW</span> <h3>2027 예산 825조 가결 — 사상 최대, 법정 시한 내 처리</h3><div class="steps"><span>11월 소위·예결위 심사</span><span>12.2 여야 합의(825조)</span><span>12.2 밤 본회의 가결</span></div><ul class="mc"><li><b>가결</b> — 12.2 밤 11시 40분 본회의에서 수정안이 찬성 181·반대 34·기권 36으로 가결. 정부 제출안보다 <b>4조 1,000억 원 증액된 사상 최대 825조</b>, 2년 연속 법정 처리 시한(12.2 자정)을 지켰다.</li><li><b>특검과 겹친다</b> — 특검 수사기간(2027.1.4까지)이 예산 집행기와 겹치면서, 수사 인력·활동비 배정이 '수사 방해' 논란 없이 이뤄지는지가 다음 쟁점.</li></ul><a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8728807" target="_blank" rel="noopener">KBS · 본회의 가결 ▸</a> <a class="card-more" href="https://www.hani.co.kr/arti/politics/politics_general/1290277.html" target="_blank" rel="noopener">한겨레 · 수정안 표결 ▸</a> <a class="card-more" href="https://www.chosun.com/politics/assembly/2026/12/02/22ZPRY2BIRGHBLUWI54TTUW2QU/" target="_blank" rel="noopener">조선 · 825조 확정 ▸</a></div>
+<div class="card" data-p="con rights"><span class="pillar">헌정·기본권</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>조정식 의장 개헌 기자회견 - 토지와 자유의 요구 "개헌이 먼저가 아니다"</h3><ul class="mc"><li>11.16 오전 10시 국회의장 접견실에서 긴급 기자회견이 열렸다. 의장 직속 헌법개정자문위원회 출범(공동위원장 김형오·정세균 전 국회의장)이 발표됐다.</li><li>2027년은 1987년 헌법체제 40주년이다. 의장은 국회 주도·여야 합의·국민 동의 3원칙을 직접 제시했다.</li><li>토지와 자유의 요구는 순서가 다르다. "개헌이 먼저가 아니다, 2028 국회 리셋" — 선관위법·공직선거법 개정 → 당일 개표 → 현역 전원 국민검증 → 23대 개헌특위 → 대통령 재신임 5단계.</li><li>개헌 절차(헌법 128~130조)는 재적 과반 발의 → 20일 이상 공고 → 60일 내 3분의 2 의결 → 30일 내 국민투표 과반을 요구한다.</li></ul><a class="card-more" href="issue-33.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con me"><span class="pillar">헌정·내 정보</span> <span class="tag probe">진행</span> <span class="tag debate">검증</span>  <h3>2차 중폭 개각 — 5개 부처 후보자 검증 파일</h3><ul class="mc"><li>국정원장 강금실, 외교부 장관 임웅순, 통일부 장관 홍익표, 행정안전부 장관 한준호, 문화체육관광부 장관 강유정 후보자가 지명됐다.</li><li>11.30 기준 후보자별 쟁점 4~6건이 공개 검증 파일로 정리됐다. 인사청문 준비가 진행 중이다.</li><li>강금실 — 중국 지방정부 특별고문 2관왕, 2016년 사드 배치 "결사반대" 발언, 코딩-삼성 기술유출 피고인 변호 전력.</li><li>홍익표 — 박사논문 "자기표절" 의혹, 2016년 본회의 대북 발언("응징은 하책"), 북한인권법 관련 발언.</li></ul><a class="card-more" href="issue-34.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag probe">진행</span>  <span class="tag" style="background:#DC2626;color:#fff">12.19 NEW</span> <h3>대장동 2심 결심 마쳤다 — 공소청 "1심 유지", 선고는 2027.2.3</h3><div class="steps"><span>10.31 1심 전원 실형</span><span>11월 초 검찰 항소 포기</span><span>11.27 결심공판</span><span>2027.2.3 선고</span></div><ul class="mc"><li><b>결심공판</b> — 공소청은 검찰이 항소를 포기한 만큼 2심 법원에 "각 피고인에 대해 1심 선고형 유지"를 요청. 불이익 변경 금지 원칙상 1심보다 무거운 형은 불가능.</li><li><b>피고인 항변</b> — 유동규 등이 4시간에 걸쳐 "객관적 증거 없이 남욱 진술에만 근거한 판단은 위법하다"고 항변했으나 검사 측은 침묵.</li><li><b>내부 논란</b> — "당초 항소 방침이 내부 결재까지 끝났는데 윗선 부당 지시로 좌절됐다"는 검찰 내부 주장이 나오며 공소지휘권 남용 논란이 별도의 쟁점으로.</li></ul><a class="card-more" href="https://www.joongang.co.kr/article/25482622" target="_blank" rel="noopener">중앙 · 공소청 요청 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8724644" target="_blank" rel="noopener">KBS · 결심공판 ▸</a> <a class="card-more" href="https://www.donga.com/news/Society/article/all/20261127/135106144/2" target="_blank" rel="noopener">동아 · 2027.2.3 선고 ▸</a> <a class="card-more" href="https://www.lawtimes.co.kr/news/articleView.html?idxno=212981" target="_blank" rel="noopener">로타임스 · 내부 논란 ▸</a></div>
+<div class="card" data-p="sec fis"><span class="pillar">안보·재정</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>한중 FTA 2단계 실질 타결 — 데이터·서비스로 확장</h3><ul class="mc"><li>2026.11.18 한중 FTA 2단계가 실질 타결됐다. 협상 범위가 상품에서 서비스·데이터·서사(서비스·투자)로 확장됐다.</li><li>한국 측 발표 — 네거티브 개방, 역진방지(래칫) 원칙 도입, 설립 전 ISDS 보호, 기술이전 강제 금지.</li><li>중국 측 구조 — K팝 공연은 제외됐고, 사전심의권·판호 발급 권한은 유지됐다. "인터넷 서비스 협력 실행계획"은 한국 발표에서 빠졌다.</li><li>미 의회 국방위의 "한국 내 중국 악영향력 평가"가 진행되는 시점과 겹친다. 한미 군사정보공유 축소·OPCON 전환 지연 리스크와 충돌한다.</li></ul><a class="card-more" href="issue-36.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="future exp rights"><span class="pillar">미래세대·표현·기본권</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>국가고시·수능 AI 부정 파동 — 교육부 수장 교체</h3><ul class="mc"><li>11.15 제63회 세무사 시험 수석 합격자가 AI·초소형 장비 부정행위를 인정했다. 100% 적발 자신감과 정면으로 충돌하는 사건이었다.</li><li>11.16 최교진 교육부 장관은 국회 교육위에서 "전 못 할 것 같다. 제 나이가 있어서"라고 답변해 여야·수험생의 비판을 샀다.</li><li>11.17 야당 해임건의안 압박, 여당 대표 우려 표명. 수능 직전 "단추에 스티커 붙이기" 급조 지침으로 현장 혼란.</li><li>11.22 장관이 사의를 표명했고, 이재명 대통령이 54분 만에 재가했다. 사실상 경질로 읽힌다.</li></ul><a class="card-more" href="issue-37.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="exp rights"><span class="pillar">표현·기본권</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span>  <h3>혐오표현·집회규제 3대 법안 — 표현의 경계선</h3><ul class="mc"><li>형법 일부개정법률안(혐오표현), 집회 및 시위에 관한 법률 개정안, 교육환경 보호에 관한 법률 개정안이 동시에 발의됐다.</li><li>형법 개정 — 차별적 동기에 의한 모욕·위협을 가중처벌하는 구조. "차별적 동기"의 입증 책임과 표현 범위가 쟁점.</li><li>집회·시위법 — 시간·장소 제한과 야간 집회 규제 강화. 헌법 21조 집회의 자유와 충돌 지점.</li><li>교육환경보호법 — 학교 주변 집회 제한. 2023년 이후 반복된 입법 시도.</li></ul><a class="card-more" href="issue-38.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="sec rights"><span class="pillar">안보·기본권</span> <span class="tag debate">논쟁</span> <span class="tag probe">진행</span>  <h3>국가보안법 폐지 추진 — 안보와 기본권의 맞물림</h3><ul class="mc"><li>국가보안법 폐지·대체입법 논의가 22대 국회에서 다시 진행 중이다. 여당 일부와 시민단체가 폐지를, 야권과 안보 전문가가 반대한다.</li><li>22대 국회 당선인 중 국가보안법 위반 전과 보유자는 23명으로 집계됐다. 정당별 분포가 쟁점의 정치적 성격을 보여준다.</li><li>비교 연구 — 홍콩 국가보안법은 사법 통제와 적용 추이가 한국과 다르다. 폐지론의 논거로도, 반대론의 경고로도 인용된다.</li><li>쟁점 — 폐지 시 대체 입법(형법·군형법)의 빈틈, 반국가활동 처벌의 최소선, 표현의 자유와의 경계.</li></ul><a class="card-more" href="issue-39.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="me rights con"><span class="pillar">내 정보·기본권·헌정</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span>  <h3>외국인 정치활동 금지, 헌법불합치 — 참정권의 경계</h3><ul class="mc"><li>헌법재판소가 외국인 정치활동 금지 조항에 헌법불합치 결정(6:3)을 내렸다. 재판관 의견이 갈린 이유는 참정권과 주권의 관계다.</li><li>입법 일정 — 국회는 개정 시한 내 대체 입법을 마련해야 한다. 미이행 시 해당 조항은 효력을 잃는다.</li><li>쟁점 — 영주권자의 지방선거권, 상호주의 원칙, 정당 가입·창설 허용 범위.</li><li>중국인 입국 비자 완화 논의와 맞물려 "정치적 영향력 확대" 우려가 제기된다. 제도 설계와 외교가 분리되지 않는 지점.</li></ul><a class="card-more" href="issue-40.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정·법치</span> <span class="tag fact">확정</span>  <span class="tag" style="background:#DC2626;color:#fff">12.19 NEW</span> <h3>법무부 장관 공백 해소 — 이용철 임명, '공소취소' 카드는 남았다</h3><div class="steps"><span>8.26 정성호 이임</span><span>8.30 김승원 지명</span><span>11.24 인사청문회</span><span>11.29 이용철 임명안 재가</span></div><ul class="mc"><li><b>임명</b> — 이재명 대통령이 11.29 이용철 법무부장관 임명안을 재가하면서 8.26 정성호 전 장관 이임 후 3개월에 달했던 법무부 장관 공백이 해소. '공취모'(공소취소 의원 모임) 출신 인사라는 논란은 여전.</li><li><b>공소취소</b> — 이용철 장관은 "공소취소 진상 규명에 집중하겠다"며 수사지휘권 발동 여부는 즉답을 피했다. 법무부 장관의 공소취소 지휘는 <b>1심 판결 선고 전에만</b> 가능하다는 점이 시한 조건.</li></ul><a class="card-more" href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230263" target="_blank" rel="noopener">로타임스 · 임명안 재가 ▸</a> <a class="card-more" href="https://news.kbs.co.kr/news/view.do?ncd=8725385" target="_blank" rel="noopener">KBS · 재가 속보 ▸</a> <a class="card-more" href="https://www.joongang.co.kr/article/25482874" target="_blank" rel="noopener">중앙 · 국힘 반발 ▸</a></div>
+<div class="card" data-p="fis con rights"><span class="pillar">재정·헌정·기본권</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span>  <h3>화천대유·"50억 클럽" 재판 — 항소심 시계는 특검과 무관하게 간다</h3><ul class="mc"><li>권순일 전 대법관의 화천대유 관련 "재판거래" 의혹 항소심이 11.11 진행 중이다. 특검 수사와 별개로 법원 절차는 계속된다.</li><li>2019도13328 판결 — 12명 심리, 7대5로 확인된 사실. 판결문은 "관여하지 않았다"를 인정한 것이 아니라 의혹의 연결고리를 인정한 것이다.</li><li>"50억 클럽" 6인 중 기소 4명·미기소 2명. 곽상도 부자 재판은 별도로 진행 중이다.</li><li>박영수 전 특검도 피고인이 된 사건으로, 특검 제도 자체의 신뢰 문제와 연결된다.</li></ul><a class="card-more" href="issue-42.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag press">보도</span> <h3>전방 전 군단 ‘빈총 경계’</h3><p>국방부 자체 감사에서 육군 1·2·3·5군단과 해병2사단(수도군단 지시)에서 <b>비삽탄(빈총) 운용</b>이 확인됐다는 보도가 나왔습니다(조선일보·강선영 의원실 자료 기반). 원칙은 삽탄인데 지침 개정·근거 공문 없이 일부 부대·일부 화기를 휴대 운용했고, 합참·지작사는 몰랐다고 감사는 판단했습니다. 지작사·1·2·3군단 예하 22사단에 기관 경고, 합참엔 개선 처분이 예정됐고 개인 징계는 0명입니다(시기·지시자 특정 곤란). ※ “대통령이 전방 무장해제를 지시했다”는 확대 해석은 확인된 근거가 없습니다. 국방부 표현은 “일부 부대, 일부 화기”입니다.</p><a class="card-more" href="issue-01.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span>  <h3>계수기 담합 — 10년 수의계약 175억</h3><a class="card-more" href="tl-1109.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>DMZ 지뢰 폭발 (9.21, 25사단)</h3><p>수색로 개척 중 폭발로 간부 3명이 다쳤습니다(2명 중상 보도). 합참은 ‘북한군 지뢰’로 공식 규정하고 사과를 요구했습니다. 현장에서 북한 <b>수지반보병지뢰</b>가 추가 발견됐다는 보도도 있습니다. 다음 날 같은 사단 대위가 숨진 채 발견됐으며 사고와의 관련성은 미확인입니다. ※ 폭발물이 북한 신규 매설분인지 우리 측 잔여 지뢰인지는 초기 보도에서 확인되지 않았습니다 — “북한이 심은 지뢰에 정부가 장병을 밀어 넣었다”는 아직 확정이 아닙니다.</p><a class="card-more" href="issue-02.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag press">보도</span>  <h3>"경찰 수사 전 투표록 위조 지시" 단서</h3><a class="card-more" href="tl-1104.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="sec"><span class="pillar">안보·재정</span> <span class="tag fact">확정</span> <span class="tag press">보도</span> <span class="tag debate">10.22 갱신</span> <h3>대북 지원 예산 — 편성은 1조, 집행은 1%대</h3><p>2027년 통일부 예산안은 총지출 <b>1조 2,549억 원</b>(2026년 1조 2,447억 대비 +102억)이고, <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">남북협력기금 1조 115억 원</mark>(전년 1조 23억 대비 +92억·0.91% 증액)입니다. 사업비는 구호지원 등 인도적 문제해결 <b>5,809억(57.6%)</b>·남북관계 기반구축 4,108억(40.7%)·사회문화교류 123억(1.2%) — 무상·구호지원은 불용 패널티로 <b>15% 일괄 삭감</b>되고 경협기반융자(591억→1,994억)를 <b>230% 증액</b>해 1조 원대를 유지한 구조입니다. 반대로 실적은 이렇습니다. <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">2019년 하노이 노딜 이후 남북협력기금 연간 집행률은 최근 몇 년간 10% 미만</mark>(통일부 9.14 정례브리핑), 2026년 '기타 경제협력사업' 본예산 1,789억 원 중 8월 말까지 집행은 <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">0.09%(1억 6,000만 원)</mark>에 그쳤는데도 2027년 같은 항목에 1,515억 8,400만 원을 편성했습니다(김대식 의원실·통일부 제출자료, 9.13). 정동영 장관은 "수십 년째 예산 편성만 하고 전혀 집행을 못 하는 상황"이라고 인정했고, 김 의원은 사용처 비공개 항목이 필요할 때 마음대로 빼 쓰는 <b>'쌈짓돈'</b>이 될 수 있다고 지적했습니다. ※ 편성된 돈과 전달된 돈은 다릅니다 — 정부안 → 국회 확정액 → 승인액 → 집행액 → 수혜자 전달·평가, 5단계로 확인해야 합니다(통일부 월별 통계 공개).</p><a class="card-more" href="issue-03.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag probe">진행</span>  <h3>국과수·공소청 감정 의뢰 확정 — 700여 장</h3><a class="card-more" href="tl-1108.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="sec"><span class="pillar">안보·인도협력</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <span class="tag debate">10.22 갱신</span> <h3>대북 인도적 지원 — 강동군병원 의료장비 166종</h3><p>정부가 김정은의 '지방병원 건설' 첫 사례인 <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">평양시 강동군 병원에 진단·수술·치료용 필수의료장비 166종(약 93억 원 규모)</mark>을 지원하는 방안을 준비해 왔습니다(통일부 국회 보고, 9.14). 전달 창구는 한국국제보건의료재단이고, <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">유엔 안보리 대북제재 면제는 2026년 5월 승인</mark>을 받았습니다. 통일부는 "대북 인도적 사업은 정치적·군사적 상황과 무관하게 일관되게 추진한다"는 원칙을 재확인했습니다. 다만 <b>북한은 '적대적 두 국가' 선언 이후 대화 제의를 거부하고 있고, 지원 수용 의사도 밝히지 않았습니다</b> — '추진 중'이지 '전달 완료'가 아닙니다. 국민의힘 김대식 의원은 대남 적대 기조를 앞세우고 핵을 개발하는 북한에 의료장비를 지원하는 것은 "굴종적 대북정책"이라고 비판했고(9.14), 같은 달 12일 북한 미사일 도발 직후에 목록이 공개돼 '때맞춤' 논쟁도 있었습니다. 미국은 올해 2월 대북 인도적 지원사업 <b>17건의 제재 면제</b>를 안보리 이사국 만장일치로 승인했습니다(2.6).</p><a class="card-more" href="issue-04.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="sec future fis"><span class="pillar">농지·식량안보</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span> <span class="tag probe">진행</span> <h3>이재명 정부 농지 전수조사 — 처분에서 ‘양성화’로 후퇴</h3><p>2026년 2월 24일 국무회의에서 이재명 대통령이 경자유전(헌법 제121조)을 근거로 '농사짓지 않는 땅의 강제 매각' 검토를 지시하며 시작됐습니다. 근거는 지시가 아니라 법률(농지법 제31조의3·제49조·제54조·제54조의4, 시행령 제58조)입니다. 5월 7일 농지법 개정안이 본회의를 통과(재석 166·찬성 164·반대 1)하고 5월 18일 조사에 착수했으며, 핵심은 ① 농지조사원 출입권 명문화 ② 처분명령을 재량에서 <b>의무</b>로 전환 ③ 장관·시도지사 직접 처분명령 ④ 미이행 시 <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">농지 가액의 연 25% 이행강제금</mark>(4년이면 가액을 넘길 수 있음) ⑤ 특수관계인 매각 금지 ⑥ 불법 임대차 신고포상금입니다. 1단계(2026)는 농지법 시행(1996.1.1) 이후 취득분 약 <b>136만 ha·1,013만 필지</b>가 대상이고, 7월 말까지 97%(132만 ha)의 기본조사를 마쳤습니다. <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">기본조사 중간집계에서 위반 의심 284만 필지(30.2만 ha), 전체의 27.0%</mark> — 불법 임대차 21.1%·무단 휴경 11.6%·불법 전용 9.0%·소유제한 위반 1.4%(한 필지가 중복 해당 가능)입니다. ※ 이는 <b>불법 확정도 투기 확정도 아닙니다</b> — 자료 누락·불일치, 정당한 휴경, 적법 임대차를 현장에서 확인해야 합니다.</p><a class="card-more" href="issue-05.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="sec con"><span class="pillar">안보·외교</span> <span class="tag fact">확정</span> <span class="tag press">보도</span> <span class="tag debate">10.22 갱신</span> <h3>우크라이나 北 포로 송환 공개 갈등 — 대사 소환·공관원 절반 철수</h3><p>우크라이나군에 생포된 <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">북한군 포로 2명이 제3국을 경유해 한국으로 송환</mark>됐습니다(생포 1년 8개월 만). 정부는 안보·포로 가족 안전을 이유로 비공개를 추진했지만, <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">9.23(현지시간) 젤렌스키 대통령이 유엔총회 연설에서 송환 사실을 직접 공개</mark>하며 갈등이 촉발됐습니다. 정부는 "우크라이나가 먼저 요청한 비공개 합의를 일방 파기했다"고 주장하고, 우크라이나는 "비공개 합의는 없었다"고 맞서며 대통령의 '거짓말 논란'으로 번졌습니다 — 9.24 대통령 X "많이 아쉽다", 9.28 주한 우크라이나 대사대리 초치, 10.2 대통령 "합의 인정하고 사과하라".</p><a class="card-more" href="issue-06.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="sec me rights"><span class="pillar">안보·내 정보</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>금융권 동시다발 해킹</h3><p>신한(2만 5,729명)·KB국민·하나·BNK부산은행 유출이 확인됐고, 예가람저축은행은 약 4만 명 추정(접근 9.18 시작, 은행 인지 9.30), 현대캐피탈 등으로 확산됐습니다. 공격은 9.18 시작 — 검찰청 폐지(10.2, 이후 공소청·중대범죄수사청 체제 전환) <b>이전</b>입니다. KB국민은 주민등록번호 66건·개인식별정보(CI) 97건을 포함한 119명분 유출이 공식 확인됐고(10.3 보도), 피해 은행들은 금전 피해 '전액 보상'을 내걸었습니다 — 보상 기준·절차의 구체화가 다음 확인 대상입니다. ※ 은행 보안 실패 원인과 수사체계 전환 문제는 별개로 검증합니다: ① 사고 예방·피해 구제 트랙 ② 접수·배당·인계 등 수사체계 트랙. “폐지한 그날 터졌다 = 폐지 때문에 뚫렸다”는 시간 근접을 범인으로 둔갑시키는 문장입니다.</p><a class="card-more" href="issue-07.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag fact">확정</span> <h3>2027 예산 825조 (+13.3%)</h3><p>증가율로 역대 최고(2009년 10.6% 상회)이고 국가채무는 약 1,519.8조 원으로 전망됩니다(정부안 기준 — 가결 과정에서 국채는 5조 원 추가 축소). 총수입 880.8조(+30.4%)로 반도체 호황 세수가 배경입니다 — “세금이 없어 뿌린다”는 거짓입니다. ※ 12.2 밤 본회의에서 가결 — 정부 원안(820조 9,000억) 대비 4조 1,000억 순증. 집행 결과는 아닙니다. 물을 질문은 “왜 늘렸나”가 아니라 “어떤 사업에, 왜 기존 사업으로는 해결이 안 되고, 효과가 없으면 언제 줄이거나 끝내나”입니다.</p><a class="card-more" href="issue-08.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis"><span class="pillar">재정·헌정</span> <span class="tag press">보도</span>  <h3>선거장비 140억 납품비리 — BMT 미달 전량 합격</h3><a class="card-more" href="tl-1030.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag fact">확정</span> <h3>국고채: 총발행 ≠ 새 빚</h3><p>2027년 정부안 기준 국고채 총발행 222.8조, <b>순증 96.3조</b>, 이자상환 35조 원 전망입니다. 총발행에는 기존 빚을 갚는 차환발행이 포함되므로 전부를 새 부채라 말하면 안 됩니다. 채무비율 하락(비율)과 채무액 감소(액수)도 별개 — GDP가 더 빨리 자라면 액수가 늘어도 비율은 내려갑니다.</p><a class="card-more" href="issue-09.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag press">보도</span> <h3>전방 전 군단 '빈총 경계'</h3><a class="card-more" href="issue-01.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis"><span class="pillar">재정·헌정</span> <span class="tag debate">논쟁</span> <h3>미래대응기금 162.3조(5년 적립 총규모)</h3><p><b>162.3조는 2026~2030년 5년 적립 총규모</b>로, 2027년 실제 지출은 편성안 45.4조에서 <b>39조</b>로 조정됐습니다. 주요 지출의 <b>30%(약 13.6조)</b>는 국회 의결 없이 변경 가능(일반 기금은 20%). 2027 예산 순증 <b>4조 1,000억</b>은 추가 국채 없이 기금 재원으로 충당했고, 국채 신규 발행은 12.5조 축소됐습니다.</p><a class="card-more" href="issue-10.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec"><span class="pillar">안보</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>DMZ 지뢰 폭발 (9.21, 25사단)</h3><a class="card-more" href="issue-02.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag press">보도</span> <h3>특검 예산: 배정·집행·불용</h3><p>2025년 출범한 4개 특검 기준(법무부 의원실 제출 자료, 법률신문 보도): 배정 523.3억, 2026년 7월 기준 집행 342.3억, 불용 181억 원. ※ 불용액은 이미 낭비한 돈이 아니라 과다 편성·수요예측 오류의 검토 대상입니다. 집행액이 크다고 부패가 입증되는 것도 아니고, 성과를 기소 건수만으로 평가해서도 안 됩니다. <b>출처 없는 숫자는 만들지 않습니다.</b></p><a class="card-more" href="issue-11.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec"><span class="pillar">안보·재정</span> <span class="tag fact">확정</span> <span class="tag press">보도</span> <span class="tag debate">10.22 갱신</span> <h3>대북 지원 예산 — 편성 1조, 집행 1%대</h3><a class="card-more" href="issue-03.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span> <span class="tag probe">진행</span> <span class="tag debate">10.25 갱신</span> <h3>특검 인력 — 파견 충원 지연</h3><p>특검은 10.13 중수청에 <b>4급 이상 검찰 출신을 포함한 수사관 10명 추가 파견</b>을 요청했습니다(10.7 지방중수청 2명 별도). 파견검사는 <b>17명</b>(법정 상한 20명)이며, 특검 관계자는 <b>“파견 인력 충원이 늦어져 매우 난처”</b>라고 밝혔습니다. 중수청은 10.2 개청 후 기관장 공석이었으나 <b>김지용 신임 중수청장</b>이 자리에 앉았고, 특검은 10.23 중수청 본청을 예방해(김지용 중수청장과 30여분 면담) <b>인력 10명가량 파견을 재요청</b>했고, 김 청장은 <b>"일시적 수사 지원은 적극적으로 검토하겠다"</b>고 답했습니다 — 특검은 <b>선거관리 시스템 서버 포렌식을 한 달 이상 계속 중, DB 분석 포렌식 인원이 상당히 부족하다</b>고 설명했습니다(10.23 연합뉴스). ※ 인력 규모는 수사 속도와 직결되지만 <b>인력 부족이 곧 수사 실패를 뜻하지는 않습니다</b> — 예산·인력은 성과가 아니라 절차의 관찰 지표로 봅니다.</p><a class="card-more" href="issue-12.html">자세히 보기 ▸</a><a class="sw-file-link" href="teukgeom.html" style="display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 18px;border:1.5px solid rgba(60,240,197,.65);border-radius:12px;background:rgba(60,240,197,.12);box-shadow:0 0 18px rgba(60,240,197,.22);color:#3cf0c5;font-size:18px;font-weight:800;letter-spacing:.01em;text-decoration:none"><span>선관위 특검 수사 파일</span><span style="flex:0 0 auto;font-size:12.5px;font-weight:700;opacity:.85;white-space:nowrap">기준일 2026.11.06 · 전체 보기 →</span></a></div>
 
-<div class="card" data-p="sec"><span class="pillar">안보·인도협력</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <span class="tag debate">10.22 갱신</span> <h3>대북 인도적 지원 — 강동군병원 의료장비 166종</h3><a class="card-more" href="issue-04.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis con"><span class="pillar">재정·헌정</span> <span class="tag debate">논쟁</span> <h3>국회 자기 예산 · 세비</h3><p>세비 ‘셀프 인상’ 논란이 반복되고 있습니다. 감시 대상은 의원 수당·특수활동비·업무추진비·해외출장·연구용역·수의계약 등 구체 항목입니다. ※ 예산정책처·입법조사처 같은 행정부 견제 분석기능까지 일괄 축소하면 역효과입니다. 국회 예산 삭감은 국민이 직접 못 합니다 — 헌법 57조는 오히려 국회가 정부 동의 없이 지출을 늘리지 못하게 막습니다. “국회 예산 삭감 버튼”을 만들면 없는 권능을 파는 겁니다.</p><a class="card-more" href="issue-13.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec future fis"><span class="pillar">농지·식량안보</span> <span class="tag fact">확정</span> <span class="tag debate">논쟁</span> <span class="tag probe">진행</span> <h3>농지 전수조사 — '양성화'로 후퇴</h3><a class="card-more" href="issue-05.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>지방교육재정교부금, 55년 만의 손질</h3><p>교부금의 <b>내국세 연동 방식</b>을 55년 만에 손대는 개편이 추진되고 있습니다. 정부는 지출 구조조정(107.6조 주장)의 큰 축으로 설명하지만 성과는 미검증입니다. ※ 미래세대 재정에서 이보다 큰 항목이 드뭅니다 — 개편의 목적·대체 재원·교육 현장 영향까지 한 묶음으로 봐야 합니다. “지금 뿌린 돈의 OS 권한은 누가 갖는가.”</p><a class="card-more" href="issue-14.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec con"><span class="pillar">안보·외교</span> <span class="tag fact">확정</span> <span class="tag press">보도</span> <span class="tag debate">10.22 갱신</span> <h3>우크라이나 北 포로 송환 갈등</h3><a class="card-more" href="issue-06.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>2030년 총지출 1,005조 전망</h3><p>정부 전망 기준 2030년 총지출은 약 1,005조 원 규모로 거론됩니다(전망치, 실현 미확정). 오늘의 지출이 만든 재량이 다음 정권·다음 세대에 그대로 <b>승계</b>되는지가 본게임입니다. 관리재정수지(GDP 대비 -3.9% → -0.1%)와 채무비율(51.6% → 48.3%)도 정부 전망이므로 결산으로 검증합니다 — 파탄 단정도, 낙관 확정도 아닙니다.</p><a class="card-more" href="issue-15.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="sec me rights"><span class="pillar">안보·내 정보</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>금융권 동시다발 해킹</h3><a class="card-more" href="issue-07.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>사법개혁 3법</h3><p>재판소원, 법 왜곡죄(10년 이하), 대법관 26명 증원이 2026.3.12 시행됐고 위헌 제청·헌법소원이 진행 중입니다. 재판소원은 마음에 드는 대로 다시 다투는 4심이 아니라 <b>확정재판 + 요건 제한(헌재 결정 반하는 재판 · 적법절차 미준수 · 기본권 침해 명백)</b>이며 확정일부터 30일입니다. 법왜곡죄는 요건 명확성과 보복성 고소 방지가 관건입니다.</p><a class="card-more" href="issue-16.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="con me rights"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>검찰청 폐지 · 중수청 출범 (10.2)</h3><p>검찰청은 10.2 폐지되고 공소청(법무부)과 중수청(행안부, 정원 2,874명)이 출범했습니다. 수사권이 경찰·중수청 등으로 모이는 구조입니다. 대통령 스스로 “경찰이 가장 큰 권력”이라고 말했고, 진보 시민단체도 민주적 통제를 요구합니다. 출범 시점 중수청장 인선 미확정·지휘부 공석·시행령·형사소송법 후속 미완은 보도가 지적합니다. 추적 지표: 접수·배당·이첩 기간, 장기 미처리 사건, 금융·사이버 전문 역량, KICS 전환 안정성.</p><a class="card-more" href="issue-17.html">자세히 보기 ▸</a></div>
 
+<div class="card" data-p="con me rights"><span class="pillar">헌정·수사공백</span> <span class="tag press">보도</span> <h3>공석의 권력 — 권한은 커졌는데 이름이 없다</h3><p>중수청장 인선·지휘부 구성·시행령 후속이 미완인 상태에서 경찰청장 직무대행 장기화까지 겹칩니다. 권한은 커졌는데 책임자 이름이 없는 상태가 콩스탕식 위험입니다. 대시보드 첫 줄 질문: <b>“오늘, 이 권한의 이름은 누구인가?”</b></p><a class="card-more" href="issue-18.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag fact">확정</span> <h3>국고채: 총발행 ≠ 새 빚</h3><a class="card-more" href="issue-09.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정·수사체계</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>공수처 개편안 — 대통령·국회의원 수사는 중수청으로</h3><p>민주당 법사위 의원들이 10.7 ‘공수처 기능 전면 개편’ 토론회를 열고 국감 종료 후 법안 발의를 준비 중입니다(11월 초 발의 거론 — 조선일보 10.6 보도). <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">대통령·국무총리 등 행정부 고위직, 국회의장·국회의원 등 입법부 고위직을 공수처 수사 대상에서 제외하고 이들 수사는 중수청(행안부 소속)으로</mark> 이관하고, 공수처는 판·검사·경찰·중수청 수사관 등 ‘사법 공직자’ 수사에 집중하되 수사 범위를 모든 범죄로 넓히는 골자입니다. ※ <mark style="background:#ffec8b;color:#1a1500;padding:0 3px;border-radius:3px">공수처는 10.6 브리핑에서 “견제 구조의 퇴보”라며 공개 반대했습니다</mark> — 행안부 장관은 대통령이 임명하는 만큼 대통령 수사를 그 지휘 계통에 맡기는 구조라는 것입니다. 법조계와 당내에도 이견이 있고, <b>아직 법안 발의 전</b>이라 조문은 미확정입니다.</p><a class="card-more" href="issue-19.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag debate">논쟁</span> <span class="tag fact">팩트체크</span> <h3>미래대응기금 162.3조(5년 적립 총규모) — 총적립 목표와 2027년 지출은 다르다</h3><ul class="mc"><li><b>팩트체크</b> 162.3조는 5년 적립 <mark style="background:#FFE94A;color:#111">총규모(목표)</mark>이지 올해 쓰는 돈이 아니다. 2027년 기금 지출사업은 <mark style="background:#FFE94A;color:#111">45.4조 → 39조</mark> 조정.</li><li>기금 지출의 <mark style="background:#FFE94A;color:#111">30%(약 13.6조)</mark>는 국회 의결 없이 변경 가능 — 일반 기금(20%)보다 자체변경 범위가 넓은 것이 쟁점.</li><li>2027년 예산 순증 <mark style="background:#FFE94A;color:#111">4조 1,000억</mark>은 국채 발행으로 충당 — 기금 적립금과 예산 재원은 별개 계정.</li><li>"162.3조를 현금성 재원으로 읽으면 오독" — 실제 가용액은 연도별 적립·집행 계획에 묶여 있다.</li></ul><a class="card-more" href="issue-10.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <span class="tag debate">10.18 갱신</span> <h3>선관위: 부실의 누적에서 부정으로 더 가까이</h3><p>6·3 지방선거: 전국 1만 4,288개 투표소 중 140곳 추가 송부, 91곳 실사용, 26곳 일시 중단. 통계 수정 약 72건, 투표함 봉인 훼손·조기 폐기, 전 사무총장(김세환) 채용비리 1심 징역 2년(항소) — 이태한 특검은 2026.9.7 출범해 수사 중입니다 — 1차 수사기간은 <b>12월 초 만료</b>(본수사 90일, 준비 20일 별도 · 연장 시 본수사 최장 150일). <b>10.15 특검은 전국 30개 시군구 선관위의 시간대별 투표자 수 허위 입력을 확인</b>하고 중앙선관위 등 <b>7곳을 압수수색</b>했으며, 같은 날 <b>선거물품 보관계약 독점 특혜 의혹으로 부산·경남·경북선관위 등 10곳을 압수수색</b>했습니다. <b>10.16</b>에는 유착 의혹 업체들의 탈세·허위 세금계산서 정황을 확인해 <b>국세청에 세무조사</b>를 요청했고(12.15까지 회신 · <b>10.18</b> 공개), 앞서 <b>10.14</b> 고위법관 <b>'공명선거 추진활동비'</b>(위원장 월 290만 원·비상임위원 월 215만 원, 2014년부터) 압수수색 영장은 법원이 <b>기각</b>해 특검이 재청구 방침을 밝혔습니다. <b>압수수색·영장 기각은 기소가 아닙니다.</b> <b>10.20</b> 중앙선관위는 올림픽공원 투표용지 공개 검증 협조 의결을 특검에 전달했고(검증일은 <b>10.26</b> 관계기관 협의로 <b>10.28 오전 9시 확정</b> — 임의검증), <b>10.21</b> 특검은 노태악 전 중앙선관위원장 자택과 선관위 사무실을 <b>횡령·허위공문서작성</b> 혐의로 압수수색해 휴대전화 등을 확보했습니다. 같은 날 특검 피의자 조사(사전투표함 약 16억 원 구매 업무 담당·입찰방해·업무상 배임)를 받던 중앙선관위 5급 직원이 <b>조사 다음 날 숨진 채 발견</b>됐고, <b>강압수사 여부 공방</b>이 벌어졌습니다(변호인 '강압' 주장 · 특검 '사실 아님' · 선관위 '인권 보호 요청'). ‘조직적 조작’은 미확정이며 <b>신뢰 훼손과 조작 여부는 구분</b>해야 합니다. ※ 헌재 2023헌라5: 감사원의 직무감찰은 선관위 독립성 침해 — 단, 회계검사·국회 통제·수사·정보공개는 별개로 작동 가능합니다.</p><a class="card-more" href="issue-20.html">자세히 보기 ▸</a><a class="sw-file-link" href="teukgeom.html" style="display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 18px;border:1.5px solid rgba(60,240,197,.65);border-radius:12px;background:rgba(60,240,197,.12);box-shadow:0 0 18px rgba(60,240,197,.22);color:#3cf0c5;font-size:18px;font-weight:800;letter-spacing:.01em;text-decoration:none"><span>선관위 특검 수사 파일</span><span style="flex:0 0 auto;font-size:12.5px;font-weight:700;opacity:.85;white-space:nowrap">기준일 2026.11.06 · 전체 보기 →</span></a></div>
 
-<div class="card" data-p="fis"><span class="pillar">재정</span> <span class="tag press">보도</span> <h3>특검 예산: 배정·집행·불용</h3><a class="card-more" href="issue-11.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>선관위 청사 방호 예산 — 담장 2.7m·무기고</h3><p>중앙선관위가 2027년 예산(요구 4,783억 7,700만 원)에 <b>청사 방호 강화 시설 약 14억 6,300만 원</b>을 넣었습니다(7.28 보도 — 국민의힘 김은혜 의원실 제출 자료 기반). 내역: 월담 방지 <b>2.7m 철제 울타리</b>(현 1.7m) 1억 5,000만 원, 경계 초소 2,400만 원(‘2곳’/‘12개’로 보도 간 갈림), 정문 교체·돌파 장애물 4억 6천여만 원, 방호관제실 2억 4,100만 원·통합상황실 2억 6,500만 원, 대공방어 <b>안티드론건</b> 8,000만 원, 그리고 직장예비군 신규 편성에 따른 <b>총기 보관함(무기고)·전투장구류·통신장비</b> 1,800만~2,900만 원(보도 간 표기 차이). 사유는 12.3 비상계엄 당시 일부 군 관계자의 청사 진입 뒤 국가중요시설 ‘가’급 지정 — 선관위는 “통합방위법 시행령 등 법령에 따른 요청, 과하지 않다”고 설명합니다. ※ 같은 ‘가’급 독립기관인 대법원·헌법재판소엔 이런 시설이 없다는 지적, 투표용지 부족·개표 사고로 신뢰가 떨어진 시점의 ‘요새화’라는 비판이 대비됩니다. 선거가 없는 해임에도 선거관리행정지원 13%·인건비 7% 증액도 확인 대상입니다. ※ 방호 근거 법령·타 기관 비교는 원자료 미확보 — <b>예결위 심의에서 품목별 승인액을 봐야 확정</b>입니다.</p><a class="card-more" href="issue-21.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span> <span class="tag probe">진행</span> <span class="tag debate">10.25 갱신</span> <h3>특검 인력 — 파견 충원 지연</h3><a class="card-more" href="issue-12.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag debate">논쟁</span> <h3>중립권력의 설계 · 개헌</h3><p>구조적 사실은 이겁니다 — 선관위원장 대법관 겸직(63년), 헌법 114조의 독립, 그런데 2025년 2월 헌재가 감사원의 선관위 직무감찰을 위헌으로 본 뒤 외부 감사 공백. 독립이 무책임의 면제가 되면 콩스탕의 중립권력은 이름을 남기고 기능을 잃습니다. 여야가 이미 개헌 의제로 올려 둔 지점입니다. 페이지 제목은 “연합”이 아니라 <b>“중립권력의 설계”</b>입니다.</p><a class="card-more" href="issue-22.html">자세히 보기 ▸</a></div>
 
-<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag debate">논쟁</span> <h3>국회 자기 예산 · 세비</h3><a class="card-more" href="issue-13.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>지방교육재정교부금, 55년 만의 손질</h3><a class="card-more" href="issue-14.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="fis future"><span class="pillar">재정·미래세대</span> <span class="tag press">보도</span> <h3>2030년 총지출 1,005조 전망</h3><a class="card-more" href="issue-15.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>사법개혁 3법</h3><a class="card-more" href="issue-16.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con me rights"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <h3>검찰청 폐지 · 중수청 출범 (10.2)</h3><a class="card-more" href="issue-17.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con me rights"><span class="pillar">헌정·수사공백</span> <span class="tag press">보도</span> <h3>공석의 권력 — 권한은 커졌는데 이름이 없다</h3><a class="card-more" href="issue-18.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con"><span class="pillar">헌정·수사체계</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>공수처 개편안 — 수사는 중수청으로</h3><a class="card-more" href="issue-19.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag fact">확정</span> <span class="tag probe">진행</span> <span class="tag debate">10.18 갱신</span> <h3>선관위 — 부실의 누적, 부정으로</h3><a class="card-more" href="issue-20.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="fis con"><span class="pillar">헌정·재정</span> <span class="tag press">보도</span> <span class="tag debate">논쟁</span> <h3>선관위 청사 방호 예산 — 담장 2.7m</h3><a class="card-more" href="issue-21.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con"><span class="pillar">헌정</span> <span class="tag debate">논쟁</span> <h3>중립권력의 설계 · 개헌</h3><a class="card-more" href="issue-22.html">자세히 보기 ▸</a></div>
-
-<div class="card" data-p="con exp rights"><span class="pillar">헌정·표현</span> <span class="tag fact">확정</span> <h3>대북전단 금지 — 안보×표현의 자유</h3><a class="card-more" href="issue-23.html">자세히 보기 ▸</a></div>
+<div class="card" data-p="con exp rights"><span class="pillar">헌정·표현</span> <span class="tag fact">확정</span> <h3>대북전단 금지 — 안보와 표현의 자유는 다른 트랙</h3><p>2025년 12월 「경찰관직무집행법」「항공안전법」 개정으로 접경지역 대북전단 살포가 제도적으로 막혔습니다. 이는 안보 정책인 동시에 <b>헌법 제21조 표현의 자유 쟁점</b>입니다. ※ ‘지원 결산을 묻는 일’과 ‘금지 조항의 과잉금지를 다투는 일’은 서로 다른 페이지입니다. 한 카드에 섞으면 둘 다 약해집니다.</p><a class="card-more" href="issue-23.html">자세히 보기 ▸</a></div>
 
 </div>
 <div class="note" style="margin-top:22px">🔭 <b>확장 의제(로드맵)</b> — 공공기관·지방공기업 부채 · 조달·보조금·채용 · 연금·건강보험 재정 · 에너지·핵심 공급망 · 재난·산업·생활 안전 · 표현의 자유·개인정보 · <b>주거·토지·지역개발(연구소 특화)</b> · 인구·교육·R&D · <b>미래세대 재정(교부금·기금 승계)</b> · <b>공익신고 통로</b> · <b>지방 훈련장(조례·감사·투표·소환)</b></div>
@@ -2405,9 +2183,6 @@ table th { white-space: nowrap; }
 <a class="card" href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer"><h3>홈택스</h3><p>납세증명서·과세증명·재산세 내역 — 재정·세제 논쟁의 원자료</p><em>www.hometax.go.kr</em></a>
 <a class="card" href="https://www.eum.go.kr" target="_blank" rel="noopener noreferrer"><h3>세움터</h3><p>건축물대장·인허가 이력 조회 — 주거·재개발 쟁점 확인</p><em>www.eum.go.kr</em></a>
 
-
-
-
 <a class="card" href="https://kosis.kr" target="_blank" rel="noopener noreferrer"><h3>KOSIS 국가통계포털</h3><p>인구·가계·토지 통계 — 숫자 주장의 출처 확인</p><em>kosis.kr</em></a>
 <a class="card" href="https://www.archives.go.kr" target="_blank" rel="noopener noreferrer"><h3>국가기록원</h3><p>행정문서·영구기록물 검색 — 과거 답변 기록 추적</p><em>www.archives.go.kr</em></a>
 
@@ -2417,8 +2192,7 @@ table th { white-space: nowrap; }
 <a class="card" href="https://www.humanrights.go.kr" target="_blank" rel="noopener noreferrer"><h3>국가인권위원회</h3><p>진정 접수 — 군인권보호관 조사 요청 등 인권 침해 구제</p><em>www.humanrights.go.kr</em></a>
 </div>
 <div class="note">📌 <b>서류 작성 순서 추천</b> — ① 법령정보센터에서 조문 확인 → ② 관보·국회 회의록으로 공포·발언 확인 → ③ 정부24·인터넷등기소·세움터에서 증명서 수집 → ④ 정보공개포털로 문서 청구 → ⑤ 구제가 필요하면 국민신문고·청렴포털·분쟁조정·인권위. 링크가 끊기면 기관명으로 검색하세요 — 도메인은 바뀌어도 기관은 남습니다.</div>
-<h3 class="sec">📄 바로 쓰는 서식 × 🧾 청구서 마법사 — 통합판</h3>
-<p class="sub" style="margin:-2px 0 14px">서식과 마법사를 한 칸에 합쳤습니다. ① 5문항으로 초안을 잡고 ② 아래 이슈별 초안을 펼쳐 ③ 접수처에 그대로 붙여넣으세요.</p>
+<h3 class="sec">📄 바로 쓰는 서식</h3>
 <details><summary>① 정보공개청구 — 경계 지침 감사 문서 (안보판)</summary><div class="body">
 <p><b>제목:</b> 경계작전 지침 변경 관련 비밀 제외 문서 공개 청구</p>
 <p style="margin-top:8px"><b>기간·기관·문서:</b> 2026-01-01 ~ 2026-10-05, 국방부 — 전방 부대 탄약 휴대·삽탄 관련 감사 결과, 기관 경고 통지, 지침 개정 공문 목록. 전자파일.</p>
@@ -2440,7 +2214,7 @@ table th { white-space: nowrap; }
 <p style="margin-top:8px">조작 여부를 단정하려는 것이 아니라, <b>기록이 존재하고 보존되는지</b>를 확인하려는 청구입니다. 부분공개도 함께 요청합니다.</p>
 </div></details>
 
-<details class="wiz" open><summary>🧾 청구서 마법사 — 5문항이면 초안 완성</summary><div class="body">
+<h3 class="sec">🧾 청구서 마법사 — 5문항이면 초안 완성</h3>
 <div class="grid">
 <div class="pcard"><b>1</b><span>어느 기관인가? (부서·과까지)</span></div>
 <div class="pcard"><b>2</b><span>무슨 문서인가? (문서명을 특정)</span></div>
@@ -2448,167 +2222,30 @@ table th { white-space: nowrap; }
 <div class="pcard"><b>4</b><span>전자파일로 받을 것인가?</span></div>
 <div class="pcard"><b>5</b><span>비공개면 불복(이의신청·심판·소송)할 것인가?</span></div>
 </div>
-</div></details>
-<div class="s119" style="margin:22px 0 26px;padding:20px 22px;border:1px solid rgba(220,38,38,.22);border-left:5px solid #DC2626;border-radius:14px;background:linear-gradient(180deg,#fff,#fff8f8)"><div style="font-family:IBM Plex Mono,ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;color:#DC2626;font-weight:700;margin-bottom:8px">12.01 통합 · 이슈별 청구 서식 초안</div><h3 style="font-size:19px;margin:0 0 6px;color:#14213D">🧾 이슈별로 바로 내는 청구서 — 펼쳐보기</h3><p style="font-size:13.5px;color:#5B6B8C;margin:0">서식과 마법사를 한 칸으로 합쳤습니다. 이슈를 고르면 국민동의청원·정보공개청구·국민감사청구 초안이 한 번에 펼쳐집니다. ○○는 채우는 자리입니다.</p><div class="formsx"><details class="draft"><summary>① 선관위 특검 — 지휘계통·투표록 원본<span class="dm">국민동의청원·정보공개청구·국민감사청구</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 선관위 특검 수사 지휘계통 및 투표록 원본 보존 요구에 관한 청원
-취지: 11.18 구속영장 청구·11.24 결과 단계에서 기관 차원의 지시가 있었는지 확인.
-요구: ① 지휘·결재 기록 공개 ② 투표록 원본·수정 이력·접속 로그 보존 ③ 독립 검증단 구성</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 중앙선거관리위원회 및 ○○시·도선거관리위원회
-문서: 2026.1.1~11.30 투표록 원본 파일, 수정 이력, 서버 접근 로그, 수정 권한 계정 목록
-청구 취지: 조작 여부 단정이 아니라 기록의 존재와 보존 여부 확인. 비공개 시 부분공개 및 이의신청 예정.</pre></div><div class="fco"><b>국민감사청구</b><pre>※ 감사원 감사대상이 아닌 선관위 자체는 직접 대상이 아님(헌재 2023헌라5).
-대신: 선거사무 위탁·지원 기관의 운영 실태 감사 청구.
-연서: 18세 이상 300명 이상 — ○○명 확보 후 감사원 접수.</pre></div></div></details>
-<details class="draft"><summary>② 2027 예산 825조 — 증액 근거<span class="dm">정보공개청구·국민동의청원·국회 점검</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 2027년 예산안 증액 사업의 산출근거 공개 및 특검 수사일정 분리 심사 요구
-취지: 825조(+13.3%) 편성과 12.2 본회의 가결가 특검 수사기한과 겹침.
-요구: 부처별 증액 사업 목록·산출근거·성과지표 공개, 예산 심사 일정 분리</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 기획재정부·각 부처
-문서: 부처별 증액 사업 목록, 산출근거서, 성과지표, 전년도 집행 실적, 사업별 검토 의견
-청구 취지: 늘었는지가 아니라 왜 늘었는지를 항목으로 확인.</pre></div><div class="fco"><b>국회 점검 요청</b><pre>감사원 감사는 집행 후 단계이므로 지금은 국회 예산점검 요청서(항목 겨냥형)로 제출.
-형식: 대상 사업·경비 / 정부안 또는 요구액 / 확인한 자료 / 문제(중복·성과부족·증빙불명확).</pre></div></div></details>
-<details class="draft"><summary>③ 계수기·조달 — 175억 수의계약<span class="dm">정보공개청구·국민감사청구</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 10년 수의계약 175억 및 업체 사무실·주거지 수색 관련 기록 공개 요구
-요구: 계약·검수·이해충돌 기록 전수 공개, 하자 처리 내역 공개</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 조달청·○○선관위
-문서: 계약서, 수의계약 사유서, 검수조서, 업체 임원·지분 변동, 하자 처리 내역
-청구 취지: 절차 위반 여부를 기록으로 확인.</pre></div><div class="fco"><b>국민감사청구</b><pre>청구 취지: 300명 연서로 계약·검수 부실 및 이해충돌 방지 의무 위반 감사 청구.
-첨부: 계약 목록 요약표, 의심 정황 3건, 확보 가능한 공개 자료 목록.</pre></div></div></details>
-<details class="draft"><summary>④ 국과수·공소청 감정 700여 장<span class="dm">정보공개청구·국민동의청원</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 감정 의뢰 700여 장의 선별 기준과 회신 결과 전수 공개 요구
-요구: 분야별 선별 기준, 보전 조치, 감정 결과의 독립 검증</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 국과수·공소청
-문서: 의뢰 목록, 분야별 선별 기준, 회신 결과, 재감정 여부
-청구 취지: 감정의 신뢰성은 선별 기준의 공개로 검증된다.</pre></div><div class="fco"><b>국민감사청구</b><pre>청구 취지: 감정 위탁 절차의 적정성과 예산 집행 감사 청구.
-연서: 300명 — ○○명 확보 후 접수.</pre></div></div></details>
-<details class="draft"><summary>⑤ 대장동 항소포기·공소취소<span class="dm">정보공개청구·국민동의청원</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 항소포기·공소취소 지휘의 결재 기록과 법리검토 문서 공개 요구
-요구: 지휘 기록, 회의록, 검토 의견, 재가·결재선 공개</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 법무부·대검찰청
-문서: 지휘 기록, 회의록, 법리검토 의견, 결재선, 관련 보고 문서
-청구 취지: 무죄가 아니라 누가 어떤 근거로 결정했는지를 확인.</pre></div><div class="fco"><b>국회 공개 요구</b><pre>검찰은 감사원 감사 대상이 아니므로 국회·공수처에 공개 요구로 대체.
-형식: 국회 정보공개 요구 + 상임위 질의 요청.</pre></div></div></details>
-<details class="draft"><summary>⑥ 한중 FTA 2단계 — 데이터·서비스<span class="dm">정보공개청구·국민동의청원</span></summary><div class="fgrid"><div class="fco"><b>국민동의청원</b><pre>제목: 한중 FTA 2단계 데이터·서비스 양허 범위와 국내법 정비 계획 공개 요구
-요구: 양허 범위, 국내법 정비 계획, 영향평가 공개 및 국회 사전 심사</pre></div><div class="fco"><b>정보공개청구</b><pre>공개 대상: 산업통상자원부
-문서: 협상 결과 요약, 양허표, 영향평가, 국내법 정비 계획, 관계부처 협의 기록
-청구 취지: 서명 전에 확인 가능한 범위를 문서로 확정.</pre></div><div class="fco"><b>국회 보고 요구</b><pre>협상 단계에서는 국회 보고·공개 요구가 우선.
-형식: 국회 산업통상위 제출용 요약(3장) + 항목별 질의 목록.</pre></div></div></details></div></div>
-<h3 class="sec" style="margin-top:30px">🗂 이슈별 청구 초안 — 펼쳐서 바로 쓰기</h3>
-<p class="sub" style="margin-bottom:14px">트래커 42건을 7축으로 묶었습니다. 그중 지금 바로 낼 수 있는 12건은 초안까지 만들어 뒀습니다. <b style="color:#ffc94d">○○</b>는 채우는 자리이고, 접수 전에 사실관계·기한을 한 번 더 확인하세요.</p>
-<div class="axmap"><table>
-<tr><th>축</th><th>먼저 쓸 서식</th><th>접수처</th></tr>
-<tr><td>🛡 안보</td><td>정보공개청구(국방부) · 국민동의청원 · 국민감사청구(방위사업)</td><td>open.go.kr · petitions.assembly.go.kr · bai.go.kr</td></tr>
-<tr><td>💰 재정</td><td>예산 점검 요청서 · 정보공개청구(기재부) · 국민감사청구</td><td>open.go.kr · bai.go.kr</td></tr>
-<tr><td>⚖ 헌정</td><td>국민동의청원 · 정보공개청구(법무부·선관위) · 국회 공개 요구</td><td>petitions.assembly.go.kr · open.go.kr</td></tr>
-<tr><td>🔐 내 정보</td><td>정보공개청구(원본·로그) → 비공개 시 이의신청</td><td>open.go.kr</td></tr>
-<tr><td>🗣 표현</td><td>국민동의청원 · 위헌 소지 시 헌법소원 안내</td><td>petitions.assembly.go.kr</td></tr>
-<tr><td>🌱 미래세대</td><td>정보공개청구(기금) · 국민감사청구</td><td>open.go.kr · bai.go.kr</td></tr>
-<tr><td>🤝 기본권</td><td>국민동의청원 · 국가인권위 진정</td><td>petitions.assembly.go.kr · humanrights.go.kr</td></tr>
-</table></div>
-
-<details class="draft"><summary>① 선관위 특검 — 직원 8명 구속영장 · 투표록 위·변조<span class="dm">11.18 · 11.23</span></summary><div class="body">
-<p><b>국민동의청원</b> — 11.18 선관위 직원 8명(중앙 3·시도 5) 구속영장 청구, 11.23 영장실질심사에서 실시간 투표율 허위 입력·투표록 위·변조 혐의가 다뤄졌습니다. 요청: ① 특검 수사 대상·기한·연장 사유 공개 ② 기관 차원의 지시 여부 규명 ③ 투표록 원본·수정 이력 보전.</p>
-<p><b>정보공개청구</b> — 중앙선거관리위원회 / ○○시·도선거관리위원회: 2026.○○.○○~11.30 투표록 원본 파일, 수정 이력, 접속 로그, 결재 문서, 내부 지시(메신저 포함) 목록. 일부 비공개 시 부분공개 요청.</p>
-<p><b>국민감사청구</b> — 선관위는 감사원 감사 대상이 아니므로(헌재 2023헌라5) 선관위 자체를 대상으로는 낼 수 없습니다. 대신 선거사무를 위탁·지원한 ○○기관의 계약·집행을 대상으로 300명 연서 청구.</p>
-<p class="hint">접수: petitions.assembly.go.kr · open.go.kr · bai.go.kr / 청원은 30일 내 5만 명 동의 시 상임위 회부.</p>
-</div></details>
-
-<details class="draft"><summary>② 계수기 담합 — 10년 수의계약 175억<span class="dm">11.18</span></summary><div class="body">
-<p><b>국민동의청원</b> — 10년 수의계약 175억, 업체 2곳 사무실·주거지 수색(34명). 요청: 계약·검수·이해충돌 기록 전수 공개와 조달 방식 개편.</p>
-<p><b>정보공개청구</b> — 조달청·○○선관위: 계약서, 수의계약 사유서, 검수조서, 업체 임원·지분 변동, 하자 처리 내역.</p>
-<p><b>국민감사청구</b> — 300명 연서로 감사원에 계약·검수 부실 및 이해충돌 방지 의무 위반 감사 청구.</p>
-</div></details>
-
-<details class="draft"><summary>③ 투표록 조직적 수정 지시<span class="dm">11.4</span></summary><div class="body">
-<p><b>국민동의청원</b> — “경찰 수사 전 사후 수정 지시” 단서, 10개 부서 44명 투입. 요청: 지시 계통과 책임 소재 규명.</p>
-<p><b>정보공개청구</b> — 부서별 업무분장, 수정 권한 계정 목록, 서버 접근 로그, 사후 수정 내역 대장.</p>
-<p><b>국민감사청구</b> — 선거사무 위탁·지원 기관의 전산 운영 실태 감사 청구.</p>
-</div></details>
-
-<details class="draft"><summary>④ 국과수·공소청 감정 의뢰 700여 장<span class="dm">11.8</span></summary><div class="body">
-<p><b>국민동의청원</b> — 700여 장 분야별 선별 의뢰의 기준과 보전 조치 공개, 감정 결과의 독립 검증.</p>
-<p><b>정보공개청구</b> — 의뢰 목록, 분야별 선별 기준, 회신 결과, 재감정 여부.</p>
-<p><b>국민감사청구</b> — 감정 위탁 절차의 적정성과 예산 집행 감사 청구.</p>
-</div></details>
-
-<details class="draft"><summary>⑤ 2027 예산 825조 — 12.2 가결, 산출근거 공개<span class="dm">12.2</span></summary><div class="body">
-<p><b>국민동의청원</b> — +13.3% 증액의 사업별 근거 공개와 특검 수사기간·예산 심사 일정 분리.</p>
-<p><b>정보공개청구</b> — 부처별 산출근거서, 증액 사업 목록, 성과지표, 전년도 집행 실적.</p>
-<p><b>국민감사청구</b> — 집행 후 300명 연서 감사 청구. 지금은 국회 예산 점검 요청서(항목 겨냥형)로.</p>
-</div></details>
-
-<details class="draft"><summary>⑥ 대장동 항소 포기 · 공소취소<span class="dm">11.30</span></summary><div class="body">
-<p><b>국민동의청원</b> — 항소 포기·공소취소 지휘의 결재 기록과 법리 검토 문서 공개.</p>
-<p><b>정보공개청구</b> — 법무부·대검: 지휘 기록, 회의록, 검토 의견. 비공개 결정 시 이의신청.</p>
-<p><b>국민감사청구</b> — 검찰은 감사원 감사 대상이 아니므로 국회·공수처에 공개 요구.</p>
-</div></details>
-
-<details class="draft"><summary>⑦ 개헌 자문위 구성·운영<span class="dm">11.16</span></summary><div class="body">
-<p><b>국민동의청원</b> — 자문위 구성·운영 규칙과 여야 합의체 구성 여부 공개.</p>
-<p><b>정보공개청구</b> — 위원 명단, 회의록, 이해충돌 신고 내역.</p>
-<p><b>국민감사청구</b> — 해당 없음. 국회 차원의 정보공개 요구로 대체.</p>
-</div></details>
-
-<details class="draft"><summary>⑧ 검찰청 폐지 · 중수청 인사<span class="dm">11.29</span></summary><div class="body">
-<p><b>국민동의청원</b> — 인사 기준·검증 절차 공개와 이해충돌 점검.</p>
-<p><b>정보공개청구</b> — 인사 기록, 심사 기준, 직무 관련 자료.</p>
-<p><b>국민감사청구</b> — 감사원에 인사 운영 적정성 감사 청구.</p>
-</div></details>
-
-<details class="draft"><summary>⑨ 대북전단 금지 · 표현의 자유<span class="dm">기본권</span></summary><div class="body">
-<p><b>국민동의청원</b> — 과잉금지·일몰·재검토 조항 명문화 요구.</p>
-<p><b>정보공개청구</b> — 단속 기준, 적용 사례, 처분 내역.</p>
-<p><b>국민감사청구</b> — 해당 없음. 위헌 소지가 있으면 헌법소원 안내.</p>
-</div></details>
-
-<details class="draft"><summary>⑩ 미래대응기금 162.3조(5년 적립 총규모)<span class="dm">재정</span></summary><div class="body">
-<p><b>국민동의청원</b> — 중복·성과 기준과 국회 통제 명문화.</p>
-<p><b>정보공개청구</b> — 운용계획, 사업 목록, 선정 기준, 변경 이력.</p>
-<p><b>국민감사청구</b> — 기금 운용 실태 감사 청구(300명 연서).</p>
-
-<p style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)"><b>팩트박스 · 기준 2026.12.12</b> — 162.3조는 2026~2030 5년 적립 총규모(목표) · 2027년 지출 39조(편성안 45.4조에서 조정) · 주요 지출 30%(약 13.6조)는 국회 의결 없이 변경 가능(일반 기금 20%) · 2027 순증 4조 1,000억은 추가 국책 없이 기금 재원으로 충당.</p></div></details>
-
-<details class="draft"><summary>⑪ 지방교육재정교부금 개편<span class="dm">미래세대</span></summary><div class="body">
-<p><b>국민동의청원</b> — 개편 목적·대체 재원·성과·승계 조항 공개.</p>
-<p><b>정보공개청구</b> — 산정 자료, 시뮬레이션 결과, 학교별 영향.</p>
-<p><b>국민감사청구</b> — ○○교육청 재정 운용 감사 청구.</p>
-</div></details>
-
-<details class="draft"><summary>⑫ 공수처 개편 · 사건 처리<span class="dm">헌정</span></summary><div class="body">
-<p><b>국민동의청원</b> — 사건 배당·기각 사유 공개와 독립성 보장 장치.</p>
-<p><b>정보공개청구</b> — 사건 처리 기록, 배당 기준, 기각 사유 목록.</p>
-<p><b>국민감사청구</b> — 감사원에 사건 처리 적정성 감사 청구.</p>
-</div></details>
-
 </section>
 
 <section id="demands">
-<h2>📌 30대 요구안</h2>
-<p class="sub">확인된 쟁점에서 도출한 정책 제안입니다. 11.30 트래커 42건을 다시 읽고 8개를 추가했습니다. 확정된 법적 결론이 아닙니다.</p>
+<h2>📌 16대 요구안</h2>
+<p class="sub">확인된 쟁점에서 도출한 정책 제안입니다. 확정된 법적 결론이 아닙니다.</p>
 <div class="grid">
-<a class="card" href="issue-01.html" data-dnum="1"><span class="dnum">1</span><h3>군 경계 지침 공개</h3><p>지침 변경·보고 체계와 감사 후속 조치 공개</p></a>
-<a class="card" href="issue-02.html" data-dnum="2"><span class="dnum">2</span><h3>DMZ 사고</h3><p>독립적 원인 조사와 장병 치료·재활·보상 강화</p></a>
-<a class="card" href="issue-03.html" data-dnum="3"><span class="dnum">3</span><h3>대북지원 전 구간 공개</h3><p>편성·승인·집행·전달·평가까지 공개</p></a>
-<a class="card" href="issue-07.html" data-dnum="4"><span class="dnum">4</span><h3>금융·사이버 대응</h3><p>사고 대응과 수사기관 간 책임·인계 체계 검증</p></a>
-<a class="card" href="issue-04.html" data-dnum="5"><span class="dnum">5</span><h3>대북 지원사업 정리</h3><p>대북 인도적 지원의 중복·성과·종료 기준 공개</p></a>
-<a class="card" href="issue-09.html" data-dnum="6"><span class="dnum">6</span><h3>국채 구분 공시</h3><p>총발행·순증·이자·전망 위험의 구분 공시</p></a>
-<a class="card" href="issue-10.html" data-dnum="7"><span class="dnum">7</span><h3>미래대응기금 통제</h3><p>지출사업 39조 확정 · 변경한도 20% · 잔여 구멍</p></a>
-<a class="card" href="issue-11.html" data-dnum="8"><span class="dnum">8</span><h3>특검 예산 검증</h3><p>수사기관 예산의 일관된 사후 검증</p></a>
-<a class="card" href="issue-20.html" data-dnum="9"><span class="dnum">9</span><h3>선거관리 기록</h3><p>통계 수정·투표함 인계·사고 기록의 감사 가능성 강화</p></a>
-<a class="card" href="issue-22.html" data-dnum="10"><span class="dnum">10</span><h3>독립성·이해충돌</h3><p>선관위·사법기관 독립성 유지, 이해충돌·겸직 문제 개선</p></a>
-<a class="card" href="issue-16.html" data-dnum="11"><span class="dnum">11</span><h3>개혁 효과 점검</h3><p>수사·기소 체계와 사법개혁의 실제 효과·권리침해 점검</p></a>
-<a class="card" href="issue-13.html" data-dnum="12"><span class="dnum">12</span><h3>국회가 쓰는 비용 정리</h3><p>낭비성 경비·불명확 특활비는 줄이고 독립적 분석 기능은 보호</p></a>
-<a class="card" href="issue-23.html" data-dnum="13"><span class="dnum">13</span><h3>표현의 자유 사후검증</h3><p>대북전단 금지 조항의 과잉금지 심사·일몰·재검토 조항 명문화</p></a>
-<a class="card" href="issue-18.html" data-dnum="14"><span class="dnum">14</span><h3>공석·권한 대시보드</h3><p>지휘부 공석 일수·직무대행 현황·권한 이관 일정 공개</p></a>
-<a class="card" href="issue-14.html" data-dnum="15"><span class="dnum">15</span><h3>교부금·미래세대 재정</h3><p>교부금 연동 개편의 목적·대체 재원·성과·승계 조항 공개</p></a>
-<a class="card" href="policy.html" data-dnum="16"><span class="dnum">16</span><h3>공익신고 보호</h3><p>내부 제보 통로·신변 보호·보복 금지 — 신상 털기의 정반대 설계</p></a>
-
-<a class="card" href="issue-31.html" data-dnum="17"><span class="dnum">17</span><h3>선관위 수사 지휘계통 공개</h3><p>직원 구속영장·신병확보 단계에서 기관 차원의 지시가 있었는지 결재선·지시 기록 공개</p></a>
-<a class="card" href="tl-1109.html" data-dnum="18"><span class="dnum">18</span><h3>투표록 원본·로그 보존</h3><p>위·변조 단서 확인 시 원본 파일·수정 이력·접속 로그를 즉시 보전하고 독립 검증단에 제공</p></a>
-<a class="card" href="forensic.html" data-dnum="19"><span class="dnum">19</span><h3>감정 의뢰 전수 공개</h3><p>국과수·공소청 700여 장 의뢰 목록과 선별 기준·회신 결과 공개</p></a>
-<a class="card" href="issue-32.html" data-dnum="20"><span class="dnum">20</span><h3>예산 증액 근거 공개</h3><p>2027 예산 825조(+13.3%) 부처별 증액 사업의 산출근거·성과지표를 12.2 본회의 가결 전 제출</p></a>
-<a class="card" href="issue-35.html" data-dnum="21"><span class="dnum">21</span><h3>항소·공소 지휘 기록</h3><p>대장동 항소 포기·공소취소 지휘의 결재 기록과 법리 검토 문서 공개</p></a>
-<a class="card" href="tl-1108.html" data-dnum="22"><span class="dnum">22</span><h3>계수기·조달 전수 점검</h3><p>10년 수의계약 175억의 계약·납품·검수 기록 전수 공개와 이해충돌 점검</p></a>
-
-<a class="card" href="issue-34.html" data-dnum="23"><span class="dnum">23</span><h3>2차 중폭 개각 — 후보자 검증파일 공개</h3><p>5개 부처 후보자의 재산·병역·이해충돌·전관예우 검증자료와 임명 전 심사 기록을 공개</p></a>
-<a class="card" href="issue-41.html" data-dnum="24"><span class="dnum">24</span><h3>공소취소 모임·법무부 인선 공개</h3><p>공소취소 관련 회동과 인선 과정, 공소 지휘권 이동 경로를 기록으로 공개</p></a>
-<a class="card" href="issue-42.html" data-dnum="25"><span class="dnum">25</span><h3>화천대유 50억 클럽 항소심 일정 공개</h3><p>항소심 기일·진행 상황과 특검 수사와의 관계를 문서로 공개</p></a>
-<a class="card" href="issue-36.html" data-dnum="26"><span class="dnum">26</span><h3>한중 FTA 2단계 양허 범위 공개</h3><p>데이터·서비스 양허 범위와 국내법 정비 계획, 영향평가를 국회 심사 전에 공개</p></a>
-<a class="card" href="issue-37.html" data-dnum="27"><span class="dnum">27</span><h3>국가고시·수능 AI 부정 대응 검증</h3><p>63회 세무사 시험 AI 부정행위 인정 경위와 감독 책임·재발방지 대책 공개</p></a>
-<a class="card" href="issue-38.html" data-dnum="28"><span class="dnum">28</span><h3>혐오표현·집회규제 3법 기본권 심사</h3><p>과잉금지·일몰·재검토 조항을 명문화하고 위헌 소지 사전 검토 의무화</p></a>
-<a class="card" href="issue-39.html" data-dnum="29"><span class="dnum">29</span><h3>국가보안법 폐지 논의 기준 공개</h3><p>폐지·대체입법 논의에서 기본권 기준과 대체 수단의 실효성을 문서로 공개</p></a>
-<a class="card" href="issue-40.html" data-dnum="30"><span class="dnum">30</span><h3>외국인 정치활동 금지 후속 입법 검증</h3><p>헌재 헌법불합치 취지에 맞는 참정권 경계와 후속 입법 일정 공개</p></a>
+<div class="card"><span class="dnum">1</span><h3>군 경계 지침 공개</h3><p>지침 변경·보고 체계와 감사 후속 조치 공개</p></div>
+<div class="card"><span class="dnum">2</span><h3>DMZ 사고</h3><p>독립적 원인 조사와 장병 치료·재활·보상 강화</p></div>
+<div class="card"><span class="dnum">3</span><h3>대북지원 전 구간 공개</h3><p>편성·승인·집행·전달·평가까지 공개</p></div>
+<div class="card"><span class="dnum">4</span><h3>금융·사이버 대응</h3><p>사고 대응과 수사기관 간 책임·인계 체계 검증</p></div>
+<div class="card"><span class="dnum">5</span><h3>지원사업 정리</h3><p>대규모 지원사업의 중복·성과·종료 기준 공개</p></div>
+<div class="card"><span class="dnum">6</span><h3>국채 구분 공시</h3><p>총발행·순증·이자·전망 위험의 구분 공시</p></div>
+<div class="card"><span class="dnum">7</span><h3>미래대응기금 통제</h3><p>선정 기준·중복 방지·국회 통제 명문화</p></div>
+<div class="card"><span class="dnum">8</span><h3>특검 예산 검증</h3><p>수사기관 예산의 일관된 사후 검증</p></div>
+<div class="card"><span class="dnum">9</span><h3>선거관리 기록</h3><p>통계 수정·투표함 인계·사고 기록의 감사 가능성 강화</p></div>
+<div class="card"><span class="dnum">10</span><h3>독립성·이해충돌</h3><p>선관위·사법기관 독립성 유지, 이해충돌·겸직 문제 개선</p></div>
+<div class="card"><span class="dnum">11</span><h3>개혁 효과 점검</h3><p>수사·기소 체계와 사법개혁의 실제 효과·권리침해 점검</p></div>
+<div class="card"><span class="dnum">12</span><h3>국회가 쓰는 비용 정리</h3><p>낭비성 경비·불명확 특활비는 줄이고 독립적 분석 기능은 보호</p></div>
+<div class="card"><span class="dnum">13</span><h3>표현의 자유 사후검증</h3><p>대북전단 금지 조항의 과잉금지 심사·일몰·재검토 조항 명문화</p></div>
+<div class="card"><span class="dnum">14</span><h3>공석·권한 대시보드</h3><p>지휘부 공석 일수·직무대행 현황·권한 이관 일정 공개</p></div>
+<div class="card"><span class="dnum">15</span><h3>교부금·미래세대 재정</h3><p>교부금 연동 개편의 목적·대체 재원·성과·승계 조항 공개</p></div>
+<div class="card"><span class="dnum">16</span><h3>공익신고 보호</h3><p>내부 제보 통로·신변 보호·보복 금지 — 신상 털기의 정반대 설계</p></div>
 </div>
-<div class="note" style="margin-top:18px">🏁 <b>30대 요구안 · 1호 국민동의청원 후보</b> — ① 선관위 외부 감사의 제도화 또는 ② 미래대응기금 주요 항목 변경의 국회 통제. 경찰·중수청 민주적 통제는 진보 시민단체도 이미 말하는 지점이라 <b>진영 공통 의제 2호</b>가 맞습니다.</div>
+<div class="note" style="margin-top:18px">🏁 <b>1호 국민동의청원 후보</b> — ① 선관위 외부 감사의 제도화 또는 ② 미래대응기금 주요 항목 변경의 국회 통제. 경찰·중수청 민주적 통제는 진보 시민단체도 이미 말하는 지점이라 <b>진영 공통 의제 2호</b>가 맞습니다.</div>
 </section>
 
 <section id="sentences">
@@ -2624,20 +2261,20 @@ table th { white-space: nowrap; }
 <tr><td class="bad">법관·검사·선관위 직원·장병 가족 신상</td><td class="good">제도·기록·통계로 압박 (사람이 아니라 시스템을 겨눈다)</td></tr>
 <tr><td class="bad">“대통령 주민소환”, “국회의원 소환”</td><td class="good">주민소환은 지방 공직자까지 — 헌법에 없는 권리를 만들어내는 버튼은 만들지 않는다</td></tr>
 <tr><td class="bad">출처 없는 예산 숫자 (특히 특검비)</td><td class="good">출처 URL + 상태 배지 + “청구 중” 빈 칸 (빈 칸이 신뢰다)</td></tr>
-<tr><td class="bad">“선관위 특검은 정치 보복”</td><td class="good">수사 대상·기한·연장 사유·영장 청구 내역을 문서로 공개 — 보복인지는 기록이 말한다</td></tr>
-<tr><td class="bad">“계수기 업체가 여당과 연결됐다” (미확인 단정)</td><td class="good">계약 상대·금액·납품·검수 기록을 요구 — 이해충돌은 조달 기록으로 확인한다</td></tr>
-<tr><td class="bad">“국과수 감정은 조작됐다”</td><td class="good">감정 의뢰 700여 장의 선별 기준과 회신 결과 공개를 요청한다</td></tr>
-<tr><td class="bad">“항소 포기 = 유죄 인정”</td><td class="good">항소 포기·공소취소는 절차상 결정 — 지휘 기록과 법리 검토 문서를 요구한다</td></tr>
-<tr><td class="bad">“예산 +12.8%는 낭비”</td><td class="good">부처별 증액 사업의 산출근거·성과지표·집행 실적을 12.2 본회의 가결 전에 요구한다</td></tr>
-<tr><td class="bad">“투표록이 고쳐졌으니 대선 무효”</td><td class="good">수정 이력·접속 로그·원본 보존 여부를 확인하고, 무효 여부는 절차로 판단한다</td></tr>
-<tr class="rednew"><td class="bad">“예산 825조는 어차피 다 쓴다”</td><td class="good">부처별 증액 사업의 산출근거·성과지표·전년 집행실적을 12.2 본회의 가결 전에 항목별로 요구한다</td></tr>
-<tr class="rednew"><td class="bad">“국과수 감정은 못 믿는다”</td><td class="good">감정 의뢰 700여 장의 선별 기준·회신 결과·재감정 여부를 공개 요구하고, 결론은 기록으로 판단한다</td></tr>
-<tr class="rednew"><td class="bad">“외국인은 정치하면 안 된다”</td><td class="good">헌재가 헌법불합치로 판단한 조항의 취지에 맞춰 참정권 경계와 후속 입법 일정을 문서로 요구한다</td></tr>
-<tr class="rednew"><td class="bad">“AI 부정은 학생 책임”</td><td class="good">63회 세무사 시험 부정행위 인정 경위와 감독기관의 확인·조치 기록을 요구한다</td></tr>
-<tr class="rednew"><td class="bad">“FTA는 매국이다”</td><td class="good">2단계 데이터·서비스 양허 범위와 국내법 정비 계획, 영향평가를 국회 심사 전에 요구한다</td></tr>
-<tr class="rednew"><td class="bad">“항소 포기면 무죄다”</td><td class="good">항소포기·공소취소의 지휘 결재선과 법리검토 문서를 공개 요구한다 — 절차가 판단한다</td></tr>
 </table>
+<div class="note" style="margin-top:16px">💡 <b>재치는 문장에서, 신뢰는 각주에서.</b> 전 국민 캠페인이니 은어로 도배하지 않습니다. 톤은 짧게, 판단은 5060도 따라오게.</div>
+</section>
 
+<section id="calendar">
+<h2>⏳ 골든타임 D-Day</h2>
+<p class="sub">타이밍을 놓치면 도구가 무뎌집니다.</p>
+<p class="sub" style="margin-top:-8px">오늘 <b data-date="today" data-date-format="fulltime">오늘</b> 기준 · 날짜·시각은 1분마다 자동으로 갱신됩니다.</p>
+<div class="cd">
+
+<div class="card"><div class="num" id="d4" data-dday="2026-12-05">-</div><h3>선관위 특검 1차 수사기한</h3><p class="dd-date"><b data-date="2026-12-05" data-date-format="full">2026년 12월 5일</b></p><a class="card-more" href="dday-teukgeom.html">자세히 보기 ▸</a></div>
+<div class="card"><div class="num" id="d2" data-dday="2027-06-30">-</div><h3>개헌 국민투표 목표(민주당)</h3><p class="dd-date"><b data-date="2027-06-30" data-date-format="half">2027년 상반기</b></p><a class="card-more" href="dday-referendum.html">자세히 보기 ▸</a></div>
+<div class="card"><div class="num" id="d3" data-dday="2028-04-12">-</div><h3>제23대 총선</h3><p class="dd-date"><b data-date="2028-04-12" data-date-format="full">2028년 4월 12일 (수)</b></p><a class="card-more" href="dday-election.html">자세히 보기 ▸</a></div>
+</div>
 </section>
 
 <section id="line">
@@ -2671,8 +2308,8 @@ table th { white-space: nowrap; }
 
 <section id="pledge">
 <h2>✅ 시민 자격으로 도장 깨기</h2>
-<p class="sub">체크는 이 브라우저에만 저장됩니다. 22개, 하나씩 깨 보세요.</p>
-<div class="bar"><i id="prog"></i></div><p id="ptxt" class="sub">0 / 22 완료</p>
+<p class="sub">체크는 이 브라우저에만 저장됩니다. 하나씩 깨 보세요.</p>
+<div class="bar"><i id="prog"></i></div><p id="ptxt" class="sub">0 / 8 완료</p>
 <div class="chk" id="chk">
 <label><input type="checkbox">내 명의도용 방지·여신거래 안심차단 설정하기</label>
 <label><input type="checkbox">관심 이슈 하나를 골라 공식 문서(판결문·예산서) 직접 읽기</label>
@@ -2682,26 +2319,12 @@ table th { white-space: nowrap; }
 <label><input type="checkbox">지역구 국회의원에게 예산 감액 의견 메일 보내기</label>
 <label><input type="checkbox">다음 선거 개표 참관인 신청 방법 확인하기</label>
 <label><input type="checkbox">가짜뉴스 하나를 출처로 반박해 보기 (공유 전 3초 멈춤)</label>
-<label><input type="checkbox">국민감사청구 300명 연서 요건 확인하고 1건 참여하기</label>
-<label><input type="checkbox">국민동의청원 5만 명 요건 확인하고 1건 동의하기</label>
-<label><input type="checkbox">투표록·계수기 관련 정보공개청구 1건 제출하기</label>
-<label><input type="checkbox">2027 예산 증액 사업 1개 골라 산출근거 요구하기</label>
-<label><input type="checkbox">지역구 의원에게 특검 수사기간 연장 의견 보내기</label>
-<label><input type="checkbox">내가 공유한 게시물의 출처 1개 검증하고 정정하기</label>
-<label><input type="checkbox">국민동의청원 1건에 서명하고 5만 명 요건 진행 상황을 확인하기</label>
-<label><input type="checkbox">국민감사청구 300명 연서 요건을 확인하고 1건에 참여하기</label>
-<label><input type="checkbox">이슈 하나 골라 정보공개청구 초안을 실제로 제출하기</label>
-<label><input type="checkbox">12.2 본회의 가결 전 예산 증액 사업 1개의 산출근거를 요구하기</label>
-<label><input type="checkbox">국과수·공소청 감정 700여 장 공개를 요구하는 메일 보내기</label>
-<label><input type="checkbox">개표참관 신청 일정을 캘린더에 넣고 자격 요건 확인하기</label>
-<label><input type="checkbox">지역구 의원에게 특검 수사기한 연장 의견 보내기</label>
-<label><input type="checkbox">공개된 공문서 1건을 직접 열어 읽고 요약해 공유하기</label>
 </div>
 </section>
 
 <footer>
 「콩스탕의 경고와 2026년 대한민국」(2026.10.3)<br>
-본 사이트의 사실관계는 <b data-date="today" data-date-format="fulltime">2026년 12월 13일 (일)</b> 기준 언론 보도·공식 발표에 근거하며, 수사·재판 결과에 따라 달라질 수 있습니다.<br>
+본 사이트의 사실관계는 <b data-date="today" data-date-format="fulltime">2026년 11월 9일 (월)</b> 기준 언론 보도·공식 발표에 근거하며, 수사·재판 결과에 따라 달라질 수 있습니다.<br>
 의심은 증거를 요구하고, 맹목적인 믿음을 요구하지 않습니다 — 이 사이트의 경쟁력은 더 뜨겁지 않은 대신, 다음 정권에도 같은 기준으로 남는다는 점입니다.<br>
 법률 정보는 일반 안내이며, 개별 사안은 변호사와 상담하십시오.
 <div style="text-align:center;color:#8a97b5;font-size:13px;padding:0 20px 40px">이 페이지는 <a href="#/" data-page="home">토지와 자유</a> · 대한민국 살리기 캠페인 페이지입니다. 정책은 <a href="#/policy" data-page="policy">정책</a> 페이지에서 확인하세요.</div>
@@ -2944,63 +2567,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* --- SNS 이동 안내 모달 --- */
-  (() => {
-    const modal = document.getElementById('sns-modal');
-    const links = document.querySelectorAll('#sns-links a[data-sns]');
-    if (!modal || !links.length) return;
-
-    const label = document.getElementById('sns-modal-label');
-    const handle = document.getElementById('sns-modal-handle');
-    const go = document.getElementById('sns-go');
-    const copyBtn = document.getElementById('sns-copy');
-    const skip = document.getElementById('sns-skip');
-    const SKIP_KEY = 'tlq_sns_skip_notice';
-    let lastFocus = null;
-
-    const open = (a) => {
-      label.textContent = a.dataset.label;
-      handle.textContent = a.dataset.handle;
-      go.href = a.href;
-      skip.checked = false;
-      lastFocus = a;
-      modal.hidden = false;
-      document.body.classList.add('sns-modal-open');
-      go.focus();
-    };
-    const close = () => {
-      modal.hidden = true;
-      document.body.classList.remove('sns-modal-open');
-      if (lastFocus) lastFocus.focus();
-    };
-
-    links.forEach((a) => {
-      a.addEventListener('click', (e) => {
-        if (localStorage.getItem(SKIP_KEY) === '1') return;
-        e.preventDefault();
-        open(a);
-      });
-    });
-    go.addEventListener('click', () => {
-      if (skip.checked) localStorage.setItem(SKIP_KEY, '1');
-      close();
-    });
-    modal.querySelectorAll('[data-sns-close]').forEach((el) => el.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) close();
-    });
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(handle.textContent);
-        copyBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>복사됨';
-        setTimeout(() => (copyBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>복사'), 1500);
-      } catch (_) {}
-    });
-  })();
-});
+  });
 
 </script><script>
-  if (window.tailwind) tailwind.config = { theme: { extend: {
+  tailwind.config = { theme: { extend: {
     colors: { ink:'#14213D', paper:'#FAFAF7', mist:'#EEF3F1', teal:'#0F766E', tealdark:'#0B5A54', gold:'#C9A227', clay:'#E0553F' },
     fontFamily: { sans:['Pretendard','system-ui','sans-serif'], mono:['Space Grotesk','monospace'] },
   } } };
@@ -3080,7 +2650,7 @@ upd();
 <script>
 (function(){
   var PAGES={home:'page-home',policy:'page-policy',salriki:'page-salriki',admin:'page-admin'};
-  var INITIAL='salriki';
+  var INITIAL='home';
   function show(name,anchor,push){
     name=PAGES[name]?name:'home';
     if(name!=='admin'){ try{ sessionStorage.setItem('lf_prev_page',name); }catch(e){} }
@@ -3116,7 +2686,13 @@ upd();
   window.addEventListener('hashchange',route);
   document.addEventListener('DOMContentLoaded',function(){
     if((location.hash||'').indexOf('#/')===0){route();}
-    else{show(INITIAL,(location.hash||'').replace('#','')||null,false);}
+    else{
+      var _p=location.pathname.split('/').filter(Boolean);
+      var seg=(_p.length?_p[_p.length-1]:'').toLowerCase();
+      var ent={policy:'policy',salriki:'salriki',admin:'admin'}[seg];
+      if(ent){ try{history.replaceState(null,'','#/'+ent);}catch(e){location.hash='#/'+ent;} route(); }
+      else{ show(INITIAL,(location.hash||'').replace('#','')||null,false); }
+    }
   });
 })();
 </script>
@@ -3987,4 +3563,32 @@ body.admin-mode{background:#F5F7FA}
 <!-- ===== 스레드 아카이브 팝업창 ===== -->
 
 <!-- ===== 스레드 아카이브 팝업창(클릭 시 오픈) ===== -->
+<!-- ===== 한은 이전 이슈 미니 팝업 (12.20) ===== -->
+<style>
+#bok-pop{position:fixed;right:18px;bottom:18px;z-index:9998;max-width:330px;background:#0d1526;color:#e6ecff;border:1px solid rgba(60,240,197,.45);border-radius:14px;padding:14px 34px 14px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none;text-align:left}
+#bok-pop.on{display:block}
+#bok-pop .bp-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#04110d;background:#3cf0c5;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+#bok-pop h4{margin:2px 0 6px;font-size:14.5px;line-height:1.45;color:#fff;font-weight:800}
+#bok-pop p{margin:0 0 9px;font-size:12.5px;line-height:1.6;color:#c4cce0}
+#bok-pop .bp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#3cf0c5;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(60,240,197,.4);padding-bottom:1px}
+#bok-pop .bp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#8b949e;font-size:15px;cursor:pointer;line-height:1;padding:2px}
+@media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:14px}}
+</style>
+<div id="bok-pop" role="dialog" aria-label="이슈 트래커 신규 알림">
+<button class="bp-x" id="bok-x" aria-label="닫기" type="button">✕</button>
+<span class="bp-tag">📡 이슈 트래커 · 12.20 NEW</span>
+<h4>한은 본점 지방 이전 — 정부 vs 한은</h4>
+<p>12.23 2차 공공기관 이전 계획 발표를 앞두고 29년 만의 한은 집회(직원 약 1,400명)·노조 파업 찬반 투표 추진. 대통령 "금리 독립성은 보장하되 이전의 예외 근거는 아니다".</p>
+<div class="bp-links"><a href="salriki.html#/salriki#issues">이슈 트래커 ▸</a><a href="central%20bank-inde.html">독립성 브리프 ▸</a></div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('bok-pop'); if(!pop) return;
+  var KEY='bok-pop-dismiss-1220';
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+  setTimeout(function(){ pop.classList.add('on'); },1400);
+  document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+})();
+</script>
+<!-- ===== /한은 이전 이슈 미니 팝업 ===== -->
 </body></html>
