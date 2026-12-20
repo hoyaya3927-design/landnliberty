@@ -4046,6 +4046,7 @@ document.addEventListener('click',function(e){
 #bok-pop .bp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#3cf0c5;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(60,240,197,.4);padding-bottom:1px}
 #bok-pop .bp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#8b949e;font-size:15px;cursor:pointer;line-height:1;padding:2px}
 @media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:112px}}
+@media(min-width:521px) and (max-width:1284px){#bok-pop{bottom:88px}}
 /* 살리기 페이지 전용: 딥링크 착지 카드 강조 */
 #issue-bok{scroll-margin-top:120px}
 @keyframes bokHl{0%{box-shadow:0 0 0 4px rgba(220,38,38,.55)}55%{box-shadow:0 0 0 11px rgba(220,38,38,.16)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
@@ -4062,15 +4063,22 @@ document.addEventListener('click',function(e){
 <script>
 (function(){
   var pop=document.getElementById('bok-pop'); if(!pop) return;
-  var KEY='bok-pop-dismiss-1220-v2';
-  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
-  setTimeout(function(){ pop.classList.add('on'); },1400);
-  document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+  try{ localStorage.removeItem('bok-pop-dismiss-1220-v2'); }catch(e){}
+  var skip=false; try{ skip=sessionStorage.getItem('bok-pop-skip-next')==='1'; sessionStorage.removeItem('bok-pop-skip-next'); }catch(e){}
+  if(!skip) setTimeout(function(){ pop.classList.add('on'); },1400);
+  document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); });
   var go=document.getElementById('bok-go');
   if(go) go.addEventListener('click',function(e){
-    pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){}
-    var want='#'+((go.getAttribute('href')||'').split('#').slice(1).join('#'));
-    if(want.length>2 && (location.hash||'')===want){ e.preventDefault(); if(window.__bokLand) window.__bokLand(); }
+    pop.classList.remove('on');
+    var href=go.getAttribute('href')||'';
+    var want='#'+href.split('#').slice(1).join('#');
+    var sameDoc=false;
+    try{ sameDoc=new URL(href, location.href).pathname===location.pathname; }catch(err){ sameDoc=href.charAt(0)==='#'; }
+    if(sameDoc){
+      if(want.length>2 && (location.hash||'')===want){ e.preventDefault(); if(window.__bokLand) window.__bokLand(); }
+      return;
+    }
+    try{ sessionStorage.setItem('bok-pop-skip-next','1'); }catch(err){}
   });
 })();
 </script>

@@ -3573,6 +3573,7 @@ body.admin-mode{background:#F5F7FA}
 #bok-pop .bp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#3cf0c5;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(60,240,197,.4);padding-bottom:1px}
 #bok-pop .bp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#8b949e;font-size:15px;cursor:pointer;line-height:1;padding:2px}
 @media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:112px}}
+@media(min-width:521px) and (max-width:1284px){#bok-pop{bottom:88px}}
 </style>
 <div id="bok-pop" role="dialog" aria-label="이슈 트래커 신규 알림">
 <button class="bp-x" id="bok-x" aria-label="닫기" type="button">✕</button>
@@ -3584,12 +3585,14 @@ body.admin-mode{background:#F5F7FA}
 <script>
 (function(){
   var pop=document.getElementById('bok-pop'); if(!pop) return;
-  var KEY='bok-pop-dismiss-1220-v2';
-  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+  try{ localStorage.removeItem('bok-pop-dismiss-1220-v2'); }catch(e){}
   setTimeout(function(){ pop.classList.add('on'); },1400);
-  document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+  document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); });
   var go=document.getElementById('bok-go');
-  if(go) go.addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+  if(go) go.addEventListener('click',function(){
+    pop.classList.remove('on');
+    try{ sessionStorage.setItem('bok-pop-skip-next','1'); }catch(e){}
+  });
 })();
 </script>
 <!-- ===== /한은 이전 이슈 미니 팝업 ===== -->
