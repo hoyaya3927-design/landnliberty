@@ -3579,7 +3579,7 @@ body.admin-mode{background:#F5F7FA}
 <span class="bp-tag">📡 이슈 트래커 · 12.20 NEW</span>
 <h4>한은 본점 지방 이전 — 정부 vs 한은</h4>
 <p>12.23 2차 공공기관 이전 계획 발표를 앞두고 29년 만의 한은 집회(직원 약 1,400명)·노조 파업 찬반 투표 추진. 대통령 "금리 독립성은 보장하되 이전의 예외 근거는 아니다".</p>
-<div class="bp-links"><a href="salriki.html#/salriki#issues">이슈 트래커 ▸</a><a href="central%20bank-inde.html">독립성 브리프 ▸</a></div>
+<div class="bp-links"><a id="bok-go" href="salriki.html#/salriki#issue-bok">이슈 트래커 ▸</a><a href="central%20bank-inde.html">독립성 브리프 ▸</a></div>
 </div>
 <script>
 (function(){
@@ -3588,6 +3588,8 @@ body.admin-mode{background:#F5F7FA}
   try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
   setTimeout(function(){ pop.classList.add('on'); },1400);
   document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+  var go=document.getElementById('bok-go');
+  if(go) go.addEventListener('click',function(){ pop.classList.remove('on'); try{ localStorage.setItem(KEY,'1'); }catch(e){} });
 })();
 </script>
 <!-- ===== /한은 이전 이슈 미니 팝업 ===== -->
