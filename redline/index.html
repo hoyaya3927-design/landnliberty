@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="canonical" href="/redline/" />
+  <title>22대 국회 해산 캠페인</title>
+  <!-- Google Fonts: Noto Sans KR & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            oswald: ['"Oswald"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #f2f6fc;
+      --card-bg: #ffffff;
+      --border-soft: #c9daf2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-blue-hover: #1e40af;
+      --accent-red: #dc2626;
+      --accent-red-dark: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .font-oswald {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* 상단 통합 뷰어 바 */
+    #viewer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .viewer-tab {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .viewer-tab.active {
+      background-color: #0b1220;
+      color: #ffffff;
+      border-color: #f87171;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.35), 0 2px 10px rgba(248, 113, 113, 0.28);
+    }
+    .viewer-tab:not(.active) {
+      background-color: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .viewer-tab:not(.active):hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* 페이지 패널 전환 */
+    .page-panel { display: none; }
+    .page-panel.active { display: block; }
+
+    /* Page 1: 22대 국회 해산 캠페인 모드 애니메이션 및 경고선 */
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
+      50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    }
+    .emergency-pulse { animation: pulse-ring 1.8s infinite; }
+
+    .hazard-stripes {
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626,
+        #dc2626 12px,
+        #0f172a 12px,
+        #0f172a 24px
+      );
+    }
+
+    /* Page 2: 취소선 애니메이션 & 300석 그리드 */
+    .strike-anim {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .strike-anim::after {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      top: 52%;
+      height: 0.09em;
+      background-color: #1d4ed8;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: strikeGrow 0.7s 0.35s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+    }
+    @keyframes strikeGrow {
+      to { transform: scaleX(1); }
+    }
+
+    .grid300 {
+      display: grid;
+      grid-template-columns: repeat(30, 1fr);
+      gap: 4px;
+    }
+    @media (max-width: 760px) {
+      .grid300 { grid-template-columns: repeat(20, 1fr); }
+    }
+    .grid300 span {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background-color: #dbeafe;
+      border: 1px solid #93c5fd;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .grid300 span.th {
+      background-color: #2563eb;
+      border-color: #1d4ed8;
+    }
+    .grid300 span:hover {
+      background-color: #1e3a8a;
+      border-color: #0f172a;
+      transform: scale(1.25);
+    }
+
+    /* Page 2: Details 아코디언 */
+    details.p2-faq summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details.p2-faq summary::-webkit-details-marker { display: none; }
+    details.p2-faq summary::after {
+      content: "+";
+      font-family: 'Oswald', sans-serif;
+      color: #1d4ed8;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    details.p2-faq[open] summary::after { content: "−"; }
+
+    /* 공통 토스트 알림 */
+    #global-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #global-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       상단 고정 탭 바
+       ================================================================= -->
+  <div id="viewer-bar" class="w-full px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-2.5">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full lg:w-auto" role="tablist" aria-label="페이지 전환 탭">
+        <button id="tab-btn-1" role="tab" aria-selected="true" onclick="switchTab(1)" class="viewer-tab active px-3 py-1.5 rounded-lg border text-xs font-bold">
+          1. <span class="text-[#f87171] font-black">REDLINE</span> (탄핵 타임라인·22대 국회 해산 캠페인)
+        </button>
+        <button id="tab-btn-2" role="tab" aria-selected="false" onclick="switchTab(2)" class="viewer-tab px-3 py-1.5 rounded-lg border text-xs font-bold">
+          2. DISSOLVE22 (22대 국회 해산 캠페인)
+        </button>
+        <button id="tab-btn-3" role="tab" aria-selected="false" onclick="switchTab(3)" class="viewer-tab px-3 py-1.5 rounded-lg border text-xs font-bold">
+          3. REBALLOT (선관위 해체·당일 수개표)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PAGE 1: REDLINE (index.html) — timeline refreshed 2026-12-25 21:15 KST
+       ================================================================= -->
+  <div id="page-1" class="page-panel active min-h-screen bg-[#f2f6fc] text-[#0f172a] transition-colors duration-500">
+    <!-- 상단 브랜드 헤더 -->
+    <header id="p1-header" class="bg-white/95 backdrop-blur-md border-b border-[#c9daf2] transition-colors duration-500">
+      <!-- 메인 헤더 컨트롤 -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2.5">
+            <div id="p1-brand-icon" class="w-10 h-10 rounded-xl bg-[#dbeafe] border border-[#93c5fd] flex items-center justify-center text-[#1d4ed8] transition-colors duration-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3l8 4v5c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V7l8-4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 12h8"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none">
+                <a href="/redline/" title="22대 국회 해산 캠페인" class="text-[#dc2626] hover:underline">REDLINE</a>
+              </h1>
+              <p class="text-xs text-[#475569] mt-0.5 font-medium">사법부 독립 수호 · 헌법의 마지노선</p>
+            </div>
+          </div>
+
+          <!-- 현재 상태 배지 -->
+          <span id="p1-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#dbeafe] text-[#1e40af] border border-[#93c5fd] transition-all duration-500">
+            <span id="p1-status-dot" class="w-2 h-2 rounded-full bg-[#1d4ed8] animate-pulse"></span>
+            <span id="p1-status-text">평시 모니터링 모드</span>
+          </span>
+        </div>
+
+        <!-- 22대 국회 해산 캠페인 모드 시뮬레이션 토글 버튼 -->
+        <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+          <button id="p1-btn-toggle" onclick="p1_toggleEmergencyMode()" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow-md transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <span id="p1-btn-toggle-text">국회 탄핵안 통과 시뮬레이션 (22대 국회 해산 캠페인 모드 전환)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 긴급 경고 배너 (22대 국회 해산 캠페인 모드 발동 시 활성화) -->
+    <div id="p1-emergency-banner" class="hidden">
+      <div class="h-2.5 w-full hazard-stripes"></div>
+      <div class="bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#991b1b] border-b border-[#ef4444] text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <span class="flex-shrink-0 w-11 h-11 rounded-full bg-white/15 border border-white/50 flex items-center justify-center emergency-pulse">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+            </span>
+            <div>
+              <p class="text-[11px] font-black uppercase tracking-widest text-red-100">EMERGENCY ALERT · REDLINE BREACHED</p>
+              <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">REDLINE 돌파! 22대 국회 해산 캠페인 전면 가동</h2>
+            </div>
+          </div>
+          <a href="#p1-campaign-section" class="flex-shrink-0 px-4 py-2.5 rounded-xl bg-white text-[#b91c1c] font-black text-xs sm:text-sm hover:bg-red-50 transition-colors shadow-lg">
+            서명·피켓 바로가기 ↓
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 1 메인 콘텐츠 -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-10">
+      <!-- SECTION 1: 타임라인 -->
+      <section id="p1-timeline-section" class="order-1 transition-all duration-500">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-[#dbeafe] text-[#1d4ed8] border border-[#93c5fd] mb-2">
+              IMPEACHMENT TIMELINE · REDLINE MONITOR
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
+              조희대 대법원장 탄핵 절차 타임라인
+            </h2>
+            <p class="text-sm text-[#475569] mt-1">
+              타임라인 편집은 운영자 모드에서만 가능합니다. <strong class="text-[#1d4ed8]">4단계(국회 본회의 표결)</strong>가 2026-12-10 가결(찬성 169표)로 통과되어 <strong class="text-[#0f172a]">22대 국회 해산 캠페인이 발동</strong>된 상태입니다.
+            </p>
+            <p class="text-xs text-[#475569] mt-2 inline-flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-[#fee2e2] text-[#b91c1c] border border-[#fca5a5] font-bold">업데이트 기준 2026-12-25 21:15 (KST)</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#eef3fa] text-[#1d4ed8] border border-[#c9daf2] font-bold">헌정사 첫 대법원장 탄핵심판 · 2026헌나1</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#f8fafc] text-[#334155] border border-[#cbd5e1] font-bold">다음 일정 12/28 재판관회의 · 12/29 15:00 첫 변론준비기일</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="p1-operator-badge" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0f172a] text-white text-[11px] font-black tracking-wide" style="display:none">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span> 운영자 모드
+            </span>
+            <button id="p1-add-btn" onclick="p1_openAddModal()" class="hidden items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-sm font-bold text-[#0f172a] shadow-sm transition-colors" style="display:none">
+              <svg class="w-4 h-4 text-[#1d4ed8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+              </svg>
+              새 일정 추가
+            </button>
+            <button id="p1-operator-btn" onclick="p1_operatorToggle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-xs sm:text-sm font-bold text-white shadow-sm transition-colors leading-tight">
+              <span aria-hidden="true">🔒</span>
+              <span class="text-left">운영자<br>모드</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 진행률 요약 바 -->
+        <div class="rounded-2xl bg-white border border-[#c9daf2] p-4 sm:p-5 mb-6 shadow-sm">
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+            <span class="font-bold text-[#0f172a]">전체 탄핵 절차 진행 현황</span>
+            <span id="p1-progress-label" class="font-bold text-[#1d4ed8]">0 / 5 단계 완료</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#e2e8f0] rounded-full overflow-hidden">
+            <div id="p1-progress-bar" class="h-full bg-[#1d4ed8] rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 타임라인 리스트 -->
+        <div id="p1-timeline-list" class="space-y-4"></div>
+
+        <!-- 2026-12-25 기준 재검증 출처 -->
+        <div class="mt-6 rounded-2xl bg-white border border-[#c9daf2] p-4 sm:p-5">
+          <p class="text-xs font-black text-[#0f172a] mb-1">🔎 2026-12-25 21:15 (KST) 기준 재검증 출처</p>
+          <p class="text-[11px] text-[#475569] mb-2">타임라인의 날짜·표수·절차는 아래 공개 보도와 헌재 브리핑을 대조해 갱신했습니다. 주심 재판관 등 일부 정보는 언론 보도 기준이며 헌재 공식 발표가 아닙니다.</p>
+          <ul class="text-xs text-[#334155] space-y-1 list-disc pl-5">
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230935" target="_blank" rel="noopener">법률신문 (2026-12-11) — 12/10 본회의 가결, 찬성 169표·소추 사유 6가지</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.yna.co.kr/view/AKR20261210147051004" target="_blank" rel="noopener">연합뉴스 (2026-12-10) — 헌재 접수 19:30, 사건번호 2026헌나1, 180일 기한 2027-06-08</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.yna.co.kr/view/AKR20261211128900004" target="_blank" rel="noopener">연합뉴스 (2026-12-11) — 전자배당·공관 송달·답변서 요구</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.chosun.com/national/court_law/2026/12/15/JVEKAC7UDJFL5NEM2U5PLKBJNE/" target="_blank" rel="noopener">조선일보 (2026-12-15) — 12/14 재판관회의, 수명재판관·전담팀·주심 보도</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.joongang.co.kr/article/25489619" target="_blank" rel="noopener">중앙일보 (2026-12-21) — 132쪽 답변서, 재판관회의·평의</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.donga.com/news/Society/article/all/20261225/135264877/2" target="_blank" rel="noopener">동아일보 (2026-12-25) — 12/24 기피신청 보류, 국회 증인 32명</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://www.yna.co.kr/view/AKR20261224174200004" target="_blank" rel="noopener">연합뉴스 (2026-12-25) — 12/29 첫 변론준비기일, 수명재판관 진행, 출석 전망</a></li>
+            <li><a class="text-[#1d4ed8] font-bold hover:underline" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8744783" target="_blank" rel="noopener">KBS (2026-12-21) — 헌재 집중 심리, 1/14 변론 연기·해외 출장 취소</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 22대 국회 해산 캠페인 섹션 -->
+      <section id="p1-campaign-section" class="order-2 transition-all duration-500">
+        <div id="p1-campaign-container" class="rounded-3xl border border-[#c9daf2] bg-white p-5 sm:p-8 shadow-lg transition-all duration-500">
+          <!-- 캠페인 헤더 -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-[#c9daf2]">
+            <div>
+              <h2 class="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
+                22대 국회 해산 캠페인
+              </h2>
+              <p class="text-sm sm:text-base text-[#475569] mt-2 max-w-2xl leading-relaxed">
+                대법원장 탄핵은 사법부 독립과 삼권분립을 무너뜨리는 헌법의 레드라인입니다.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- 하단 2단 레이아웃 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+            <!-- 도메인 맞춤형 SNS 공유 허브 -->
+            <div class="lg:col-span-12 flex flex-col gap-5">
+              <div class="rounded-2xl bg-[#f8fafc] border border-[#c9daf2] p-5">
+                <div class="mb-4">
+                  <h3 class="text-lg font-black text-[#0f172a]">도메인 맞춤형 SNS 공유 허브</h3>
+                </div>
+                <div class="space-y-3">
+                  <!-- 공유 1 -->
+                  <div class="p-3.5 rounded-xl bg-white border border-[#c9daf2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] mb-1">1. 카카오톡·SNS 확산용</span>
+                      <p class="text-xs text-[#334155] leading-relaxed">사법부 탄핵은 헌법의 레드라인입니다. 지금 서명과 타임라인을 확인하세요 👉 <a href="/redline/" class="text-[#1d4ed8] font-bold underline">https://landnliberty.kr/redline</a> #Redline #헌법수호 #선넘었어</p>
+                    </div>
+                    <button onclick="p1_copyPresetSns(1)" class="flex-shrink-0 px-3.5 py-2 rounded-lg bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-xs font-bold text-[#1d4ed8] transition-colors">
+                      원클릭 복사
+                    </button>
+                  </div>
+
+                  <!-- 공유 2 -->
+                  <div class="p-3.5 rounded-xl bg-white border border-[#c9daf2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#dbeafe] text-[#1e40af] mb-1">2. 공식 성명·중도층 설득용</span>
+                      <p class="text-xs text-[#334155] leading-relaxed">삼권분립과 사법부 독립을 지키는 마지막 선. 22대 국회 해산 캠페인 (<a href="/redline/" class="text-[#1d4ed8] font-bold underline">https://landnliberty.kr/redline</a>)에서 실시간 탄핵 타임라인을 확인하세요.</p>
+                    </div>
+                    <button onclick="p1_copyPresetSns(2)" class="flex-shrink-0 px-3.5 py-2 rounded-lg bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-xs font-bold text-[#1d4ed8] transition-colors">
+                      원클릭 복사
+                    </button>
+                  </div>
+
+                  <!-- 공유 3 -->
+                  <div class="p-3.5 rounded-xl bg-white border border-[#fecaca] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#fee2e2] text-[#b91c1c] mb-1">3. 22대 국회 해산 확산용</span>
+                      <p class="text-xs text-[#334155] leading-relaxed">국회 탄핵안 통과, 선 넘었습니다! 22대 국회 해산 캠페인에 동참하세요. 링크: <a href="/redline/" class="text-[#1d4ed8] font-bold underline">https://landnliberty.kr/redline</a></p>
+                    </div>
+                    <button onclick="p1_copyPresetSns(3)" class="flex-shrink-0 px-3.5 py-2 rounded-lg bg-[#dc2626] hover:bg-[#b91c1c] text-xs font-bold text-white transition-colors">
+                      원클릭 복사
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 맞춤형 온라인 피켓 / 포스터 생성기 -->
+          <div class="mt-6 rounded-2xl bg-[#f8fafc] border border-[#c9daf2] p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-[#0f172a]">맞춤형 온라인 피켓 / 포스터 생성기</h3>
+                <p class="text-xs text-[#475569]">3가지 프리셋 테마 선택 후 문구를 수정하여 고해상도 PNG 이미지로 바로 다운로드할 수 있습니다.</p>
+              </div>
+              <button onclick="p1_downloadPicketPng()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs sm:text-sm font-black shadow-md transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                PNG 이미지 다운로드
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- 좌측 컨트롤 -->
+              <div class="lg:col-span-5 space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#0f172a] mb-2">1. 프리셋 테마 선택</label>
+                  <div class="grid grid-cols-1 gap-2">
+                    <button type="button" id="p1-preset-field" onclick="p1_applyPicketPreset('field')" class="p-3 rounded-xl text-left border-2 border-[#dc2626] bg-[#fef2f2] text-[#0f172a] transition-all">
+                      <p class="text-xs font-black text-[#b91c1c]">[현장 피켓형] 강렬한 레드/블랙</p>
+                      <p class="text-[11px] text-[#475569] mt-0.5">"선 넘었다! 국회 해산" · 22대 국회 해산 캠페인</p>
+                    </button>
+                    <button type="button" id="p1-preset-constitution" onclick="p1_applyPicketPreset('constitution')" class="p-3 rounded-xl text-left border border-[#c9daf2] bg-white text-[#0f172a] hover:border-[#1d4ed8] transition-all">
+                      <p class="text-xs font-black text-[#1e3a8a]">[헌법 수호형] 묵직한 네이비/골드</p>
+                      <p class="text-[11px] text-[#475569] mt-0.5">"사법부 독립 수호 · 헌법의 마지노선" · 22대 국회 해산 캠페인</p>
+                    </button>
+                    <button type="button" id="p1-preset-alert" onclick="p1_applyPicketPreset('alert')" class="p-3 rounded-xl text-left border border-[#c9daf2] bg-white text-[#0f172a] hover:border-[#dc2626] transition-all">
+                      <p class="text-xs font-black text-[#9f1239]">[캠페인 경보형] 블랙/크림슨 경고선</p>
+                      <p class="text-[11px] text-[#475569] mt-0.5">"REDLINE 돌파! 22대 국회 해산" · 22대 국회 해산 캠페인</p>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#0f172a] mb-1">2. 메인 문구 수정</label>
+                  <input type="text" id="p1-picket-main" value="선 넘었다! 국회 해산" oninput="p1_drawPicketCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#0f172a] mb-1">3. 서브 문구 수정</label>
+                  <input type="text" id="p1-picket-sub" value="사법부 탄핵은 헌법 파괴 · 22대 국회 해산 동참" oninput="p1_drawPicketCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]" />
+                </div>
+              </div>
+
+              <!-- 우측 실시간 캔버스 미리보기 -->
+              <div class="lg:col-span-7">
+                <div class="rounded-2xl overflow-hidden border border-[#c9daf2] bg-[#0f172a] shadow-xl">
+                  <canvas id="p1-picket-canvas" width="1200" height="675" class="w-full h-auto block"></canvas>
+                </div>
+                <p class="text-[11px] text-[#475569] mt-2 text-right">해상도: 1200 × 675px (SNS·모바일 피켓 최적화 16:9 비율)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page 1 푸터 -->
+    <footer class="border-t border-[#c9daf2] bg-white py-8 mt-8 text-center text-xs text-[#475569] px-4">
+      <div class="flex flex-wrap gap-4 justify-center mb-3">
+        <a href="javascript:void(0)" onclick="switchTab(2)" class="text-[#1d4ed8] hover:underline font-bold">→ 22대 국회 해산 캠페인 (DISSOLVE22)</a>
+        <a href="javascript:void(0)" onclick="switchTab(3)" class="text-[#1d4ed8] hover:underline font-bold">→ 선관위 해체·당일 수개표 캠페인 (REBALLOT)</a>
+      </div>
+      <p class="font-bold mb-1"><a href="/redline/" class="text-[#dc2626] hover:underline">REDLINE</a> <span class="text-[#475569]">· 22대 국회 해산 캠페인</span></p>
+      <p>타임라인 수정 내역은 운영자 모드에서만 브라우저(localStorage)에 저장됩니다.</p>
+    </footer>
+
+    <!-- Page 1 타임라인 편집/추가 모달 -->
+    <!-- 운영자 모드 비밀번호 모달 -->
+    <div id="p1-operator-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#0f172a]/60 backdrop-blur-sm p-4">
+      <div class="w-full max-w-sm rounded-2xl bg-white border border-[#c9daf2] p-6 shadow-2xl">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-bold text-[#0f172a]">🔒 운영자 모드</h3>
+          <button onclick="p1_closeOperatorModal()" class="text-[#475569] hover:text-[#0f172a] p-1" aria-label="닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <p class="text-xs text-[#475569] mb-4 leading-relaxed">운영자 비밀번호를 입력하면 일정·상태·메모 편집과 새 일정 추가가 열립니다. 인증은 이 탭(세션)에만 유지됩니다.</p>
+        <form onsubmit="p1_operatorSubmit(event)" class="space-y-3">
+          <input type="password" id="p1-operator-pw" autocomplete="current-password" placeholder="운영자 비밀번호" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-[#c9daf2] text-sm text-[#0f172a] placeholder-[#94a3b8] focus:outline-none focus:border-[#1d4ed8]" />
+          <p id="p1-operator-err" class="hidden text-xs font-bold text-[#b91c1c]">비밀번호가 일치하지 않습니다.</p>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="p1_closeOperatorModal()" class="px-4 py-2 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] text-sm font-bold text-[#0f172a]">취소</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-sm font-bold text-white">잠금 해제</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="p1-timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0f172a]/60 backdrop-blur-sm p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-[#c9daf2] p-6 shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="p1-modal-title" class="text-lg font-bold text-[#0f172a]">타임라인 단계 편집</h3>
+          <button onclick="p1_closeModal()" class="text-[#475569] hover:text-[#0f172a] p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <form id="p1-modal-form" onsubmit="p1_saveTimelineItem(event)" class="space-y-4">
+          <input type="hidden" id="p1-edit-id" />
+          <div>
+            <label class="block text-xs font-bold text-[#0f172a] mb-1">단계 제목</label>
+            <input type="text" id="p1-edit-title" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#0f172a] mb-1">일자</label>
+              <input type="date" id="p1-edit-date" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#0f172a] mb-1">진행 상태</label>
+              <select id="p1-edit-status" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]">
+                <option value="pending">예정</option>
+                <option value="in_progress">진행중</option>
+                <option value="completed">통과(완료)</option>
+                <option value="rejected">부결</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0f172a] mb-1">상세 메모</label>
+            <textarea id="p1-edit-memo" rows="3" placeholder="관련 동향이나 메모를 입력하세요..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-[#c9daf2] text-sm text-[#0f172a] focus:outline-none focus:border-[#1d4ed8] resize-none"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" onclick="p1_closeModal()" class="px-4 py-2 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] text-sm font-bold text-[#0f172a]">취소</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-sm font-bold text-white">저장하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PAGE 2: DISSOLVE22 (index (1).html)
+       ================================================================= -->
+  <div id="page-2" class="page-panel min-h-screen bg-[#f2f6fc] text-[#0f172a]">
+    <!-- 헤더 -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 font-oswald font-bold text-lg text-[#0f172a]">
+          <span class="w-7 h-7 rounded-md bg-[#0f172a] flex items-center justify-center">
+            <i class="block w-3.5 h-1 bg-[#3b82f6]"></i>
+          </span>
+          DISSOLVE22
+        </div>
+        <nav class="flex flex-wrap gap-2" aria-label="편대 도메인">
+          <a href="javascript:void(0)" onclick="switchTab(1)" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#dc2626] bg-[#eef3fa] hover:bg-[#dc2626] hover:text-white transition-colors">
+            REDLINE
+          </a>
+          <a href="javascript:void(0)" onclick="switchTab(3)" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#1d4ed8] bg-[#eef3fa] hover:bg-[#1d4ed8] hover:text-white transition-colors">
+            REBALLOT
+          </a>
+          <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#475569] bg-white hover:border-[#1d4ed8] hover:text-[#1d4ed8] transition-colors">
+            토지와 자유 ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="py-16 sm:py-20 border-b border-[#c9daf2] bg-gradient-to-b from-[#eef3fa] to-[#f2f6fc]">
+      <div class="max-w-5xl mx-auto px-5">
+        <p class="font-oswald text-xs font-bold text-[#1d4ed8] mb-4">Citizen Initiative · 22nd National Assembly · Est. 2026.12</p>
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-[#0f172a] leading-tight">
+          <span class="strike-anim">22대 국회</span>,<br />해산이다.
+        </h1>
+        <p class="text-[#475569] max-w-xl mt-5 text-base sm:text-lg leading-relaxed">
+          우리가 뽑았고, 우리가 끝낸다. "해산? 그게 법적으로 가능해?" — <strong class="text-[#0f172a]">가능해. 단, 지름길은 없어.</strong>
+          현행 헌법에는 국회 해산 문이 아직 없기에, 이 페이지는 <strong class="text-[#0f172a]">문부터 다시 여는 4개 관문</strong>을 정직하게 안내합니다. 헛소리 대신 절차, 구호 대신 청원.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="#p2-share" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm sm:text-base shadow-md transition-colors">
+            공유로 관문 돌파하기
+          </a>
+          <a href="#p2-rails" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-white hover:bg-[#eef3fa] text-[#1d4ed8] border border-[#c9daf2] font-bold text-sm sm:text-base transition-colors">
+            해산 로드맵 4관문 보기
+          </a>
+        </div>
+
+        <!-- D-day -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 mt-10 border border-[#c9daf2] rounded-2xl overflow-hidden bg-white max-w-2xl shadow-sm" role="status" aria-label="22대 국회 임기 만료까지 남은 시간">
+          <div class="p-4 text-center border-r border-b sm:border-b-0 border-[#c9daf2]">
+            <div class="font-oswald font-bold text-2xl sm:text-3xl text-[#1d4ed8]" id="p2-dd-days">—</div>
+            <div class="text-xs text-[#475569] mt-1">남은 일수</div>
+          </div>
+          <div class="p-4 text-center sm:border-r border-b sm:border-b-0 border-[#c9daf2]">
+            <div class="font-oswald font-bold text-2xl sm:text-3xl text-[#0f172a]" id="p2-dd-hours">—</div>
+            <div class="text-xs text-[#475569] mt-1">시간</div>
+          </div>
+          <div class="p-4 text-center border-r border-[#c9daf2]">
+            <div class="font-oswald font-bold text-2xl sm:text-3xl text-[#0f172a]" id="p2-dd-mins">—</div>
+            <div class="text-xs text-[#475569] mt-1">분</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="font-oswald font-bold text-xl sm:text-2xl text-[#0f172a] pt-1">2028.5.29</div>
+            <div class="text-xs text-[#475569] mt-1">22대 국회 임기 만료</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 300 SEATS -->
+    <section class="py-16 border-b border-[#c9daf2] bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a]">의석 300, 해산의 첫 문턱은 200.</h2>
+          <span class="font-oswald text-xs text-[#475569]">Art. 64 ③ — Expulsion needs 2/3</span>
+        </div>
+        <p class="text-[#475569] max-w-2xl text-sm sm:text-base">
+          헌법 제64조 제3항 — 의원 제명은 국회재적의원 <strong class="text-[#0f172a]">3분의 2 이상(200석)</strong>의 찬성이 필요합니다. 아래 점 하나가 한 명의 의원입니다. 선명한 파란색 200칸이 열리는 순간, 국회 스스로 문을 닫을 책임을 질 수 있습니다.
+        </p>
+        <div class="grid300 my-7" id="p2-grid300" aria-hidden="true"></div>
+        <div class="flex flex-wrap gap-5 text-xs sm:text-sm text-[#475569]">
+          <span class="inline-flex items-center gap-2">
+            <i class="inline-block w-3 h-3 rounded-sm bg-[#2563eb] border border-[#1d4ed8]"></i>제명 소요 문턱 200석
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i class="inline-block w-3 h-3 rounded-sm bg-[#dbeafe] border border-[#93c5fd]"></i>나머지 100석
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 RAILS -->
+    <section id="p2-rails" class="py-16 border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a]">해산으로 가는 4개 관문</h2>
+          <span class="font-oswald text-xs text-[#475569]">The Honest Roadmap</span>
+        </div>
+
+        <!-- 정직한 지도 안내 (오타 수정: 첫 침판 -> 첫 나침반) -->
+        <div class="flex gap-3.5 bg-[#eef3fa] border border-[#93c5fd] rounded-2xl p-5 mb-10">
+          <div class="text-xl flex-shrink-0">⚖️</div>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            <strong class="text-[#0f172a]">정직한 지도 먼저:</strong> 현행 대한민국 헌법(제10호)에는 <strong class="text-[#0f172a]">국회를 해산할 수 있는 규정이 없습니다.</strong> 헌법 제111~113조는 헌법재판소에 관한 조문이지 국회 해산이 아닙니다. 그러니 "내일 해산"은 없고, 아래 4개 관문을 차례로 넘는 게 유일한 합법 루트입니다. 이 페이지는 그 첫 나침반입니다.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- 관문 01 -->
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#dbeafe] border border-[#93c5fd] text-[#1d4ed8] font-oswald font-bold text-lg flex items-center justify-center">01</div>
+            <div class="flex-1 bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+              <div class="mb-3 -mx-5 -mt-5 px-5 py-2.5 rounded-t-2xl bg-[#16a34a] text-white font-black text-sm tracking-wide">준비중</div>
+              <h3 class="text-lg font-bold text-[#0f172a]">
+                국민동의청원 — 오늘 5분 투자
+              </h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                국회 국민동의청원 시스템에 <strong class="text-[#0f172a]">"국회 해산 제도 도입" 논의 촉구</strong> 청원을 올리고 동의를 모읍니다. 동의 <strong class="text-[#0f172a]">5만 명</strong>이 넘으면 소관 위원회 심사로 회부됩니다. 법적 강제력은 없지만, 5만 개의 서명은 뉴스가 됩니다. 뉴스가 되면 관문 2가 열립니다.
+              </p>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                <strong class="text-[#0f172a]">청원의 첫 요구안</strong>은 <a href="https://landnliberty.kr/assembly-reset.html" target="_blank" rel="noopener" class="text-[#1d4ed8] underline">landnliberty.kr 「2028 국회 리셋」 5대 실행 원칙</a>의 순서를 그대로 따릅니다 — <strong class="text-[#0f172a]">선관위법 개정</strong>(중앙·시도·시군구 선관위 해체 후 재구성) → <strong class="text-[#0f172a]">공직선거법 개정</strong>(사전투표 전면 폐지, 투표소 당일개표·100% 수개표). 해산 논의보다 먼저, 심판대를 바로 세우는 법부터 통과시키는 것이 첫 단추입니다.
+              </p>
+              <div class="mt-3 border-l-4 border-[#1d4ed8] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                바로가기: 국회 국민동의청원 petitions.assembly.go.kr
+                <span class="block text-[#64748b] mt-0.5">운영 시간·게시 기준은 국회 공지를 따릅니다</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 관문 02 -->
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#dbeafe] border border-[#93c5fd] text-[#1d4ed8] font-oswald font-bold text-lg flex items-center justify-center">02</div>
+            <div class="flex-1 bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-lg font-bold text-[#0f172a]">
+                의원 제명 · 당선무효 — 감시와 집단행동
+                <span class="inline-block text-[11px] font-bold text-[#1d4ed8] bg-[#dbeafe] px-2.5 py-0.5 rounded-full ml-2">상시 감시</span>
+              </h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                재적의원 3분의 2 찬성이라는 <strong class="text-[#0f172a]">헌법 제64조 ③</strong>의 제명 문턱, 그리고 선거소송에 따른 <strong class="text-[#0f172a]">당선무효</strong> 가능성을 국민의 시선으로 상시 감시합니다. 개별 의원 비방이 아니라, <strong class="text-[#0f172a]">표를 판 기준(의안·표결·발언 기록)</strong>을 공개적으로 검증하는 채널을 만듭니다.
+              </p>
+              <div class="mt-3 border-l-4 border-[#1d4ed8] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                헌법 제64조 ③ — "의원을 제명하려면 국회재적의원 3분의 2 이상의 찬성이 있어야 한다."
+                <span class="block text-[#64748b] mt-0.5">대한민국헌법 제10호</span>
+              </div>
+              <p class="text-sm text-[#475569] mt-3 leading-relaxed">
+                여기에 두 가지 개혁안을 얹습니다. ① <strong class="text-[#0f172a]">불체포특권 배제</strong> — 뇌물·공금횡령 등 중대 부패 범죄에는 국회의원의 불체포특권(헌법 제44조 ①)을 적용하지 않습니다. ② <strong class="text-[#0f172a]">백지신탁 위반 시 의원직 상실</strong> — 재임 중 고가 부동산·주식의 백지신탁 의무를 위반하거나 가족을 보좌진으로 채용하면 의원직을 잃도록 법제화합니다. 현행 공직자윤리법은 3천만 원 초과 주식의 매각·백지신탁을 의무로 두고, 위반 시 1년 이하 징역 또는 1천만 원 이하 벌금에 그칩니다. 여기에 <strong class="text-[#0f172a]">의원직 상실</strong>이라는 정치적 책임을 더하자는 것입니다.
+              </p>
+              <div class="mt-3 border-l-4 border-[#1d4ed8] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                헌법 제44조 ① — "국회의원은 현행범인인 경우를 제외하고는 회기 중 국회의 동의없이 체포 또는 구금되지 아니한다."
+                <span class="block text-[#64748b] mt-0.5">대한민국헌법 제10호 · 공직자윤리법 제14조의4(3천만 원 초과 주식의 매각·백지신탁 의무, 위반 시 1년 이하 징역 또는 1천만 원 이하 벌금)</span>
+              </div>
+              <div class="mt-2 border-l-4 border-[#93c5fd] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                캠페인 원문 — "[불체포특권 배제 및 이해충돌 의원직 상실] 뇌물·공금횡령 등 중대 부패 범죄에 대해 국회의원의 불체포특권 적용을 배제하고, 재임 중 고가 부동산·주식의 백지신탁 의무를 위반하거나 가족을 보좌진으로 채용할 경우 의원직을 상실하도록 하는 법제화에 동의하십니까?"
+                <span class="block text-[#64748b] mt-0.5">출처: landnliberty.kr 「2028 국회 리셋」 제1영역 문항 2 · <a href="https://landnliberty.kr/assembly-reset.html" target="_blank" rel="noopener" class="text-[#1d4ed8] underline">assembly-reset.html</a></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 관문 03 -->
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#dbeafe] border border-[#93c5fd] text-[#1d4ed8] font-oswald font-bold text-lg flex items-center justify-center">03</div>
+            <div class="flex-1 bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-lg font-bold text-[#0f172a]">
+                개헌 — 국민소환제 · 해산 국민투표 제도화
+                <span class="inline-block text-[11px] font-bold text-[#475569] bg-[#e2e8f0] px-2.5 py-0.5 rounded-full ml-2">23대 국회 과제</span>
+              </h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                <strong class="text-[#0f172a]">개헌이 먼저가 아닙니다.</strong> landnliberty.kr의 「2028 국회 리셋」 노선대로, 개헌은 <strong class="text-[#0f172a]">2028년 23대 국회 구성 후 개헌특위</strong>의 의제로 넘깁니다. 그때 다룰 두 트랙은 ① <strong class="text-[#0f172a]">국회의원 국민소환제</strong> — 현행 주민소환제에서 빠져 있는 국회의원을, 선거구 유권자 15% 이상 서명 시 임기 중 파면 투표(남용방지 요건 포함)로 묶는 제도 — 와 ② <strong class="text-[#0f172a]">해산 국민투표 제도</strong>(국회의원 총원 3분의 2 이상 의결 시 해산 국민투표에 부침)입니다. 관문 01·02로 여론을 만들고, 관문 04의 총선으로 23대 국회를 열어야 이 문이 열립니다.
+              </p>
+              <div class="mt-3 border-l-4 border-[#1d4ed8] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                헌법 제128조~제130조 — 재적의원 과반수(또는 대통령) 발의 → 20일 이상 공고 → 공고일부터 60일 이내 국회 재적의원 3분의 2 이상 의결 → 30일 이내 국민투표(선거권자 과반수 투표·투표자 과반수 찬성)
+                <span class="block text-[#64748b] mt-0.5">대한민국헌법 제10호 · 절차 순서는 중앙선거관리위원회 안내 기준</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 관문 04 -->
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#dbeafe] border border-[#93c5fd] text-[#1d4ed8] font-oswald font-bold text-lg flex items-center justify-center">04</div>
+            <div class="flex-1 bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-lg font-bold text-[#0f172a]">
+                2028년 총선 — 궁극의 해산 투표
+                <span class="inline-block text-[11px] font-bold text-[#1d4ed8] bg-[#dbeafe] px-2.5 py-0.5 rounded-full ml-2">2028.04.12</span>
+              </h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                해산이 개헌보다 늦어지면, 선거가 해산을 대신합니다. 2028년 4월 총선은 22대 국회 전체를 한 번에 심판하는 <strong class="text-[#0f172a]">사실상의 해산 투표</strong>입니다. 관문 1~3에서 모은 기록·자료·서명을 그대로 표에 옮기는 것. 국회를 해산시키는 가장 확실한 투표소는 투표소입니다.
+              </p>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed">
+                그리고 그 전에 — <strong class="text-[#0f172a]">총선 6개월 전(2028.04.12 기준 2027년 10월)부터 22대 현역 전원이 국민검증에 응해야 합니다.</strong> <a href="https://landnliberty.kr/assembly-reset.html" target="_blank" rel="noopener" class="text-[#1d4ed8] underline">landnliberty.kr 「실질적 국회 해산」</a> 5대 실행 원칙의 셋째 항목으로, 22대 현직 모든 국회의원이 검증에 응하도록 압박하는 트랙입니다. 검증 없이 통과하는 후보는 없습니다.
+              </p>
+              <div class="mt-3 border-l-4 border-[#1d4ed8] bg-[#f8fafc] rounded-r-xl px-4 py-2.5 text-xs text-[#0f172a]">
+                5대 실행 원칙 — ①선관위법 개정 ②공직선거법 개정(사전투표 폐지·당일 수개표) ③22대 현역 전원 국민검증 ④23대 국회 개헌특위 ⑤대통령 재신임
+                <span class="block text-[#64748b] mt-0.5">출처: landnliberty.kr · 「개헌이 먼저가 아니다. 2028 국회 리셋!」</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section id="p2-share" class="py-14 border-b border-[#c9daf2] bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 class="text-2xl font-black text-[#0f172a]">공유가 곧 관문 돌파다</h2>
+          <span class="font-oswald text-xs text-[#475569]">Share = Breakthrough</span>
+        </div>
+        <p class="text-sm text-[#475569]">관문 01의 첫 5만 명은 SNS에서 옵니다. 아래 버튼으로 10초 만에 전단지를 뿌리세요.</p>
+
+        <div class="mt-5 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-oswald text-xs font-bold text-[#1d4ed8] tracking-widest">SHARE TEXT · 실제로 나가는 공유 내용</span>
+            <button onclick="p2_copyShareText()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-xs transition-colors">문구 복사</button>
+          </div>
+          <p id="p2-share-text" class="text-sm sm:text-base font-bold text-[#0f172a] leading-relaxed">DISSOLVE22 | 22대 국회 해산 캠페인 — 해산, 가능해. 방법부터 정직하게.</p>
+          <p id="p2-share-url" class="text-sm font-mono text-[#1d4ed8] mt-1 break-all"><a href="/redline/" class="text-[#1d4ed8] font-bold underline">https://landnliberty.kr/redline</a></p>
+          <p class="text-xs text-[#64748b] mt-2">𝕏 · 스레드 = 위 문구 + 링크가 그대로 나갑니다 · 페이스북 · 링크 복사 = 링크만 전달됩니다.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 mt-5">
+          <button onclick="p2_shareX()" class="px-4 py-2.5 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">𝕏에 공유</button>
+          <button onclick="p2_shareThreads()" class="px-4 py-2.5 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">스레드 공유</button>
+          <button onclick="p2_shareFB()" class="px-4 py-2.5 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">페이스북 공유</button>
+          <button onclick="p2_copyLink()" class="px-4 py-2.5 rounded-xl bg-[#eef3fa] hover:bg-[#dbeafe] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">링크 복사</button>
+          <a href="https://petitions.assembly.go.kr" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm transition-colors">국회 청원 바로가기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECEDENT -->
+    <section class="py-16 border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center mb-8">
+          <div class="font-oswald text-xs font-bold text-[#1d4ed8] tracking-widest">PRECEDENT · 기수 3</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">
+            선례는 이미 있습니다 —<br />"국회해산 국민투표" 청원, 세 번 올라왔다
+          </h2>
+          <p class="text-sm text-[#475569] max-w-2xl mx-auto mt-2">
+            이 캠페인의 요구는 처음이 아닙니다. 국회 국민동의청원 게시판에도, 그 전신인 청와대 국민청원에도 이미 올라왔고, 보도로 확인된 것만 세 기수입니다.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">2022.04 · 청와대 국민청원</div>
+            <h3 class="text-base font-bold text-[#0f172a] mt-2 mb-2">"국회해산을 국민투표에 붙여줄 것을 청원한다"</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">게시 2일 만에 동의 <strong class="text-[#0f172a]">66,026명</strong> 돌파 (4.30 기준). 국민동의청원 제도 도입 전 시대의 선례.</p>
+            <a href="https://www.kwnews.co.kr/page/view/2022042900000000012?site_preference=normal" target="_blank" rel="noopener" class="inline-block mt-3 text-xs font-bold text-[#1d4ed8] hover:underline">보도 기사 ↗</a>
+          </div>
+          <div class="bg-white border-2 border-[#3b82f6] rounded-2xl p-5 shadow-md">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">2024.07.18 · 국회 국민동의청원</div>
+            <h3 class="text-base font-bold text-[#0f172a] mt-2 mb-2">'대한민국 국회해산 국민투표' 청원</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">등록 후 <strong class="text-[#0f172a]">1시간 만에</strong> 심사요건(30일 내 찬성 100명) 달성. 해산 사유로 ▲입법권 남발 ▲탄핵권 남발 ▲방탄 무장을 명시.</p>
+            <a href="https://www.ccnnews.co.kr/news/articleView.html?idxno=341490" target="_blank" rel="noopener" class="inline-block mt-3 text-xs font-bold text-[#1d4ed8] hover:underline">보도 기사 ↗</a>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-2xl p-5 shadow-sm">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">2024.07.28 · 국회 국민동의청원</div>
+            <h3 class="text-base font-bold text-[#0f172a] mt-2 mb-2">'국회해산 국민투표 법제화' 청원</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">등록 4일 만 동의 <strong class="text-[#0f172a]">6,548명</strong> (8.1 기준). 21대 국회 법안 처리율 <strong class="text-[#0f172a]">36.1% (역대 최저)</strong>를 근거로 제시.</p>
+            <a href="http://www.yesanilbo.kr/bbs/board.php?bo_table=news&wr_id=2931" target="_blank" rel="noopener" class="inline-block mt-3 text-xs font-bold text-[#1d4ed8] hover:underline">보도 기사 ↗</a>
+          </div>
+        </div>
+        <div class="bg-[#eef3fa] border border-[#c9daf2] rounded-2xl p-5 mt-5 text-sm text-[#334155] leading-relaxed">
+          <strong class="text-[#1d4ed8]">아이러니 한 줄:</strong> 국민동의청원 5만 명 동의 시 청원을 심사하는 주체는 <strong class="text-[#0f172a]">국회 본인</strong>입니다. "국회를 해산해 달라"는 청원의 심사자가 국회라는 이 구조가 바로 관문 01(심사 주체 재구성)의 논거입니다. <span class="text-xs text-[#64748b]">※ 위 청원들은 현재 종료되었을 가능성이 있습니다. 링크는 청원 원문이 아닌 언론 보도 기사이며, 현재 진행 중인 동일 주제 청원 존재 여부는 확인 불가합니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTED CAMPAIGN BANNER -->
+    <section class="py-14 border-b border-[#c9daf2] bg-white text-center">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">CONNECTED CAMPAIGN</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">
+          해산만으론 부족하다 —<br />투표함부터 고쳐라
+        </h2>
+        <p class="text-sm sm:text-base text-[#475569] mt-3 leading-relaxed">
+          이 로드맵의 관문 02·03이 실제로 작동하려면, 심판을 내리는 <strong class="text-[#0f172a]">투표함</strong>이 공정해야 합니다. 자매 페이지 <strong class="text-[#0f172a]">REBALLOT</strong>에서 선관위 해체·재구성 · 사전투표 폐지 · 대만식 당일투표 · 100% 수개표 로드맵을 확인하세요.
+        </p>
+        <button onclick="switchTab(3)" class="mt-6 px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm sm:text-base shadow-md transition-colors">
+          선관위 해체·재구성 · 당일 수개표 캠페인 →
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <h2 class="text-2xl font-black text-[#0f172a]">자주 묻는 질문</h2>
+          <span class="font-oswald text-xs text-[#475569]">FAQ</span>
+        </div>
+        <div class="space-y-3">
+          <details class="p2-faq bg-white border border-[#c9daf2] rounded-xl overflow-hidden">
+            <summary class="px-5 py-4 font-bold text-sm sm:text-base text-[#0f172a] flex justify-between items-center">국회 해산, 진짜로 가능한 거예요?</summary>
+            <div class="px-5 pb-4 text-sm text-[#475569] leading-relaxed">현행 헌법에는 국회 해산 규정이 <strong class="text-[#0f172a]">없습니다</strong> — 이게 이 캠페인의 출발점입니다. 그래서 목표는 두 겹입니다. ① 해산 국민투표 제도를 넣는 개헌(관문 03), ② 그 전에 청원·감시·제명·총선심판으로 압박을 계속하는 것(관문 01·02·04). "가능해?"라는 질문에 정직한 답은 "개헌을 넘으면 가능해"입니다.</div>
+          </details>
+          <details class="p2-faq bg-white border border-[#c9daf2] rounded-xl overflow-hidden">
+            <summary class="px-5 py-4 font-bold text-sm sm:text-base text-[#0f172a] flex justify-between items-center">헌법 제112조가 국회 해산 아닌가요?</summary>
+            <div class="px-5 pb-4 text-sm text-[#475569] leading-relaxed">아닙니다. 현행 헌법 제112조는 <strong class="text-[#0f172a]">헌법재판소 재판관의 임기·정치활동 금지</strong>에 관한 조문입니다(제111~113조 전체가 헌법재판소 규정). 국회 해산 국민투표 문구가 헌법 조문처럼 돌아다니면, 그건 옛 헌정사에서 온 혼동이거나 가짜 인용입니다. 출처 확인, 습관처럼.</div>
+          </details>
+          <details class="p2-faq bg-white border border-[#c9daf2] rounded-xl overflow-hidden">
+            <summary class="px-5 py-4 font-bold text-sm sm:text-base text-[#0f172a] flex justify-between items-center">이 페이지 공유는 법적 효력이 있나요?</summary>
+            <div class="px-5 pb-4 text-sm text-[#475569] leading-relaxed">이 페이지의 공유 자체에는 법적 효력이 없습니다. 대신 <strong class="text-[#0f172a]">국회 국민동의청원(5만 동의 시 위원회 회부)</strong>으로 여론을 모으는 확성기가 됩니다. 진짜 효력은 관문 01의 공식 청원 동의와, 궁극적으로는 투표소에서 나옵니다.</div>
+          </details>
+          <details class="p2-faq bg-white border border-[#c9daf2] rounded-xl overflow-hidden">
+            <summary class="px-5 py-4 font-bold text-sm sm:text-base text-[#0f172a] flex justify-between items-center">특정 정당 탓 하는 거죠?</summary>
+            <div class="px-5 pb-4 text-sm text-[#475569] leading-relaxed">아니요. 이 페이지는 개인·정당 비방이 아니라 <strong class="text-[#0f172a]">제도의 문제</strong>를 다룹니다 — "의원 300명을 국민이 조기에 끝낼 수 있는 문이 헌법에 없다"는 것. 어떤 당이 다수든, 국민이 기한 내 심판할 수 있는 장치가 없는 구조 자체가 관심사입니다.</div>
+          </details>
+          <details class="p2-faq bg-white border border-[#c9daf2] rounded-xl overflow-hidden">
+            <summary class="px-5 py-4 font-bold text-sm sm:text-base text-[#0f172a] flex justify-between items-center">내가 오늘 할 수 있는 건 뭔가요?</summary>
+            <div class="px-5 pb-4 text-sm text-[#475569] leading-relaxed">2가지면 충분합니다. ① <strong class="text-[#0f172a]">국회 국민동의청원</strong>에서 해산 제도 도입 촉구 청원 동의(5분), ② 이 페이지 공유. 2028년 총선까지 이 리듬을 유지하는 것 — 그게 전부이고, 그게 전략입니다.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2 푸터 -->
+    <footer class="border-t border-[#c9daf2] bg-white py-10 text-xs text-[#475569]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald font-bold text-sm text-[#0f172a] mb-2">DISSOLVE22 — 22대 국회 해산 캠페인</div>
+        <p class="max-w-3xl leading-relaxed">본 페이지는 시민 자발적 참여를 위한 비영리 캠페인 페이지이며, 특정 정당·후보에 대한 선거운동이나 허위사실 유포를 지지하지 않습니다. 인용 조문은 대한민국헌법 제10호(1988. 2. 25. 시행) 기준이며, 집회·청원 관련 일정은 공지 전까지 전부 '미정'입니다.</p>
+        <p class="mt-2 font-bold"><a href="/redline/" class="text-[#dc2626] hover:underline">REDLINE</a> <span class="text-[#1d4ed8]">· 22대 국회 해산 캠페인</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================================================================
+       PAGE 3: REBALLOT (index (2).html)
+       ================================================================= -->
+  <div id="page-3" class="page-panel min-h-screen bg-[#f2f6fc] text-[#0f172a]">
+    <!-- 헤더 -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="font-oswald text-xl font-bold tracking-widest text-[#0f172a]">
+          RE<b class="text-[#1d4ed8]">BALLOT</b>
+        </div>
+        <nav class="flex flex-wrap gap-2" aria-label="연결 캠페인">
+          <a href="javascript:void(0)" onclick="switchTab(1)" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#dc2626] bg-[#eef3fa] hover:bg-[#dc2626] hover:text-white transition-colors">
+            REDLINE
+          </a>
+          <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#475569] bg-white hover:border-[#1d4ed8] hover:text-[#1d4ed8] transition-colors">
+            토지와 자유 ↗
+          </a>
+          <a href="javascript:void(0)" onclick="switchTab(2)" class="font-oswald text-[11px] font-bold px-3 py-1 rounded-full border border-[#c9daf2] text-[#1d4ed8] bg-[#eef3fa] hover:bg-[#1d4ed8] hover:text-white transition-colors">
+            해산캠페인 ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="py-16 sm:py-20 border-b border-[#c9daf2] bg-gradient-to-b from-[#eef3fa] to-[#f2f6fc]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8] tracking-widest">BALLOT INTEGRITY CAMPAIGN · 선거신뢰 복구 3종 세트</div>
+        <h1 class="text-3xl sm:text-5xl font-black text-[#0f172a] leading-tight mt-3 mb-4">
+          투표는 하루 하고,<br /><span class="text-[#1d4ed8]">개표는 그 자리에서.</span>
+        </h1>
+        <p class="text-[#475569] max-w-2xl text-base leading-relaxed">
+          국회 해산이든 국회 리셋이든, 결국 모든 판정은 <strong class="text-[#0f172a]">투표함</strong>에서 나옵니다. 그런데 그 투표함이 신뢰받지 못하면, 관문 몇 개를 넘어도 승부가 안 납니다. 이 페이지는 <strong class="text-[#0f172a]">법 개정 2장</strong> — 「선관위법」과 「공직선거법」 — 로 <strong class="text-[#0f172a]">선관위 해체·재구성, 사전투표 폐지, 대만식 당일투표, 100% 수개표</strong>를 전면 도입하는 선거개혁 캠페인입니다.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="#p3-pillars" class="px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm shadow-md transition-colors">3대 개혁 보기</a>
+          <button onclick="switchTab(2)" class="px-6 py-3 rounded-xl bg-white hover:bg-[#eef3fa] text-[#1d4ed8] border border-[#c9daf2] font-bold text-sm transition-colors">국회 해산 추진 페이지 →</button>
+        </div>
+
+        <!-- 5-cell stats grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-10">
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-4 text-center shadow-sm">
+            <div class="font-oswald text-3xl font-bold text-[#1d4ed8]" id="p3-dd-days">—</div>
+            <div class="text-[11px] text-[#475569] mt-1">22대 국회 임기 만료까지</div>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-4 text-center shadow-sm">
+            <div class="font-oswald text-3xl font-bold text-[#0f172a]" id="p3-dd-hours">—</div>
+            <div class="text-[11px] text-[#475569] mt-1">시간</div>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-4 text-center shadow-sm">
+            <div class="font-oswald text-3xl font-bold text-[#0f172a]" id="p3-dd-mins">—</div>
+            <div class="text-[11px] text-[#475569] mt-1">분</div>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-4 text-center shadow-sm">
+            <div class="font-oswald text-3xl font-bold text-[#0f172a]">2</div>
+            <div class="text-[11px] text-[#475569] mt-1">필요한 법 개정</div>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-4 text-center shadow-sm col-span-2 sm:col-span-1">
+            <div class="font-oswald text-3xl font-bold text-[#1d4ed8]">100%</div>
+            <div class="text-[11px] text-[#475569] mt-1">투표소 당일 수개표 목표</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE REFORMS -->
+    <section id="p3-pillars" class="py-16 border-b border-[#c9daf2] bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">THREE REFORMS · 세 가지 전면 개혁</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">개헌 기다리지 않는다 — 법 개정으로 먼저 간다</h2>
+        <p class="text-sm sm:text-base text-[#475569] max-w-3xl mt-2">
+          아래 세 가지는 헌법 개정 없이도 <strong class="text-[#0f172a]">법률 개정</strong>으로 추진 가능한 영역입니다(중앙선관위의 완전한 폐지·재편은 개헌 관문 — 아래 FAQ 참조). "개헌이 먼저가 아니다" — 선거를 먼저 고친 뒤 국회를 갈아끼웁니다.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <div class="bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-6 hover:border-[#1d4ed8] transition-colors">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">REFORM 01</div>
+            <h3 class="text-lg font-black text-[#0f172a] mt-2 mb-2">선관위 해체·재구성</h3>
+            <p class="text-sm text-[#475569]">「선거관리위원회법」 개정으로 기득권화된 폐쇄 구조를 해체하고, 외부 통제가 작동하는 기구로 다시 세웁니다.</p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[#334155]">
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span><strong class="text-[#0f172a]">중앙·시도·시군구 선관위</strong>의 폐쇄적 사무처·채용·자체감사 체계 해체·재구성</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span><strong class="text-[#0f172a]">대법관·법관 겸직 금지</strong> — 판사가 선거기구를 겸직하는 구조 종식</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span><strong class="text-[#0f172a]">외부감사 의무화</strong> — 헌재 2023헌라5 결정으로 드러난 감사원 직무감찰 사각지대 해소</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>예산·회계·인사·직무 전반의 <strong class="text-[#0f172a]">외부 상시 감사</strong> 법제화</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-6 hover:border-[#1d4ed8] transition-colors">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">REFORM 02</div>
+            <h3 class="text-lg font-black text-[#0f172a] mt-2 mb-2">사전투표 전면 폐지</h3>
+            <p class="text-sm text-[#475569]">「공직선거법」 개정으로 사전투표를 전면 폐지하고, 투표를 <strong class="text-[#0f172a]">선거일 하루</strong>로 모읍니다.</p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[#334155]">
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>사전투표·선거운동 단절 논란과 <strong class="text-[#0f172a]">이중 투표용지 관리 리스크</strong>를 원천 제거</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>모든 유권자가 <strong class="text-[#0f172a]">같은 날, 같은 규칙</strong>으로 투표하는 단일화</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>사전투표함 보관·수송 구간에서 발생하던 <strong class="text-[#0f172a]">검증 불가 구간 소멸</strong></li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>부재자·거소·재외투표 등 필수 보완 제도는 개정안에서 <strong class="text-[#0f172a]">별도 설계</strong>해 병행</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-6 hover:border-[#1d4ed8] transition-colors">
+            <div class="font-oswald text-xs font-bold text-[#1d4ed8]">REFORM 03</div>
+            <h3 class="text-lg font-black text-[#0f172a] mt-2 mb-2">
+              당일투표 · 100% 수개표
+              <span class="inline-block text-[10px] font-bold text-[#1d4ed8] bg-[#dbeafe] px-2 py-0.5 rounded-full ml-1 align-middle">대만식</span>
+            </h3>
+            <p class="text-sm text-[#475569]">투표소 폐관과 동시에 그 자리에서 개표를 시작하고, <strong class="text-[#0f172a]">사람 손으로 한 표씩</strong> 세어 관계자 앞에서 합산합니다.</p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[#334155]">
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>투표소별 <strong class="text-[#0f172a]">즉시 당일개표</strong> — 투표함이 밤을 넘어 보관되지 않는다</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span><strong class="text-[#0f172a]">100% 수개표 의무화</strong> — 관계인이 보는 앞에서 표를 펴서 읽는다</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span><strong class="text-[#0f172a]">투표용지 유권자 수 110% 이상 의무 인쇄</strong> — 잔여 용지 대조로 총수 검증</li>
+              <li><span class="text-[#1d4ed8] font-bold mr-1">▸</span>투표소별 집계표를 그 자리에서 공개·합산해 <strong class="text-[#0f172a]">전국 합계가 투표소 단위에서 재현</strong>되도록</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAIWAN MODEL TABLE -->
+    <section id="p3-taiwan" class="py-16 border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">TAIWAN MODEL · 대만식 당일투표</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">대만은 투표 당일에 투표하고, 당일에 센다</h2>
+        <p class="text-sm sm:text-base text-[#475569] max-w-3xl mt-2 leading-relaxed">
+          대만은 선거일 하루에 투표를 마치고, 폐관 즉시 각 투표소에서 개표를 시작해 당일 밤에 결과를 확정합니다. 투표함이 별도 장소로 옮겨져 보관되는 구간이 없고, 개표는 기계에 맡기지 않고 사람 손으로 관계자가 지켜보는 가운데 이뤄집니다.
+        </p>
+
+        <div class="overflow-x-auto mt-7 border border-[#c9daf2] rounded-2xl shadow-sm bg-white">
+          <table class="w-full min-w-[640px] border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#1d4ed8] text-white text-left">
+                <th class="px-4 py-3.5 font-bold">구분</th>
+                <th class="px-4 py-3.5 font-bold">현행 (사전투표 + 기계 합산)</th>
+                <th class="px-4 py-3.5 font-bold">개혁안 (대만식 당일투표 + 수개표)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#c9daf2]">
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">투표 시점</th>
+                <td class="px-4 py-3.5 text-[#475569]">사전투표 2일 + 선거일 하루</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">선거일 단 하루로 통일</td>
+              </tr>
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">투표용지</th>
+                <td class="px-4 py-3.5 text-[#475569]">복식투표 2종 (지역구 · 비례대표)</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">투표소별 관리 단순화 · 잔여 용지 110% 대조</td>
+              </tr>
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">개표 시작</th>
+                <td class="px-4 py-3.5 text-[#475569]">투표 종료 후, 사전투표함 개표부터 순차 진행</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">투표소 폐관 즉시 그 자리에서 시작</td>
+              </tr>
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">집계 방식</th>
+                <td class="px-4 py-3.5 text-[#475569]">개표기기 투입 · 자동 합산</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">관계인 입회 하 100% 수개표 · 투표소별 집계표 공개</td>
+              </tr>
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">검증 구간</th>
+                <td class="px-4 py-3.5 text-[#475569]">사전투표함 보관·수송 구간 존재</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">보관·수송 구간 원천 소멸</td>
+              </tr>
+              <tr>
+                <th class="px-4 py-3.5 text-left font-bold bg-[#f8fafc] text-[#0f172a]">결과 확정</th>
+                <td class="px-4 py-3.5 text-[#475569]">사전 개표 후 소관별 합산</td>
+                <td class="px-4 py-3.5 font-bold text-[#1d4ed8]">당일 밤, 투표소 단위 합산으로 전국 확정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-[#64748b] mt-3 leading-relaxed">
+          ※ 비교표는 제도 개혁 방향을 소개하는 교육용 개요입니다. 선관위 해체·재구성·외부감사·당일 수개표 로드맵은 <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="text-[#1d4ed8] underline">landnliberty.kr '실질적 국회 해산' 페이지의 5단계 실행 순서</a>를 참고해 구성했습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5-STEP ROADMAP -->
+    <section id="p3-roadmap" class="py-16 border-b border-[#c9daf2] bg-white">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">ROADMAP · 5단계 실행 순서</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">선관위 개혁 → 당일 수개표 → 국회 리셋</h2>
+        <p class="text-sm sm:text-base text-[#475569] mt-2">2028년 제23대 총선은 이 개혁의 첫 시험대입니다. 순서를 바꾸면 안 됩니다 — 공정한 투표함 없이 뽑힌 국회로 개헌을 논의할 수는 없습니다.</p>
+
+        <div class="space-y-3.5 mt-8">
+          <div class="flex flex-col sm:flex-row gap-4 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+            <div class="font-oswald text-2xl font-bold text-[#1d4ed8] min-w-[36px]">01</div>
+            <div>
+              <h4 class="font-bold text-base text-[#0f172a]">선관위 해체·재구성 — 「선관위법」 개정 먼저</h4>
+              <p class="text-sm text-[#475569] mt-1">개헌 논의로 시간을 끌지 않고, 법률 개정으로 중앙·시도·시군구 선관위의 폐쇄 체계를 해체하고 외부 감사·다원적 통제가 작동하도록 재구성합니다.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+            <div class="font-oswald text-2xl font-bold text-[#1d4ed8] min-w-[36px]">02</div>
+            <div>
+              <h4 class="font-bold text-base text-[#0f172a]">사전투표 폐지 + 당일 수개표 — 「공직선거법」 개정</h4>
+              <p class="text-sm text-[#475569] mt-1">2028년 제23대 총선 전에 사전투표를 전면 폐지하고, 모든 투표소에서 즉각 당일개표·100% 수개표를 시행합니다.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+            <div class="font-oswald text-2xl font-bold text-[#1d4ed8] min-w-[36px]">03</div>
+            <div>
+              <h4 class="font-bold text-base text-[#0f172a]">22대 현직 전원 국민 검증 — 총선 6개월 전부터</h4>
+              <p class="text-sm text-[#475569] mt-1">2027년 10월(총선 6개월 전)부터 22대 현직 의원 전원을 대상으로 공개 검증을 실시해, 유권자 심판에 의한 실질적 국회 해산(de facto DNA)을 관철합니다.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+            <div class="font-oswald text-2xl font-bold text-[#1d4ed8] min-w-[36px]">04</div>
+            <div>
+              <h4 class="font-bold text-base text-[#0f172a]">23대 국회 개헌특위 — 국민 숙의와 함께</h4>
+              <p class="text-sm text-[#475569] mt-1">공정한 수개표 총선으로 구성된 새 국회에서 개헌특별위원회를 설치하고, 권력구조·3대 특권 해체 개헌을 국민 숙의로 논의합니다.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 bg-[#f8fafc] border border-[#c9daf2] rounded-2xl p-5">
+            <div class="font-oswald text-2xl font-bold text-[#1d4ed8] min-w-[36px]">05</div>
+            <div>
+              <h4 class="font-bold text-base text-[#0f172a]">대통령 국민 재신임</h4>
+              <p class="text-sm text-[#475569] mt-1">23대 국회 구성 직후 잔여 임기 수행 여부를 국민 전체에게 묻고, 불신임 시에는 책임지는 절차를 밟을 것을 요구합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTED CAMPAIGN -->
+    <section id="p3-connect" class="py-16 border-b border-[#c9daf2]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">CONNECTED CAMPAIGN · 두 페이지는 하나의 로드맵</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f172a] mt-2">해산 캠페인과 만나는 지점</h2>
+        <p class="text-sm sm:text-base text-[#475569] mt-2">
+          이 페이지의 선거개혁은 <a href="javascript:void(0)" onclick="switchTab(2)" class="text-[#1d4ed8] font-bold hover:underline">DISSOLVE22 — 22대 국회 해산 캠페인</a>의 4관문 로드맵과 맞물려 작동합니다.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
+          <div class="bg-white border border-[#c9daf2] border-l-4 border-l-[#1d4ed8] rounded-xl p-4 shadow-sm">
+            <div class="font-oswald text-[11px] font-bold text-[#1d4ed8]">GATE 01 ↔ REFORM 01</div>
+            <h4 class="font-bold text-sm text-[#0f172a] mt-1.5">국민동의청원 ↔ 선관위 개혁 여론</h4>
+            <p class="text-xs text-[#475569] mt-1.5">해산 관문 01의 청원 여론이 선관위법·공직선거법 개정 압박으로 이어집니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] border-l-4 border-l-[#1d4ed8] rounded-xl p-4 shadow-sm">
+            <div class="font-oswald text-[11px] font-bold text-[#1d4ed8]">GATE 02 ↔ REFORM 01</div>
+            <h4 class="font-bold text-sm text-[#0f172a] mt-1.5">의원 제명·감시 ↔ 선관위 외부감사</h4>
+            <p class="text-xs text-[#475569] mt-1.5">의원 감시와 같은 원리가 선거기관 감시에도 적용됩니다 — 외부감사 의무화.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] border-l-4 border-l-[#1d4ed8] rounded-xl p-4 shadow-sm">
+            <div class="font-oswald text-[11px] font-bold text-[#1d4ed8]">GATE 03 ↔ FAQ</div>
+            <h4 class="font-bold text-sm text-[#0f172a] mt-1.5">개헌 ↔ 중앙선관위 헌법 조정</h4>
+            <p class="text-xs text-[#475569] mt-1.5">중앙선관위 체제의 근본적 재편이 개헌 영역이라면, 그 개헌은 해산 관문 03(23대 국회 과제)과 같은 트랙입니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] border-l-4 border-l-[#1d4ed8] rounded-xl p-4 shadow-sm">
+            <div class="font-oswald text-[11px] font-bold text-[#1d4ed8]">GATE 04 ↔ REFORM 02·03</div>
+            <h4 class="font-bold text-sm text-[#0f172a] mt-1.5">2028 총선 심판 ↔ 당일 수개표 총선</h4>
+            <p class="text-xs text-[#475569] mt-1.5">사실상의 해산 투표인 2028년 총선이 공정해야 심판이 성립합니다 — 그래서 이 개혁이 먼저입니다.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-7">
+          <button onclick="switchTab(2)" class="px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm shadow-md transition-colors">국회 해산 캠페인으로 이동 →</button>
+          <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-white hover:bg-[#eef3fa] text-[#1d4ed8] border border-[#c9daf2] font-bold text-sm transition-colors">토지와 자유 원본 로드맵 보기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & HONESTY NOTE -->
+    <section id="p3-faq" class="py-16">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-xs font-bold text-[#1d4ed8]">FAQ · 반론에 정면으로 답한다</div>
+        <h2 class="text-2xl font-black text-[#0f172a] mt-2 mb-6">자주 묻는 질문</h2>
+
+        <div class="space-y-3.5">
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-5 shadow-sm">
+            <div class="font-bold text-sm sm:text-base text-[#0f172a]">선관위는 헌법기관이라 법 개정으로 못 건드리는 거 아닌가요?</div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">정확히 나눠야 합니다. 헌법 제114조는 중앙선관위의 설치를 헌법에 두면서, <strong class="text-[#0f172a]">선관위의 조직·직무범위 등은 법률로 정한다</strong>고 규정합니다. 따라서 사무처·채용·자체감사 체계의 재구성과 외부감사 의무화는 <strong class="text-[#0f172a]">선관위법 개정으로 가능한 영역</strong>입니다. 반면 중앙선관위 체제 자체의 폐지·전면 재편은 개헌이 필요합니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-5 shadow-sm">
+            <div class="font-bold text-sm sm:text-base text-[#0f172a]">사전투표를 폐지하면 그날 못 가는 사람은 어떻게 하죠?</div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">공직선거법 개정안에서 <strong class="text-[#0f172a]">부재자·거소·재외투표 등 필수 경로를 별도로 설계</strong>하는 것이 전제입니다. 이 캠페인이 폐지하려는 것은 "2일간 열리고 다른 방식으로 관리되는 사전투표 제도"이지, 투표 접근성 그 자체가 아닙니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-5 shadow-sm">
+            <div class="font-bold text-sm sm:text-base text-[#0f172a]">수개표는 느리고 실수가 많지 않나요?</div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">느립니다. 대신 <strong class="text-[#0f172a]">모든 과정이 사람의 눈으로 검증 가능</strong>합니다. 유·무효 판정 기준을 법률에 정밀하게 명시하고, 개표 인력 훈련을 표준화하고, 투표소별 집계표를 그 자리에서 공개해 전국 합계를 투표소 단위에서 재현할 수 있게 하는 것입니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-5 shadow-sm">
+            <div class="font-bold text-sm sm:text-base text-[#0f172a]">이걸 하는 게 특정 선거 결과를 뒤집는 건가요?</div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">아닙니다. "우리는 특정 결과를 강요하지 않는다. 우리는 <strong class="text-[#0f172a]">검증 가능한 선거</strong>를 요구한다." 개혁이 먼저 적용되는 선거는 2028년 제23대 총선이며, 그 결과가 무엇이든 공정한 절차의 산물이라면 받아들이는 것이 이 캠페인의 원칙입니다.</p>
+          </div>
+          <div class="bg-white border border-[#c9daf2] rounded-xl p-5 shadow-sm">
+            <div class="font-bold text-sm sm:text-base text-[#0f172a]">근거는 어디서 봤죠? 근거 없는 주장 아니에요?</div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">로드맵 구조와 항목 구성은 <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="text-[#1d4ed8] font-bold hover:underline">landnliberty.kr</a>의 '실질적 국회 해산' 페이지 5단계 실행 순서와 10대 통합 공개 정책 질의서(문항 4~7)를 참고했습니다.</p>
+          </div>
+        </div>
+
+        <div class="mt-7 border border-dashed border-[#1d4ed8] bg-[#eef3fa] rounded-2xl p-5">
+          <h4 class="text-sm font-bold text-[#1d4ed8] mb-1.5">⚠️ 정직 노트</h4>
+          <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">이 페이지는 선거 제도 개혁을 제안하는 시민 캠페인 페이지이며, 특정 선거에 대한 조작 혐의를 단정하거나 주장하지 않습니다. 모든 법적 주장(헌법 제114조 구조, 개정 가능 영역 구분)은 개혁 논의의 출발점으로 제시된 것이고, 실제 입법 추진 시 관련 법률·판례의 원문을 반드시 직접 확인하십시오.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 mt-6">
+          <button onclick="p3_shareX()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">X에 공유</button>
+          <button onclick="p3_shareThreads()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">스레드 공유</button>
+          <button onclick="p3_shareFB()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">페이스북 공유</button>
+          <button onclick="p3_shareKakao()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">카카오톡 공유</button>
+          <button onclick="p3_copyLink()" class="px-4 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm transition-colors">링크 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3 푸터 -->
+    <footer class="border-t border-[#c9daf2] bg-white py-10 text-xs text-[#475569]">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="font-oswald text-base font-bold text-[#0f172a]">RE<b class="text-[#1d4ed8]">BALLOT</b>.KR</div>
+        <p class="mt-2">투표는 하루 하고, 개표는 그 자리에서. — 선거신뢰 복구 캠페인</p>
+        <div class="flex flex-wrap gap-4 mt-3 font-bold text-[#1d4ed8]">
+          <a href="javascript:void(0)" onclick="switchTab(1)" class="hover:underline text-[#dc2626]">REDLINE</a>
+          <a href="https://www.landnliberty.kr" target="_blank" rel="noopener" class="hover:underline">토지와 자유 (landnliberty.kr) ↗</a>
+          <a href="javascript:void(0)" onclick="switchTab(2)" class="hover:underline">22대 국회 해산 캠페인</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 공통 토스트 및 숨김 복사 버퍼 -->
+  <div id="global-toast" role="status" aria-live="polite">알림</div>
+  <textarea id="hidden-copy-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =================================================================
+    // 공통 유틸리티 (탭 전환, 토스트, 복사, XSS 방어)
+    // =================================================================
+    function switchTab(tabNum) {
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById('page-' + n);
+        const btn = document.getElementById('tab-btn-' + n);
+        if (n === tabNum) {
+          panel.classList.add('active');
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          panel.classList.remove('active');
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabNum === 1) {
+        setTimeout(p1_drawPicketCanvas, 50);
+      }
+    }
+
+    let globalToastTimer = null;
+    function showGlobalToast(msg) {
+      const el = document.getElementById('global-toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (globalToastTimer) clearTimeout(globalToastTimer);
+      globalToastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showGlobalToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const buf = document.getElementById('hidden-copy-buffer');
+      buf.value = text;
+      buf.select();
+      buf.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showGlobalToast(successMsg);
+      } catch (e) {
+        showGlobalToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRelativeTime(ts) {
+      const diff = Date.now() - ts;
+      if (diff < 0) return '방금 전';
+      const min = Math.floor(diff / 60000);
+      if (min < 1) return '방금 전';
+      if (min < 60) return min + '분 전';
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return hr + '시간 전';
+      const day = Math.floor(hr / 24);
+      if (day < 7) return day + '일 전';
+      const d = new Date(ts);
+      return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+    }
+
+    // =================================================================
+    // PAGE 1: REDLINE 로직
+    // =================================================================
+    const P1_STORAGE_TIMELINE = 'redline_impeachment_timeline_v4';
+    const P1_STORAGE_SIGNATURES = 'redline_campaign_signatures_v4';
+    const P1_BASE_SIG_COUNT = 0;
+
+    const p1_defaultTimeline = [
+      {"id": "step-1", "stepLabel": "1단계", "title": "탄핵소추안 발의·국회 제출", "description": "여야 공동추진단(더불어민주당·조국혁신당·진보당·기본소득당·사회민주당)이 260여 쪽 탄핵소추안을 국회 의안과에 제출. 소추 사유 6가지 명시", "date": "2026-12-09", "status": "completed", "memo": "사유: ①12·3 비상계엄 당시 사법권 수호 조치 부작위 ②이재명 대통령 공직선거법 사건의 이례적 절차 운영 ③대법관 제청 장기 불행사·재제청 거부 ④내란 사건 재판 절차상 하자 ⑤국회 출석·증언 요구 반복 불응 ⑥위법한 대법관 격려금·업무추진비 집행 의혹", "isCritical": false},
+      {"id": "step-2", "stepLabel": "2단계", "title": "국회 본회의 보고 — 법사위 회부 없이 직상정", "description": "12월 9일 본회의에 보고됐고, 법제사법위원회 회부 의결 없이 곧바로 본회의 표결로 이어짐", "date": "2026-12-09", "status": "completed", "memo": "1985년 유태흥 대법원장 이후 41년 만에 대법원장 탄핵소추안이 본회의 표결에 부쳐짐(가결은 헌정사 최초)", "isCritical": false},
+      {"id": "step-3", "stepLabel": "3단계", "title": "소추위원단 구성", "description": "소추위원장에 서영교 국회 법제사법위원장(더불어민주당) 선임, 국회 측 대리인단 구성", "date": "2026-12-10", "status": "completed", "memo": "서영교 소추위원은 12월 29일 첫 변론준비기일에도 직접 참석할 예정", "isCritical": false},
+      {"id": "step-4", "stepLabel": "4단계 · 핵심 트리거", "title": "국회 본회의 표결 — 가결 (찬성 169표)", "description": "재석 180명 중 찬성 169 · 반대 4 · 기권 3 · 무효 4로 가결. 국민의힘은 표결에 불참, 개혁신당은 반대. 헌정사 첫 대법원장 탄핵소추 가결 → REDLINE 돌파", "date": "2026-12-10", "status": "completed", "memo": "이 단계가 통과(완료)로 바뀌면서 22대 국회 해산 캠페인 모드가 자동 발동된 상태입니다. 상태를 되돌리면 평시 모니터링 모드로 복귀합니다.", "isCritical": true},
+      {"id": "step-5", "stepLabel": "5단계", "title": "헌법재판소 접수 · 대법원장 직무정지", "description": "12월 10일 19:30 국회가 탄핵소추의결서 정본을 헌재에 제출, 사건번호 2026헌나1(사건명 대법원장 탄핵) 부여. 접수 즉시 대법원장 직무정지", "date": "2026-12-10", "status": "completed", "memo": "헌법재판소법상 심리기간 180일 → 2027년 6월 8일 24시까지(훈시규정이라 강제성 없음)", "isCritical": false},
+      {"id": "step-6", "stepLabel": "6단계", "title": "주심 배당 · 탄핵청구서 송달", "description": "무작위 전자배당으로 주심 재판관 지정(헌재는 주심 비공개가 원칙). 오전 10:56 대법원장 공관에 접수통지서·탄핵청구서를 송달하고 답변서 제출 요구", "date": "2026-12-11", "status": "completed", "memo": "조선일보 보도 기준 주심은 정계선 재판관으로 알려짐. 헌재는 주심을 공식 공개하지 않음", "isCritical": false},
+      {"id": "step-7", "stepLabel": "7단계", "title": "첫 재판관회의 — 변론준비절차 회부", "description": "재판관 9명 전원이 참석한 회의(15시, 약 2시간)에서 변론준비절차 회부, 수명재판관 정형식·정계선 지정, 헌법연구관 10여 명 전담 연구팀 구성, 매주 월요일 재판관회의·평의 진행 결정", "date": "2026-12-14", "status": "completed", "memo": "첫 변론준비기일을 12월 29일 15시로 지정(의결서 접수 19일 만으로 박근혜·윤석열 사건보다 6일 늦음). 조 대법원장은 이종석·이은애 전 재판관 등 4인 대리인단을 선임", "isCritical": false},
+      {"id": "step-8", "stepLabel": "8단계", "title": "조희대 측 132쪽 답변서 제출 — \"위헌 소추, 각하하라\"", "description": "21일 13시 답변서 제출. \"재판 불복과 직무정지를 위한 소추권 남용\"이라며 본안 심리 전 각하를 요구. 같은 날 15:00~16:30 헌재 재판관회의·평의가 답변서를 검토", "date": "2026-12-21", "status": "completed", "memo": "핵심 논리: 전원합의체 회부·기일 지정·심리 성숙도 판단은 재판 그 자체이므로 소추 대상이 되면 사법권 독립 침해. 임기 내 종국결정이 어려우면 직무정지 효력정지 가처분을 내겠다는 입장", "isCritical": false},
+      {"id": "step-9", "stepLabel": "9단계", "title": "국회 측 입증계획 제출 — 증인 32명 신청", "description": "22일 입증계획서 제출. 전현직 대법관 6명과 판사 26명 등 총 32명을 증인으로 신청(비상계엄 당시 법원행정처장이던 천대엽 대법원장 권한대행 포함)", "date": "2026-12-22", "status": "completed", "memo": "국회 \"판사도 직접 경험한 사실은 필요한 범위 내 증언 의무\" vs 조 측 \"증인신문·자료제출 요구는 재판 독립 침해\"", "isCritical": false},
+      {"id": "step-10", "stepLabel": "10단계", "title": "조희대 측 재판관 기피신청 \"보류\"", "description": "24일 대리인단이 \"신속한 판단을 받기 위한 결정\"이라며 재판관 기피신청을 보류하겠다고 발표. 헌재가 28일 재판관회의에서 회피 사유를 심사할 것으로 기대", "date": "2026-12-24", "status": "completed", "memo": "기피 대상으로는 김상환 헌재소장(대법관 격려금 지급 당시 법원행정처장)·오영준 재판관(대법관 재제청 갈등 당사자의 배우자)이 거론됐음. 직무정지 효력정지 가처분은 \"적극적 입장\", 필요시 즉시 신청 예고", "isCritical": false},
+      {"id": "step-11", "stepLabel": "11단계 · 현재", "title": "현재 국면 — 첫 변론준비기일 D-4", "description": "양측이 상대방 답변서·입증계획에 대한 의견을 12월 28일까지 제출. 헌재는 집중 심리를 위해 2027년 1월 14일 재판소원 변론기일을 연기하고 재판관 해외 출장(독일 헌법재판소 창립 75주년 국제회의)도 취소", "date": "2026-12-25", "status": "in_progress", "memo": "조 대법원장의 변론준비기일 출석 가능성은 \"작다\"(대리인단). 정식 변론 출석 여부는 미정. 재판관 기피신청이 실제 접수되면 민사소송법 준용으로 심판 절차가 정지될 수 있음", "isCritical": false},
+      {"id": "step-12", "stepLabel": "12단계", "title": "재판관회의 (예정)", "description": "28일 15시 재판관회의 — 양측 입증계획·증거목록을 종합 논의. 재판관 기피·회피 문제와 본안 전 조기 각하 여부도 거론 가능", "date": "2026-12-28", "status": "pending", "memo": "본안 심리 이후에도 각하 결정이 가능해 당일 결론이 날지는 미지수", "isCritical": false},
+      {"id": "step-13", "stepLabel": "13단계", "title": "첫 변론준비기일 (예정)", "description": "29일 15시 헌재 소심판정. 수명재판관 정형식·정계선 재판관이 진행하고 서영교 소추위원과 양측 대리인단이 참석 예정", "date": "2026-12-29", "status": "pending", "memo": "탄핵심판 당사자에게 출석 의무는 없어 조 대법원장은 불출석할 전망. 이날부터 매주 월요일 재판관회의·평의", "isCritical": false},
+      {"id": "step-14", "stepLabel": "14단계", "title": "조희대 대법원장 정년 퇴임", "description": "헌재와 법조계가 임기 만료 전 선고 여부를 최대 변수로 보는 시점", "date": "2027-06-05", "status": "pending", "memo": "임기 만료까지 종국결정이 나지 않으면 임성근 전 부장판사 사례처럼 각하 가능성. 대법원장 공백 최소화가 과제", "isCritical": false},
+      {"id": "step-15", "stepLabel": "15단계", "title": "헌법재판소법상 180일 심리기한", "description": "접수일(2026-12-10)부터 180일이 되는 날 24시까지 결정해야 하는 기한", "date": "2027-06-08", "status": "pending", "memo": "훈시규정이라 강제성은 없지만, 퇴임(6월 5일)보다 사흘 늦어 실질 기한은 그보다 앞당겨질 전망", "isCritical": false}
+    ];
+
+    const p1_defaultSignatures = [];
+
+    const p1_snsPresets = {
+      1: '사법부 탄핵은 헌법의 레드라인입니다. 지금 서명과 타임라인을 확인하세요 👉 https://www.landnliberty.kr/redline/ #Redline #헌법수호 #선넘었어',
+      2: '삼권분립과 사법부 독립을 지키는 마지막 선. 22대 국회 해산 캠페인 (https://www.landnliberty.kr/redline/)에서 실시간 탄핵 타임라인을 확인하세요.',
+      3: '국회 탄핵안 통과, 선 넘었습니다! 22대 국회 해산 캠페인에 동참하세요. 링크: https://www.landnliberty.kr/redline/'
+    };
+
+    let p1_timeline = [];
+    let p1_signatures = [];
+    let p1_isEmergency = false;
+    let p1_picketPreset = 'field';
+
+    function p1_loadState() {
+      try {
+        const savedT = localStorage.getItem(P1_STORAGE_TIMELINE);
+        p1_timeline = savedT ? JSON.parse(savedT) : JSON.parse(JSON.stringify(p1_defaultTimeline));
+        const savedS = localStorage.getItem(P1_STORAGE_SIGNATURES);
+        p1_signatures = savedS ? JSON.parse(savedS) : JSON.parse(JSON.stringify(p1_defaultSignatures));
+        const step4 = p1_timeline.find(i => i.id === 'step-4');
+        p1_isEmergency = step4 ? step4.status === 'completed' : false;
+      } catch (e) {
+        p1_timeline = JSON.parse(JSON.stringify(p1_defaultTimeline));
+        p1_signatures = JSON.parse(JSON.stringify(p1_defaultSignatures));
+        p1_isEmergency = false;
+      }
+    }
+
+    function p1_saveState() {
+      try {
+        localStorage.setItem(P1_STORAGE_TIMELINE, JSON.stringify(p1_timeline));
+        localStorage.setItem(P1_STORAGE_SIGNATURES, JSON.stringify(p1_signatures));
+      } catch (e) {}
+    }
+
+    // ===== 운영자 모드 (타임라인 편집 잠금) =====
+    const P1_OPERATOR_HASH = 'aafbc470';
+    const P1_OPERATOR_KEY = 'redline_operator_mode_v1';
+    let p1_isOperator = false;
+
+    function p1_hash(str) {
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(16);
+    }
+
+    function p1_restoreOperator() {
+      try {
+        p1_isOperator = sessionStorage.getItem(P1_OPERATOR_KEY) === P1_OPERATOR_HASH;
+      } catch (e) {
+        p1_isOperator = false;
+      }
+      p1_applyOperatorUI();
+    }
+
+    function p1_applyOperatorUI() {
+      const btn = document.getElementById('p1-operator-btn');
+      const badge = document.getElementById('p1-operator-badge');
+      const addBtn = document.getElementById('p1-add-btn');
+      if (btn) {
+        btn.innerHTML = p1_isOperator
+          ? '<span aria-hidden="true">🔓</span><span class="text-left">운영자<br>모드 종료</span>'
+          : '<span aria-hidden="true">🔒</span><span class="text-left">운영자<br>모드</span>';
+        btn.className = p1_isOperator
+          ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#fee2e2] border border-[#fca5a5] text-xs sm:text-sm font-bold text-[#b91c1c] shadow-sm transition-colors leading-tight'
+          : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-xs sm:text-sm font-bold text-white shadow-sm transition-colors leading-tight';
+      }
+      if (badge) badge.style.display = p1_isOperator ? 'inline-flex' : 'none';
+      if (addBtn) addBtn.style.display = p1_isOperator ? 'inline-flex' : 'none';
+    }
+
+    function p1_operatorToggle() {
+      if (p1_isOperator) {
+        p1_isOperator = false;
+        try { sessionStorage.removeItem(P1_OPERATOR_KEY); } catch (e) {}
+        p1_applyOperatorUI();
+        p1_renderTimeline();
+        showGlobalToast('운영자 모드가 종료되었습니다. 타임라인은 읽기 전용입니다.');
+        return;
+      }
+      const m = document.getElementById('p1-operator-modal');
+      const inp = document.getElementById('p1-operator-pw');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      document.getElementById('p1-operator-err').classList.add('hidden');
+      inp.value = '';
+      setTimeout(function () { inp.focus(); }, 60);
+    }
+
+    function p1_closeOperatorModal() {
+      const m = document.getElementById('p1-operator-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('p1-operator-pw').value = '';
+      document.getElementById('p1-operator-err').classList.add('hidden');
+    }
+
+    function p1_operatorSubmit(e) {
+      e.preventDefault();
+      const pw = document.getElementById('p1-operator-pw').value;
+      const err = document.getElementById('p1-operator-err');
+      if (p1_hash(pw) === P1_OPERATOR_HASH) {
+        p1_isOperator = true;
+        try { sessionStorage.setItem(P1_OPERATOR_KEY, P1_OPERATOR_HASH); } catch (e) {}
+        p1_closeOperatorModal();
+        p1_applyOperatorUI();
+        p1_renderTimeline();
+        showGlobalToast('운영자 모드가 활성화되었습니다. 이제 타임라인을 편집할 수 있습니다.');
+      } else {
+        err.classList.remove('hidden');
+        document.getElementById('p1-operator-pw').value = '';
+        document.getElementById('p1-operator-pw').focus();
+      }
+    }
+
+    function p1_requireOperator(msg) {
+      if (p1_isOperator) return true;
+      showGlobalToast(msg || '운영자 모드에서만 타임라인을 수정할 수 있습니다.');
+      return false;
+    }
+
+    function p1_applyTheme() {
+      const page = document.getElementById('page-1');
+      const header = document.getElementById('p1-header');
+      const brandIcon = document.getElementById('p1-brand-icon');
+      const statusBadge = document.getElementById('p1-status-badge');
+      const statusDot = document.getElementById('p1-status-dot');
+      const statusText = document.getElementById('p1-status-text');
+      const btnToggle = document.getElementById('p1-btn-toggle');
+      const btnToggleText = document.getElementById('p1-btn-toggle-text');
+      const banner = document.getElementById('p1-emergency-banner');
+      const tSec = document.getElementById('p1-timeline-section');
+      const cSec = document.getElementById('p1-campaign-section');
+      const cBox = document.getElementById('p1-campaign-container');
+
+      if (p1_isEmergency) {
+        page.className = 'page-panel active min-h-screen bg-[#fef2f2] text-[#0f172a] transition-colors duration-500';
+        header.className = 'bg-white/95 backdrop-blur-md border-b border-[#fca5a5] transition-colors duration-500';
+        brandIcon.className = 'w-10 h-10 rounded-xl bg-[#fee2e2] border border-[#f87171] flex items-center justify-center text-[#dc2626] transition-colors duration-500';
+        statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#dc2626] text-white border border-[#b91c1c] shadow-sm transition-all duration-500';
+        statusDot.className = 'w-2 h-2 rounded-full bg-white animate-ping';
+        statusText.textContent = '22대 국회 해산 캠페인 진행 중';
+
+        btnToggle.className = 'w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0f172a] hover:bg-[#1e293b] text-white shadow-md transition-all active:scale-95';
+        btnToggleText.textContent = '평시 모니터링 모드로 복귀';
+
+        banner.classList.remove('hidden');
+        cSec.classList.remove('order-2'); cSec.classList.add('order-1');
+        tSec.classList.remove('order-1'); tSec.classList.add('order-2');
+
+        cBox.className = 'rounded-3xl border-2 border-[#dc2626] bg-white p-5 sm:p-8 shadow-xl transition-all duration-500';
+      } else {
+        page.className = 'page-panel active min-h-screen bg-[#f2f6fc] text-[#0f172a] transition-colors duration-500';
+        header.className = 'bg-white/95 backdrop-blur-md border-b border-[#c9daf2] transition-colors duration-500';
+        brandIcon.className = 'w-10 h-10 rounded-xl bg-[#dbeafe] border border-[#93c5fd] flex items-center justify-center text-[#1d4ed8] transition-colors duration-500';
+        statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#dbeafe] text-[#1e40af] border border-[#93c5fd] transition-all duration-500';
+        statusDot.className = 'w-2 h-2 rounded-full bg-[#1d4ed8] animate-pulse';
+        statusText.textContent = '평시 모니터링 모드';
+
+        btnToggle.className = 'w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow-md transition-all active:scale-95';
+        btnToggleText.textContent = '국회 탄핵안 통과 시뮬레이션 (22대 국회 해산 캠페인 모드 전환)';
+
+        banner.classList.add('hidden');
+        tSec.classList.remove('order-2'); tSec.classList.add('order-1');
+        cSec.classList.remove('order-1'); cSec.classList.add('order-2');
+
+        cBox.className = 'rounded-3xl border border-[#c9daf2] bg-white p-5 sm:p-8 shadow-lg transition-all duration-500';
+      }
+    }
+
+    function p1_toggleEmergencyMode() {
+      p1_isEmergency = !p1_isEmergency;
+      const step4 = p1_timeline.find(i => i.id === 'step-4');
+      if (step4) step4.status = p1_isEmergency ? 'completed' : 'pending';
+      if (p1_isOperator) p1_saveState();
+      p1_applyTheme();
+      p1_renderTimeline();
+      const simNote = p1_isOperator ? '' : ' (시뮬레이션 미리보기 · 저장되지 않음)';
+      showGlobalToast((p1_isEmergency ? 'REDLINE 돌파! 22대 국회 해산 캠페인 모드로 전환되었습니다.' : '평시 모니터링 모드로 복귀했습니다.') + simNote);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function p1_renderTimeline() {
+      const container = document.getElementById('p1-timeline-list');
+      container.innerHTML = '';
+
+      const completed = p1_timeline.filter(i => i.status === 'completed').length;
+      const pct = p1_timeline.length ? Math.round((completed / p1_timeline.length) * 100) : 0;
+      document.getElementById('p1-progress-label').textContent = `${completed} / ${p1_timeline.length} 단계 완료 (${pct}%)`;
+      const bar = document.getElementById('p1-progress-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full rounded-full transition-all duration-500 ${p1_isEmergency ? 'bg-[#dc2626]' : 'bg-[#1d4ed8]'}`;
+
+      const statusMap = {
+        pending: { label: '예정', cls: 'bg-[#f1f5f9] text-[#475569] border-[#cbd5e1]' },
+        in_progress: { label: '진행중', cls: 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]' },
+        completed: { label: '통과(완료)', cls: 'bg-[#d1fae5] text-[#065f46] border-[#6ee7b7]' },
+        rejected: { label: '부결', cls: 'bg-[#f3e8ff] text-[#6b21a8] border-[#d8b4fe]' }
+      };
+
+      p1_timeline.forEach((item, idx) => {
+        const st = statusMap[item.status] || statusMap.pending;
+        const badgeCls = (item.isCritical && item.status === 'completed')
+          ? 'bg-[#dc2626] text-white border-[#b91c1c]'
+          : st.cls;
+
+        const cardCls = item.isCritical
+          ? (item.status === 'completed' ? 'border-2 border-[#dc2626] bg-[#fef2f2]' : 'border-2 border-[#93c5fd] bg-white')
+          : 'border border-[#c9daf2] bg-white';
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-4 sm:p-5 shadow-sm transition-all ${cardCls}`;
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded-md ${item.isCritical ? 'bg-[#fee2e2] text-[#b91c1c] border border-[#fca5a5]' : 'bg-[#eef3fa] text-[#1d4ed8]'}">
+                  ${escapeHtml(item.stepLabel || (idx + 1) + '단계')}
+                </span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">
+                  ${st.label}
+                </span>
+                <span class="text-xs text-[#475569] font-medium">📅 ${escapeHtml(item.date || '일자 미정')}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f172a]">${escapeHtml(item.title)}</h3>
+              ${item.description ? `<p class="text-xs sm:text-sm text-[#475569] mt-1">${escapeHtml(item.description)}</p>` : ''}
+              ${item.memo ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-xs text-[#334155]"><strong class="text-[#0f172a] mr-1.5">메모:</strong>${escapeHtml(item.memo)}</div>` : ''}
+            </div>
+            ${p1_isOperator ? `
+            <div class="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#e2e8f0]">
+              <select onchange="p1_quickChangeStatus('${item.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-[#f8fafc] border border-[#c9daf2] text-xs font-bold text-[#0f172a] focus:outline-none focus:border-[#1d4ed8]">
+                <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>예정</option>
+                <option value="in_progress" ${item.status === 'in_progress' ? 'selected' : ''}>진행중</option>
+                <option value="completed" ${item.status === 'completed' ? 'selected' : ''}>통과(완료)</option>
+                <option value="rejected" ${item.status === 'rejected' ? 'selected' : ''}>부결</option>
+              </select>
+              <div class="flex items-center gap-1.5">
+                <button onclick="p1_openEditModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-[#eef3fa] hover:bg-[#dbeafe] text-xs font-bold text-[#1d4ed8] border border-[#c9daf2] transition-colors">편집</button>
+                ${!item.isCritical ? `<button onclick="p1_deleteTimelineItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] text-xs font-bold text-[#64748b] hover:text-[#b91c1c] border border-[#cbd5e1] transition-colors">삭제</button>` : ''}
+              </div>
+            </div>` : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function p1_quickChangeStatus(id, newStatus) {
+      if (!p1_requireOperator()) { p1_renderTimeline(); return; }
+      const item = p1_timeline.find(t => t.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      if (item.id === 'step-4') {
+        const shouldAct = (newStatus === 'completed');
+        if (p1_isEmergency !== shouldAct) {
+          p1_isEmergency = shouldAct;
+          p1_applyTheme();
+          showGlobalToast(p1_isEmergency ? 'REDLINE 돌파! 국회 본회의 통과로 22대 국회 해산 캠페인이 발동되었습니다.' : '22대 국회 해산 캠페인이 해제되고 평시 모드로 전환되었습니다.');
+          if (p1_isEmergency) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        showGlobalToast(`'${item.title}' 상태가 변경되었습니다.`);
+      }
+      p1_saveState();
+      p1_renderTimeline();
+    }
+
+    function p1_deleteTimelineItem(id) {
+      if (!p1_requireOperator()) return;
+      const target = p1_timeline.find(t => t.id === id);
+      if (!target || target.isCritical) {
+        showGlobalToast('핵심 트리거 단계(4단계)는 삭제할 수 없습니다.');
+        return;
+      }
+      p1_timeline = p1_timeline.filter(t => t.id !== id);
+      p1_saveState();
+      p1_renderTimeline();
+      showGlobalToast(`'${target.title}' 일정이 삭제되었습니다.`);
+    }
+
+    function p1_openEditModal(id) {
+      if (!p1_requireOperator()) return;
+      const item = p1_timeline.find(t => t.id === id);
+      if (!item) return;
+      document.getElementById('p1-modal-title').textContent = '타임라인 단계 편집';
+      document.getElementById('p1-edit-id').value = item.id;
+      document.getElementById('p1-edit-title').value = item.title;
+      document.getElementById('p1-edit-date').value = item.date || '';
+      document.getElementById('p1-edit-status').value = item.status;
+      document.getElementById('p1-edit-memo').value = item.memo || '';
+      const m = document.getElementById('p1-timeline-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function p1_openAddModal() {
+      if (!p1_requireOperator()) return;
+      document.getElementById('p1-modal-title').textContent = '새 타임라인 일정 추가';
+      document.getElementById('p1-edit-id').value = '';
+      document.getElementById('p1-edit-title').value = '';
+      document.getElementById('p1-edit-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('p1-edit-status').value = 'pending';
+      document.getElementById('p1-edit-memo').value = '';
+      const m = document.getElementById('p1-timeline-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function p1_closeModal() {
+      const m = document.getElementById('p1-timeline-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function p1_saveTimelineItem(e) {
+      if (!p1_requireOperator()) return;
+      e.preventDefault();
+      const id = document.getElementById('p1-edit-id').value;
+      const title = document.getElementById('p1-edit-title').value.trim();
+      const date = document.getElementById('p1-edit-date').value;
+      const status = document.getElementById('p1-edit-status').value;
+      const memo = document.getElementById('p1-edit-memo').value.trim();
+      if (!title) return;
+
+      if (id) {
+        const item = p1_timeline.find(t => t.id === id);
+        if (item) {
+          item.title = title; item.date = date; item.status = status; item.memo = memo;
+          if (item.id === 'step-4') {
+            p1_isEmergency = (status === 'completed');
+            p1_applyTheme();
+          }
+        }
+        showGlobalToast('타임라인 일정이 수정되었습니다.');
+      } else {
+        p1_timeline.push({ id: 'custom-' + Date.now(), stepLabel: '추가 일정', title, description: '사용자 추가 일정', date, status, memo, isCritical: false });
+        showGlobalToast('새 타임라인 일정이 추가되었습니다.');
+      }
+      p1_saveState();
+      p1_renderTimeline();
+      p1_closeModal();
+    }
+
+
+    function p1_copyPresetSns(num) {
+      const text = p1_snsPresets[num];
+      if (text) copyTextSafe(text, 'SNS 공유 문구가 클립보드에 복사되었습니다!');
+    }
+
+    // Canvas 피켓 생성기 (색상 대비 버그 전면 수정)
+    const p1_picketConfigs = {
+      field: {
+        defaultMain: '선 넘었다! 국회 해산',
+        defaultSub: '사법부 탄핵은 헌법 파괴 · 22대 국회 해산 동참',
+        footerUrl: 'www.landnliberty.kr/redline',
+        topTag: '현장 22대 국회 해산 캠페인 피켓 · CAMPAIGN ACTION'
+      },
+      constitution: {
+        defaultMain: '사법부 독립 수호 · 헌법의 마지노선',
+        defaultSub: '삼권분립을 지키는 마지막 선, 국민과 함께 지킵니다',
+        footerUrl: 'www.landnliberty.kr/redline',
+        topTag: '대한민국 헌정질서 수호 캠페인'
+      },
+      alert: {
+        defaultMain: 'REDLINE 돌파! 22대 국회 해산',
+        defaultSub: '국회 탄핵안 강행 규탄 · 즉각 서명 및 22대 국회 해산 동참',
+        footerUrl: 'www.landnliberty.kr/redline',
+        topTag: 'WARNING · REDLINE BREACHED'
+      }
+    };
+
+    function p1_applyPicketPreset(key) {
+      p1_picketPreset = key;
+      const cfg = p1_picketConfigs[key];
+      document.getElementById('p1-picket-main').value = cfg.defaultMain;
+      document.getElementById('p1-picket-sub').value = cfg.defaultSub;
+
+      const styles = {
+        field: 'border-2 border-[#dc2626] bg-[#fef2f2]',
+        constitution: 'border-2 border-[#1d4ed8] bg-[#eef3fa]',
+        alert: 'border-2 border-[#9f1239] bg-[#fff1f2]'
+      };
+      ['field', 'constitution', 'alert'].forEach(k => {
+        const btn = document.getElementById('p1-preset-' + k);
+        btn.className = `p-3 rounded-xl text-left text-[#0f172a] transition-all ${k === key ? styles[k] : 'border border-[#c9daf2] bg-white hover:border-[#93c5fd]'}`;
+      });
+      p1_drawPicketCanvas();
+    }
+
+    function p1_drawPicketCanvas() {
+      const canvas = document.getElementById('p1-picket-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const cfg = p1_picketConfigs[p1_picketPreset];
+      const mainText = document.getElementById('p1-picket-main').value.trim() || cfg.defaultMain;
+      const subText = document.getElementById('p1-picket-sub').value.trim() || cfg.defaultSub;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = 'center';
+
+      if (p1_picketPreset === 'field') {
+        // [현장 피켓형] 강렬한 레드 -> 블랙 그라데이션
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#991b1b');
+        grad.addColorStop(0.55, '#dc2626');
+        grad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = '700 24px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.topTag, W / 2, 130);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 84px "Noto Sans KR", sans-serif';
+        ctx.fillText(mainText, W / 2, 315, W - 120);
+
+        ctx.fillStyle = '#fecaca';
+        ctx.font = '700 32px "Noto Sans KR", sans-serif';
+        ctx.fillText(subText, W / 2, 400, W - 140);
+
+        // 하단 다크 네이비 바 + 선명한 화이트 주소
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(24, H - 140, W - 48, 116);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 44px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.footerUrl, W / 2, H - 68);
+
+      } else if (p1_picketPreset === 'constitution') {
+        // [헌법 수호형] 묵직한 네이비/골드
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 24px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.topTag, W / 2, 135);
+
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(W / 2 - 70, 160, 140, 4);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 66px "Noto Sans KR", sans-serif';
+        ctx.fillText(mainText, W / 2, 310, W - 140);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 30px "Noto Sans KR", sans-serif';
+        ctx.fillText(subText, W / 2, 390, W - 150);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 40px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.footerUrl, W / 2, H - 85);
+
+      } else {
+        // [캠페인 경보형] 다크 차콜/블랙 + 크림슨 경고 스트라이프
+        ctx.fillStyle = '#0b0d12';
+        ctx.fillRect(0, 0, W, H);
+
+        const drawBand = (yStart, h) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, yStart, W, h);
+          ctx.clip();
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(0, yStart, W, h);
+          ctx.fillStyle = '#0b0d12';
+          for (let x = -h; x < W + h; x += 48) {
+            ctx.beginPath();
+            ctx.moveTo(x, yStart);
+            ctx.lineTo(x + 24, yStart);
+            ctx.lineTo(x - 10, yStart + h);
+            ctx.lineTo(x - 34, yStart + h);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        };
+        drawBand(0, 44);
+        drawBand(H - 44, 44);
+
+        ctx.fillStyle = '#f87171';
+        ctx.font = '900 26px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.topTag, W / 2, 138);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 76px "Noto Sans KR", sans-serif';
+        ctx.fillText(mainText, W / 2, 305, W - 120);
+
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(140, 345, W - 280, 8);
+
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 30px "Noto Sans KR", sans-serif';
+        ctx.fillText(subText, W / 2, 420, W - 140);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 46px "Noto Sans KR", sans-serif';
+        ctx.fillText(cfg.footerUrl, W / 2, H - 90);
+      }
+    }
+
+    function p1_downloadPicketPng() {
+      const canvas = document.getElementById('p1-picket-canvas');
+      try {
+        const link = document.createElement('a');
+        link.download = `REDLINE_picket_${p1_picketPreset}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showGlobalToast('피켓 PNG 이미지가 다운로드되었습니다!');
+      } catch (e) {
+        showGlobalToast('이미지 다운로드 중 오류가 발생했습니다.');
+      }
+    }
+
+    // =================================================================
+    // PAGE 2: DISSOLVE22 로직
+    // =================================================================
+    function p2_buildGrid() {
+      const g = document.getElementById('p2-grid300');
+      let h = '';
+      for (let i = 0; i < 300; i++) h += `<span class="${i < 200 ? 'th' : ''}"></span>`;
+      g.innerHTML = h;
+    }
+    const P2_SHARE_TEXT = 'DISSOLVE22 | 22대 국회 해산 캠페인 — 해산, 가능해. 방법부터 정직하게.';
+    const P2_SHARE_URL = 'https://www.landnliberty.kr/redline/';
+    function p2_shareX() {
+      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(P2_SHARE_TEXT) + '&url=' + encodeURIComponent(P2_SHARE_URL), '_blank', 'noopener');
+      showGlobalToast('X 공유창을 열었습니다. 전단지 뿌리기 GO.');
+    }
+    function p2_shareThreads() {
+      const text = P2_SHARE_TEXT + ' ' + P2_SHARE_URL;
+      window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      showGlobalToast('스레드 공유창을 열었습니다. 전단지 뿌리기 GO.');
+    }
+    function p2_shareFB() {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(P2_SHARE_URL), '_blank', 'noopener');
+      showGlobalToast('페이스북 공유창을 열었습니다 — 링크만 전달됩니다.');
+    }
+    function p2_copyLink() {
+      copyTextSafe(P2_SHARE_URL, '링크가 복사됐습니다. 전단지 뿌리기 GO.');
+    }
+    function p2_copyShareText() {
+      copyTextSafe(P2_SHARE_TEXT + ' ' + P2_SHARE_URL, '공유 문구가 복사됐습니다. 붙여넣기만 하면 끝.');
+    }
+
+    // =================================================================
+    // PAGE 3: REBALLOT 로직
+    // =================================================================
+    function p3_shareX() {
+      const text = '투표는 하루 하고, 개표는 그 자리에서. 선관위 해체·재구성 · 사전투표 폐지 · 당일 수개표 캠페인';
+      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://www.landnliberty.kr/redline/'), '_blank', 'noopener');
+      showGlobalToast('X 공유창을 열었습니다. 전단지 뿌리기 GO.');
+    }
+    function p3_shareThreads() {
+      const text = '투표는 하루 하고, 개표는 그 자리에서. 선관위 해체·재구성 · 사전투표 폐지 · 당일 수개표 캠페인 https://www.landnliberty.kr/redline/';
+      window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      showGlobalToast('스레드 공유창을 열었습니다. 전단지 뿌리기 GO.');
+    }
+    function p3_shareFB() {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://www.landnliberty.kr/redline/'), '_blank', 'noopener');
+      showGlobalToast('페이스북 공유창을 열었습니다.');
+    }
+    function p3_shareKakao() {
+      window.open('https://story.kakao.com/share?url=' + encodeURIComponent('https://www.landnliberty.kr/redline/'), '_blank', 'noopener');
+      showGlobalToast('카카오톡 공유창을 열었습니다.');
+    }
+    function p3_copyLink() {
+      copyTextSafe('https://www.landnliberty.kr/redline/', '링크가 복사됐습니다 — 10초 만에 전단지 한 장.');
+    }
+
+    // =================================================================
+    // 공통 D-DAY 카운트다운 (22대 국회 임기 만료: 2028-05-29 00:00 KST)
+    // =================================================================
+    const DEADLINE = new Date('2028-05-29T00:00:00+09:00').getTime();
+    function updateAllCountdowns() {
+      const diff = DEADLINE - Date.now();
+      const pad = n => (n < 10 ? '0' : '') + n;
+      if (diff <= 0) {
+        ['p2-dd-days', 'p3-dd-days'].forEach(id => document.getElementById(id).textContent = '0');
+        ['p2-dd-hours', 'p3-dd-hours', 'p2-dd-mins', 'p3-dd-mins'].forEach(id => document.getElementById(id).textContent = '00');
+        return;
+      }
+      const d = Math.floor(diff / 86400000).toLocaleString('ko-KR');
+      const h = pad(Math.floor((diff % 86400000) / 3600000));
+      const m = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('p2-dd-days').textContent = d;
+      document.getElementById('p2-dd-hours').textContent = h;
+      document.getElementById('p2-dd-mins').textContent = m;
+      document.getElementById('p3-dd-days').textContent = d;
+      document.getElementById('p3-dd-hours').textContent = h;
+      document.getElementById('p3-dd-mins').textContent = m;
+    }
+
+    // 초기화
+    window.onload = function () {
+      p1_loadState();
+      p1_restoreOperator();
+      p1_applyTheme();
+      p1_renderTimeline();
+      p1_drawPicketCanvas();
+
+      p2_buildGrid();
+
+      updateAllCountdowns();
+      setInterval(updateAllCountdowns, 30000);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => p1_drawPicketCanvas());
+      }
+    };
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

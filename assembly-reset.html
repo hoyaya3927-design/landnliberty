@@ -959,5 +959,20 @@
 </script>
 <!-- site-dock:end -->
 
+<!-- cafe-tab:start -->
+<style id="cafe-tab-css">
+#cafe-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:99990;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 9px 15px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,#05C95F 0%,#029747 100%);color:#fff;text-decoration:none;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1;box-shadow:-6px 8px 22px rgba(0,0,0,.28),inset 2px 0 0 rgba(255,255,255,.4);transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+#cafe-tab:hover,#cafe-tab:focus-visible{transform:translateY(-50%) translateX(-4px);box-shadow:-9px 10px 26px rgba(0,0,0,.34),inset 2px 0 0 rgba(255,255,255,.5)}
+#cafe-tab:focus-visible{outline:3px solid #FFD43B;outline-offset:3px}
+#cafe-tab .ct-n{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;color:#029747;font:900 13px/22px "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.02em}
+#cafe-tab .ct-txt{display:block;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;line-height:20px}
+#cafe-tab .ct-txt i{font-style:normal;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:8px}
+#cafe-tab .ct-txt b{font-size:13.5px;font-weight:800;letter-spacing:.01em}
+#cafe-tab .ct-txt b .ct-22{text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0}
+@media(max-width:640px){#cafe-tab{padding:8px 7px 11px;gap:6px;border-radius:12px 0 0 12px}#cafe-tab .ct-txt{line-height:17px}#cafe-tab .ct-txt b{font-size:11.5px}#cafe-tab .ct-txt i{font-size:9.5px;margin-bottom:6px}#cafe-tab .ct-n{width:18px;height:18px;border-radius:5px;font-size:11px;line-height:18px}}
+@media(prefers-reduced-motion:reduce){#cafe-tab{transition:none}}
+</style>
+<a id="cafe-tab" href="https://cafe.naver.com/22thdissolve" target="_blank" rel="noopener noreferrer" title="네이버 카페 : 22대 국회 해산 캠페인 (새 창)" aria-label="네이버 카페 22대 국회 해산 캠페인 (새 창으로 열기)"><span class="ct-n" aria-hidden="true">N</span><span class="ct-txt"><i>네이버 카페</i><b><span class="ct-22">22</span>대 국회 해산 캠페인</b></span></a>
+<!-- cafe-tab:end -->
 </body>
 </html>

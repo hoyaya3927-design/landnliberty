@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
+<!-- 캐시 비활성화: 팝엝 문구 등 HTML 수정 반영 빠르게 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>토지와 자유 — 노력의 열매는 개인에게, 땅의 이익은 국민에게</title>
 <meta name="description" content="토지자유당(LandnLiberty). 평생 일해도 집 한 채 못 사는 세상은 이상하다. 땅이 만든 부는 국민 모두의 것. 디지털 대동법으로 토지가치를 국민에게 돌려줍니다." />
@@ -3724,20 +3728,20 @@ body.admin-mode{background:#F5F7FA}
 #bok-pop .bp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#3cf0c5;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(60,240,197,.4);padding-bottom:1px}
 #bok-pop .bp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#8b949e;font-size:15px;cursor:pointer;line-height:1;padding:2px}
 @media(max-width:520px){#bok-pop{left:14px;right:14px;max-width:none;bottom:112px}}
-@media(min-width:521px) and (max-width:1284px){#bok-pop{bottom:88px}}
+@media(min-width:521px) and (max-width:900px){#bok-pop{left:14px;right:14px;max-width:none;bottom:112px}}@media(min-width:901px) and (max-width:1284px){#bok-pop{bottom:88px}}
 </style>
 <div id="bok-pop" role="dialog" aria-label="이슈 트래커 신규 알림">
 <button class="bp-x" id="bok-x" aria-label="닫기" type="button">✕</button>
 <span class="bp-tag">📡 이슈 트래커 · 12.20 NEW</span>
 <h4>한은 본점 지방 이전 — 정부 vs 한은</h4>
 <p>12.23 2차 공공기관 이전 계획 발표를 앞두고 29년 만의 한은 집회(직원 약 1,400명)·노조 파업 찬반 투표 추진. 대통령 "금리 독립성은 보장하되 이전의 예외 근거는 아니다".</p>
-<div class="bp-links"><a id="bok-go" href="salriki.html#/salriki#issue-bok">이슈 트래커 ▸</a><a href="central%20bank-inde.html">독립성 브리프 ▸</a></div>
+<div class="bp-links"><a id="bok-go" href="salriki.html#/salriki#issue-bok">이슈 트래커 ▸</a><a href="central%20bank-inde.html">독립성 브리프 ▸</a><a href="bok-relocation-news.html">기사 총정리 ▸</a></div>
 </div>
 <script>
 (function(){
   var pop=document.getElementById('bok-pop'); if(!pop) return;
   try{ localStorage.removeItem('bok-pop-dismiss-1220-v2'); }catch(e){}
-  setTimeout(function(){ pop.classList.add('on'); },1400);
+  setTimeout(function(){ pop.classList.add('on'); },2600);
   document.getElementById('bok-x').addEventListener('click',function(){ pop.classList.remove('on'); });
   var go=document.getElementById('bok-go');
   if(go) go.addEventListener('click',function(){
@@ -3747,4 +3751,30 @@ body.admin-mode{background:#F5F7FA}
 })();
 </script>
 <!-- ===== /한은 이전 이슈 미니 팝업 ===== -->
+<style>
+#red-pop{position:fixed;right:18px;left:auto;bottom:18px;z-index:9998;max-width:330px;background:#dc2626;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 34px 14px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none;text-align:left}
+#red-pop.on{display:block}
+#red-pop .rp-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#dc2626;background:#fff;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+#red-pop h4{margin:2px 0 6px;font-size:14.5px;line-height:1.45;color:#fff;font-weight:800}
+#red-pop p{margin:0 0 9px;font-size:12.5px;line-height:1.6;color:#ffe4e4}
+#red-pop .rp-links a{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;text-decoration:none;margin-right:12px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
+#red-pop .rp-x{position:absolute;top:8px;right:10px;background:none;border:none;color:rgba(255,255,255,.75);font-size:15px;cursor:pointer;line-height:1;padding:2px}
+@media(max-width:520px){#red-pop{left:14px;right:14px;max-width:none;bottom:340px}}
+@media(min-width:521px) and (max-width:900px){#red-pop{left:14px;right:14px;max-width:none;bottom:340px}}@media(min-width:901px) and (max-width:1284px){#red-pop{right:18px;left:auto;bottom:88px}}
+</style>
+<div id="red-pop" role="dialog" aria-label="레드라인 캠페인 알림">
+<button class="rp-x" id="red-x" aria-label="닫기" type="button">✕</button>
+<span class="rp-tag">🚨 REDLINE · 12.25 NEW</span>
+<h4>사법부 탄핵은 헌법의 레드라인</h4>
+<p>22대 국회 해산·탄핵 캠페인 — 헌법수호 국민서명과 실시간 탄핵 타임라인. 선은 이미 넘어졌습니다.</p>
+<div class="rp-links"><a href="redline/">레드라인 캠페인 ▸</a><a href="https://cafe.naver.com/22thdissolve" target="_blank" rel="noopener">네이버 카페 22대 국회 해산 ▸</a></div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('red-pop'); if(!pop) return;
+  try{ localStorage.removeItem('redline-pop-dismiss-1225-v1'); }catch(e){}
+  setTimeout(function(){ pop.classList.add('on'); },700);
+  document.getElementById('red-x').addEventListener('click',function(){ pop.classList.remove('on'); });
+})();
+</script>
 <style id="hotfix-1220">.tk7{background:#fff;color:#14213D}.tk7 table td,.tk7 table li{color:#14213D}.tk7 table th{color:#0F766E;font-weight:700}.tk7 a{color:#0F766E}.tk7 h3{color:#14213D}.tk7 .ax b{color:#14213D}</style></body></html>
