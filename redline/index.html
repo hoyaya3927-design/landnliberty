@@ -197,8 +197,16 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+
+  <style>
+    #cafeTab{position:fixed;right:10px;top:38%;z-index:70;writing-mode:vertical-rl;text-orientation:mixed;background:#dc2626;color:#ffffff;font-size:11.5px;font-weight:800;letter-spacing:1.5px;padding:16px 8px;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,.28);text-decoration:none;transition:background .15s}
+    #cafeTab:hover{background:#b91c1c}
+    @media (max-width:640px){#cafeTab{font-size:10px;padding:10px 6px}}
+  </style>
 </head>
 <body>
+<a id="cafeTab" href="https://cafe.naver.com/22thdissolve" target="_blank" rel="noopener" title="네이버 카페 — 22대 국회 해산">네이버 카페 · 22대 국회 해산</a>
+
 
   <!-- =================================================================
        상단 고정 탭 바
@@ -1177,7 +1185,6 @@
           <button onclick="p3_shareX()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">X에 공유</button>
           <button onclick="p3_shareThreads()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">스레드 공유</button>
           <button onclick="p3_shareFB()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">페이스북 공유</button>
-          <button onclick="p3_shareKakao()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fa] border border-[#c9daf2] text-[#1d4ed8] font-bold text-sm transition-colors">카카오톡 공유</button>
           <button onclick="p3_copyLink()" class="px-4 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm transition-colors">링크 복사</button>
         </div>
       </div>
@@ -1186,7 +1193,7 @@
     <!-- Page 3 푸터 -->
     <footer class="border-t border-[#c9daf2] bg-white py-10 text-xs text-[#475569]">
       <div class="max-w-5xl mx-auto px-5">
-        <div class="font-oswald text-base font-bold text-[#0f172a]">RE<b class="text-[#1d4ed8]">BALLOT</b>.KR</div>
+        <div class="font-oswald text-base font-bold text-[#0f172a]">RE<b class="text-[#1d4ed8]">BALLOT</b></div>
         <p class="mt-2">투표는 하루 하고, 개표는 그 자리에서. — 선거신뢰 복구 캠페인</p>
         <div class="flex flex-wrap gap-4 mt-3 font-bold text-[#1d4ed8]">
           <a href="javascript:void(0)" onclick="switchTab(1)" class="hover:underline text-[#dc2626]">REDLINE</a>
@@ -1878,12 +1885,7 @@
     function p3_shareFB() {
       window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://www.landnliberty.kr/redline/'), '_blank', 'noopener');
       showGlobalToast('페이스북 공유창을 열었습니다.');
-    }
-    function p3_shareKakao() {
-      window.open('https://story.kakao.com/share?url=' + encodeURIComponent('https://www.landnliberty.kr/redline/'), '_blank', 'noopener');
-      showGlobalToast('카카오톡 공유창을 열었습니다.');
-    }
-    function p3_copyLink() {
+    }    function p3_copyLink() {
       copyTextSafe('https://www.landnliberty.kr/redline/', '링크가 복사됐습니다 — 10초 만에 전단지 한 장.');
     }
 
