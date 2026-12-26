@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 금융·회계 OS 대전환: 바젤Ⅲ 엔드게임 × IFRS 18 심층 분석 리포트</title>
+
+  <!-- Pretendard & Noto Sans KR Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            emeraldBrand: '#059669',
+            amberBrand: '#D97706',
+            crimsonBrand: '#DC2626',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+    .tab-active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+    /* '토지와 자유' 노란 굵은 글씨 강조 스타일 */
+    .brand-yellow-dark {
+      color: #FDE047;
+      font-weight: 800;
+    }
+    .brand-yellow-light {
+      color: #EAB308;
+      font-weight: 800;
+      background-color: #0F172A;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.375rem;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+<nav class="ll-sitetabs" aria-label="사이트 서브탭" style="margin-top:64px;position:relative;z-index:40;background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25)"><div style="max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:12.5px;font-weight:700;line-height:1.4"><a href="index.html" style="color:#94a3b8;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지와 자유</a><a href="index.html#/home#dividend" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지배당 계산</a><a href="index.html#/home#lineage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">K-보수주의 3.0</a><a href="index.html#/home#usage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">디지털 대동법</a><span aria-hidden="true" style="flex:0 0 auto;width:1px;height:16px;background:rgba(148,163,184,.35)"></span><a href="01_2027-2028_future_tax_policy_package.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2027–2028 거시경제 전망</a><a href="02_2027_finance_great_shift_ifrs18.html" aria-current="page" style="color:#5eead4;background:rgba(20,184,166,.18);text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">글로벌 금융·회계 패러다임 전환</a><a href="03_BIS_global_finance_regulation_change.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">BIS 규제의 변화와 4대 금융위기 비교</a><a href="04_2028-2030_global_finance_risk_report.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2028-2030 글로벌 복합 금융위기 리포트</a></div></nav>
+
+  <!-- ==================== Sticky Glassmorphism Navigation ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-700/60 text-white transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo / Brand -->
+        <a href="#hero" class="flex items-center space-x-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-black text-sm tracking-tight shadow-md">
+            LL
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-bold tracking-tight text-white group-hover:text-yellow-200 transition"><span class="brand-yellow-dark">토지와 자유</span> · LandnLiberty.kr</span>
+            <span class="block text-[11px] text-slate-400">2027 금융·회계 OS 대전환 리포트</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+          <a href="#hero" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">개요</a>
+          <a href="#core-changes" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">바젤Ⅲ·IFRS 18</a>
+          <a href="#corporate" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">대기업 vs 중소기업</a>
+          <a href="#macro-impact" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">2027 거시·시장 영향</a>
+          <a href="#simulators" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">인터랙티브 시뮬레이터</a>
+          <a href="#strategy" class="ml-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition shadow-sm">정책 제언</a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none">
+          <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-900/95 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">개요</a>
+      <a href="#core-changes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">바젤Ⅲ·IFRS 18 핵심 분석</a>
+      <a href="#corporate" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">대기업 vs 중소기업</a>
+      <a href="#macro-impact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">2027 거시·시장 6대 영향</a>
+      <a href="#simulators" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">인터랙티브 시뮬레이터</a>
+      <a href="#strategy" class="mobile-nav-link block px-3 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold mt-2">전략적 제언</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 bg-navy-900 text-white overflow-hidden">
+    <!-- Background Editorial Photo with Dark Overlay & Fallback -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1920&q=80"
+        alt="서울 여의도 금융가 스카이라인"
+        class="w-full h-full object-cover opacity-25"
+        onerror="this.style.display='none'; this.parentElement.style.background='radial-gradient(circle at top right, #1E3A8A, #0F172A 70%)';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/85 to-slate-950"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          2027.01.01 전면 시행 · 글로벌 금융·회계 패러다임 전환
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+          담보에서 <span class="text-emerald-400">현금흐름</span>으로,<br />
+          회계 착시에서 <span class="text-amber-400">진짜 이익</span>으로
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10 max-w-3xl">
+          2027년 <strong class="text-white">바젤Ⅲ 엔드게임(Basel III Endgame)</strong>과 <strong class="text-white">IFRS 18(K-IFRS 제1118호)</strong>의 동시 시행은 대한민국의 금융·회계 운영체제(OS)를 근본적으로 바꿉니다. 대기업과 중소기업, 그리고 한국 경제 6대 영역에 미치는 충격을 데이터와 인터랙티브 그래프로 입체 분석합니다.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-3 mb-14">
+          <a href="#core-changes" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-900/40">
+            핵심 변화 쉽게 보기
+          </a>
+          <a href="#simulators" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition backdrop-blur-sm">
+            시뮬레이터 직접 체험 →
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Key KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">바젤Ⅲ 출력 하한선</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-emerald-500/20 text-emerald-300">2027 완성</span>
+          </div>
+          <div class="text-3xl font-black text-white">72.5%</div>
+          <p class="text-xs text-slate-400 mt-1.5">Output Floor 단계 상향 (2026년 70% → 2027년 72.5%)</p>
+        </div>
+
+        <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 hover:border-amber-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">IFRS 18 의무 시행일</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-amber-500/20 text-amber-300">K-IFRS 1118호</span>
+          </div>
+          <div class="text-3xl font-black text-white">2027.01.01</div>
+          <p class="text-xs text-slate-400 mt-1.5">손익계산서 5대 범주 강제 분류 및 MPM 외부감사 편입</p>
+        </div>
+
+        <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 hover:border-red-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">부동산 PF·ADC 위험가중치</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-red-500/20 text-red-300">초고위험</span>
+          </div>
+          <div class="text-3xl font-black text-red-400">150%</div>
+          <p class="text-xs text-slate-400 mt-1.5">토지매입·개발·건설(ADC) 대출 자본 적립 부담 대폭 증가</p>
+        </div>
+
+        <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 hover:border-sky-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">코스피 영업이익 20%↑ 변동</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-sky-500/20 text-sky-300">회계 착시 주의</span>
+          </div>
+          <div class="text-3xl font-black text-sky-300">263개사</div>
+          <p class="text-xs text-slate-400 mt-1.5">전체 코스피 중 약 1/3 변동, 63개사는 100% 이상 변동</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: 바젤Ⅲ 엔드게임 & IFRS 18 ==================== -->
+  <section id="core-changes" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-bold tracking-wide mb-3">SECTION 01 · 핵심 개념 이해</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
+        한눈에 이해하는 두 가지 거대한 변화
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        복잡한 금융·회계 용어를 걷어내고, 2027년 두 제도가 은행과 기업의 행동을 어떻게 바꾸는지 핵심 원리와 쉬운 비유로 정리했습니다.
+      </p>
+    </div>
+
+    <!-- Beginner-Friendly Analogy Banner -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200/80 mb-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 text-amber-700 text-sm">💡</span>
+            초보자도 1분 만에 이해하는 핵심 비유
+          </h3>
+          <p class="text-sm text-slate-500 mt-1">전문 용어 대신 일상적인 비유로 두 제도의 본질을 확인하세요.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1">
+          <button onclick="switchAnalogy('basel')" id="btn-analogy-basel" class="px-4 py-2 rounded-lg text-sm font-bold transition tab-active">바젤Ⅲ 엔드게임</button>
+          <button onclick="switchAnalogy('ifrs')" id="btn-analogy-ifrs" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition">IFRS 18</button>
+        </div>
+      </div>
+
+      <div id="analogy-basel" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-emerald-700 mb-1">핵심 비유</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">“은행의 안전벨트 강화”</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            은행이 위험한 대출(부동산 PF, 고LTV 주담대)을 해줄 때 스스로 <strong>더 많은 비상금(자기자본)</strong>을 쌓아두도록 강제하는 글로벌 안전 규칙입니다.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-amber-700 mb-1">은행의 질문 변화</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">담보 가격 → 현금흐름</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            과거: “땅이나 아파트 담보가 얼마짜리인가요?”<br />
+            2027년: <strong>“이 사업에서 매달 실제 현금이 얼마나 안정적으로 나오나요?”</strong>
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-slate-700 mb-1">한국 시장 핵심 수치</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">부동산 ↓ · 생산금융 ↑</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            주담대 위험가중치 하한 <strong>15%→20%</strong>(2026.1), PF/ADC <strong>150%</strong> 상향. 반면 무등급 우량 중소기업은 <strong>85%</strong> 적용으로 생산적 금융 <strong>98.7조 원</strong> 공급여력 확대.
+          </p>
+        </div>
+      </div>
+
+      <div id="analogy-ifrs" class="hidden grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-amber-700 mb-1">핵심 비유</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">“기업 성적표의 엑스레이 촬영”</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            기업이 돈을 벌었을 때 <strong>본업(기술·제조)으로 번 돈</strong>인지, <strong>땅 팔거나 투자해서 번 돈</strong>인지 투명하게 갈라서 보여주는 새 회계 규칙입니다.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-emerald-700 mb-1">주의할 함정</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">총이익은 동일, 영업이익만 변동</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            기업의 실제 현금이나 당기순이익은 1원도 바뀌지 않지만, <strong>분류 기준 변경</strong>만으로 영업이익이 급등하거나 급감해 보이는 ‘회계 착시’가 발생합니다.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div class="text-xs font-bold text-slate-700 mb-1">한국형 보완장치</div>
+          <div class="text-lg font-extrabold text-slate-900 mb-2">주석 병기 + MPM 외부감사</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            한국 금융당국은 혼란 방지를 위해 기존 방식 영업이익을 <strong>주석에 병기</strong>하도록 의무화하고, 경영진 자체 성과지표(MPM)를 <strong>외부감사 대상</strong>에 포함했습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Deep Dive: Basel III & IFRS 18 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <!-- Left: Basel III Endgame -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border-t-4 border-emerald-600 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">금융 건전성 OS</span>
+            <span class="text-xs font-semibold text-slate-400">BCBS · 금융위원회</span>
+          </div>
+          <h3 class="text-2xl font-black text-slate-900 mb-3">바젤Ⅲ 엔드게임 (Basel III Endgame)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            은행이 자체 내부모형으로 위험가중자산(RWA)을 인위적으로 낮추는 관행을 차단하는 <strong>출력 하한선(Output Floor)</strong>이 2027년 72.5%로 최종 완성됩니다. 부동산 담보·PF 대출의 자본 부담은 급증하고, 현금흐름이 탄탄한 기업 대출이 유리해집니다.
+          </p>
+
+          <!-- SVG Diagram 1: Basel III Capital Flow Shift -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6">
+            <div class="text-xs font-bold text-slate-700 mb-3 flex items-center justify-between">
+              <span>[그림 1] 바젤Ⅲ 엔드게임 자본 흐름 전환도</span>
+              <span class="text-[11px] font-normal text-slate-500">담보 편중 → 생산적 금융</span>
+            </div>
+            <svg viewBox="0 0 600 210" class="w-full h-auto" role="img" aria-label="바젤3 엔드게임 자본 흐름 전환도">
+              <defs>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+              </defs>
+              <!-- Left Box: Bank Capital -->
+              <rect x="12" y="60" width="135" height="90" rx="12" fill="#0F172A" />
+              <text x="79" y="95" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">시중은행 자본</text>
+              <text x="79" y="115" text-anchor="middle" fill="#94A3B8" font-size="10">Output Floor 72.5%</text>
+              <text x="79" y="132" text-anchor="middle" fill="#34D399" font-size="10">CET1 방어 필수</text>
+
+              <!-- Top Path: Blocked / Restricted -->
+              <path d="M 147 85 C 210 85, 220 42, 290 42" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrowRed)" />
+              <rect x="298" y="14" width="286" height="62" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5" />
+              <text x="312" y="37" fill="#991B1B" font-size="12" font-weight="bold">기존: 부동산 담보 · PF 편중 (축소)</text>
+              <text x="312" y="57" fill="#DC2626" font-size="10.5">PF/ADC 위험가중치 150% · 주담대 하한 20% 상향</text>
+
+              <!-- Bottom Path: Productive Finance -->
+              <path d="M 147 125 C 210 125, 220 158, 290 158" fill="none" stroke="#059669" stroke-width="3.5" marker-end="url(#arrowGreen)" />
+              <rect x="298" y="122" width="286" height="72" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" />
+              <text x="312" y="146" fill="#065F46" font-size="12" font-weight="bold">2027: 현금흐름 · 생산적 금융 (확대)</text>
+              <text x="312" y="165" fill="#047857" font-size="10.5">투자적격 대기업 65% · 무등급 중소기업 85%</text>
+              <text x="312" y="182" fill="#059669" font-size="10" font-weight="bold">→ 생산금융 공급여력 최대 98.7조 원 확대</text>
+
+              <!-- Center Badge -->
+              <rect x="180" y="92" width="96" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1" />
+              <text x="228" y="109" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold">RWA 규제 필터</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Chart 1: Basel III RW & Output Floor -->
+        <div>
+          <div class="text-xs font-bold text-slate-700 mb-2">[그래프 1] 바젤Ⅲ 엔드게임 핵심 위험가중치(RW) 및 Output Floor (%)</div>
+          <div class="chart-container">
+            <canvas id="baselChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: IFRS 18 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border-t-4 border-amber-500 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">기업 회계 OS</span>
+            <span class="text-xs font-semibold text-slate-400">IASB · 한국회계기준원</span>
+          </div>
+          <h3 class="text-2xl font-black text-slate-900 mb-3">IFRS 18 (K-IFRS 제1118호)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            2027년 1월 1일 전면 시행되는 IFRS 18은 손익계산서를 <strong>영업·투자·재무·법인세·중단영업 5대 범주</strong>로 강제 분류합니다. 영업손익은 투자·재무 등에 속하지 않는 잔여범주로 정의되며, 경영진 자체 성과지표(MPM)는 주석 공시와 외부감사가 의무화됩니다.
+          </p>
+
+          <!-- SVG Diagram 2: IFRS 18 Income Statement Restructuring -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6">
+            <div class="text-xs font-bold text-slate-700 mb-3 flex items-center justify-between">
+              <span>[그림 2] IFRS 18 손익계산서 구조 개편도</span>
+              <span class="text-[11px] font-normal text-slate-500">K-IFRS 1001 → 1118호</span>
+            </div>
+            <svg viewBox="0 0 600 210" class="w-full h-auto" role="img" aria-label="IFRS 18 손익계산서 구조 개편도">
+              <!-- Left: Old K-IFRS 1001 -->
+              <rect x="10" y="16" width="180" height="178" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect x="10" y="16" width="180" height="30" rx="10" fill="#475569" />
+              <text x="100" y="35" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">기존 (K-IFRS 제1001호)</text>
+              <text x="24" y="68" fill="#0F172A" font-size="11" font-weight="bold">• 매출액 - 매출원가 - 판관비</text>
+              <text x="24" y="88" fill="#059669" font-size="11" font-weight="bold">= 현행 영업이익</text>
+              <line x1="22" y1="100" x2="178" y2="100" stroke="#E2E8F0" />
+              <text x="24" y="120" fill="#64748B" font-size="10.5">• 기타수익/비용 (유형자산처분)</text>
+              <text x="24" y="140" fill="#64748B" font-size="10.5">• 지분법손익 / 배당 / 이자</text>
+              <text x="24" y="160" fill="#64748B" font-size="10.5">• 금융수익 / 금융비용</text>
+              <text x="24" y="182" fill="#0F172A" font-size="11" font-weight="bold">= 당기순이익</text>
+
+              <!-- Center Arrow -->
+              <path d="M 198 105 L 236 105" stroke="#D97706" stroke-width="3" />
+              <polygon points="236,99 248,105 236,111" fill="#D97706" />
+              <text x="220" y="92" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold">2027</text>
+
+              <!-- Right: New IFRS 18 -->
+              <rect x="256" y="10" width="334" height="190" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+              <rect x="256" y="10" width="334" height="30" rx="10" fill="#0F172A" />
+              <text x="423" y="29" text-anchor="middle" fill="#FBBF24" font-size="11.5" font-weight="bold">2027 개편 (IFRS 18 · 5대 범주 + MPM)</text>
+
+              <!-- 5 Categories -->
+              <rect x="268" y="48" width="195" height="28" rx="6" fill="#ECFDF5" stroke="#10B981" />
+              <text x="276" y="66" fill="#065F46" font-size="10.5" font-weight="bold">1. 영업 범주 (잔여범주·유형자산처분 포함)</text>
+
+              <rect x="268" y="82" width="195" height="28" rx="6" fill="#EFF6FF" stroke="#3B82F6" />
+              <text x="276" y="100" fill="#1E40AF" font-size="10.5" font-weight="bold">2. 투자 범주 (지분법·배당·이자수익)</text>
+
+              <rect x="268" y="116" width="195" height="28" rx="6" fill="#FEF2F2" stroke="#EF4444" />
+              <text x="276" y="134" fill="#991B1B" font-size="10.5" font-weight="bold">3. 재무 범주 (차입금 이자비용 등)</text>
+
+              <rect x="268" y="150" width="195" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+              <text x="276" y="165" fill="#475569" font-size="10">4. 법인세 범주  |  5. 중단영업 범주</text>
+
+              <text x="276" y="191" fill="#0F172A" font-size="10.5" font-weight="bold">※ 당기순이익은 동일 (현금흐름표 출발점=영업이익)</text>
+
+              <!-- Right Side Box: MPM & Note -->
+              <rect x="472" y="48" width="108" height="124" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-dasharray="3,2" />
+              <text x="526" y="70" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold">주석 공시 의무</text>
+              <text x="526" y="92" text-anchor="middle" fill="#78350F" font-size="9.5">• MPM 외부감사</text>
+              <text x="526" y="108" text-anchor="middle" fill="#78350F" font-size="9.5">(조정영업이익 등)</text>
+              <line x1="482" y1="120" x2="570" y2="120" stroke="#FDE68A" />
+              <text x="526" y="138" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="bold">한국형 보완</text>
+              <text x="526" y="154" text-anchor="middle" fill="#475569" font-size="9">현행 영업손익</text>
+              <text x="526" y="166" text-anchor="middle" fill="#475569" font-size="9">주석 병기 의무</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Chart 2: IFRS 18 KOSPI Impact -->
+        <div>
+          <div class="text-xs font-bold text-slate-700 mb-2">[그래프 2] IFRS 18 도입 시 코스피 상장사 영업이익 변동 규모 및 업종별 영향도</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="h-64 relative">
+              <canvas id="ifrsDoughnutChart"></canvas>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="ifrsSectorChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 대기업 vs 중소기업 심층 분석 ==================== -->
+  <section id="corporate" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold tracking-wide mb-3">SECTION 02 · 기업 규모별 충격 분석</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
+          대기업 vs 중소기업: 명암이 엇갈리는 2027년
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          바젤Ⅲ 엔드게임과 IFRS 18은 기업 규모와 사업 구조에 따라 정반대의 기회와 위협을 만들어냅니다.
+        </p>
+      </div>
+
+      <!-- Two Editorial Photo Cards: Large Corp vs SME -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+        <!-- Large Corporations Card -->
+        <div class="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 flex flex-col">
+          <div class="relative h-52 bg-slate-800">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+              alt="현대적 대기업 본사 빌딩"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #1E293B, #0F172A)';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
+            <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+              <div>
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/80 text-white text-[11px] font-bold">LARGE CORPORATIONS</span>
+                <h3 class="text-2xl font-black text-white mt-1">대기업 (코스피·지주사·건설)</h3>
+              </div>
+              <span class="text-xs font-semibold text-slate-300 bg-slate-900/60 px-2.5 py-1 rounded-lg">투자적격 RW 65%</span>
+            </div>
+          </div>
+          <div class="p-6 space-y-4 flex-1">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+              <h4 class="text-sm font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5">
+                <span>▲</span> 기회 요인 (Opportunities)
+              </h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                <li><strong>우량 투자적격 자금조달 우위:</strong> 바젤Ⅲ 기준 투자적격 대기업 위험가중치 <strong>65%</strong> 적용으로 은행권 대출·회사채 조달 여건 안정적 유지.</li>
+                <li><strong>코리아 디스카운트 해소:</strong> IFRS 18 기반 글로벌 표준 손익 비교 가능성 제고로 외국인 기관투자자 신뢰 상승.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-red-50/70 border border-red-200/70">
+              <h4 class="text-sm font-bold text-red-800 mb-1.5 flex items-center gap-1.5">
+                <span>▼</span> 위협 요인 (Threats)
+              </h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                <li><strong>지주사 영업이익 급감 착시:</strong> 자회사 배당금·지분법이익이 ‘투자 범주’로 이동하면서 표면적 영업이익 대폭 축소.</li>
+                <li><strong>건설·유통·부동산 보유 기업 변동성:</strong> 유형자산 처분손익이 영업 범주에 포함되어 일회성 이익 변동성 확대.</li>
+                <li><strong>시스템·감사 비용 부담:</strong> 전사적 ERP·결산시스템 전면 개편 및 MPM(조정영업이익 등) 외부감사 대응 비용 발생.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMEs Card -->
+        <div class="bg-white rounded-2xl overflow-hidden card-shadow border border-slate-200 flex flex-col">
+          <div class="relative h-52 bg-slate-800">
+            <img
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80"
+              alt="첨단 제조 및 R&D 중소기업 시설"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #065F46, #0F172A)';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
+            <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+              <div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/80 text-white text-[11px] font-bold">SMEs · 중소·중견기업</span>
+                <h3 class="text-2xl font-black text-white mt-1">중소기업 (제조·수출·하도급)</h3>
+              </div>
+              <span class="text-xs font-semibold text-slate-300 bg-slate-900/60 px-2.5 py-1 rounded-lg">무등급 중소 RW 85%</span>
+            </div>
+          </div>
+          <div class="p-6 space-y-4 flex-1">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+              <h4 class="text-sm font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5">
+                <span>▲</span> 기회 요인 (Opportunities)
+              </h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                <li><strong>생산적 금융 자금 유입:</strong> 바젤Ⅲ 무등급 중소기업 위험가중치 <strong>85%</strong>(기존 100% 대비 하향) 적용으로 우량 제조·수출·기술 중소기업 여신 확대.</li>
+                <li><strong>현금흐름 기반 신용평가 정착:</strong> 부동산 담보 대신 매출·세금계산서·수출대금 기반 여신 확대로 혁신기업 자금 숨통.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-red-50/70 border border-red-200/70">
+              <h4 class="text-sm font-bold text-red-800 mb-1.5 flex items-center gap-1.5">
+                <span>▼</span> 위협 요인 (Threats)
+              </h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                <li><strong>담보 의존 한계기업 신용 경색:</strong> 대표자 개인 부동산 담보·연대보증에 의존하던 한계기업 및 건설 하도급사의 대출 축소(신용 양극화).</li>
+                <li><strong>결산 인력 및 대출 약정(Covenant) 리스크:</strong> 상장 중소·중견기업의 IFRS 18 결산 전문 인력 부족 및 기존 은행 대출 약정상 ‘영업이익 유지 조건’ 재협상 필요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radar Chart + Comparison Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 card-shadow border border-slate-200">
+          <h4 class="text-sm font-bold text-slate-800 mb-1">[그래프 3] 대기업 vs 중소기업 2027년 6대 영향 지수</h4>
+          <p class="text-xs text-slate-500 mb-4">100점 만점 기준 (높을수록 해당 영역의 영향/수혜 또는 부담 강도 큼)</p>
+          <div class="h-80 relative">
+            <canvas id="corporateRadarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 card-shadow border border-slate-200 overflow-x-auto">
+          <h4 class="text-sm font-bold text-slate-800 mb-4">핵심 쟁점별 대기업 vs 중소기업 비교 매트릭스</h4>
+          <table class="w-full text-sm text-left border-collapse min-w-[520px]">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs">
+                <th class="py-3 px-4 rounded-tl-lg">비교 항목</th>
+                <th class="py-3 px-4">대기업 (코스피·지주)</th>
+                <th class="py-3 px-4 rounded-tr-lg">중소·중견기업</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">바젤Ⅲ 위험가중치</td>
+                <td class="py-3 px-4">투자적격 <strong>65%</strong> (조달 안정)</td>
+                <td class="py-3 px-4">무등급 중소 <strong>85%</strong> (우량기업 수혜 / 한계기업 축소)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">IFRS 18 손익 충격</td>
+                <td class="py-3 px-4">지주사 영업이익 급감, 건설·유통 변동성 확대</td>
+                <td class="py-3 px-4">비상장사는 영향 제한적, 상장 중견사는 약정(Covenant) 점검 필수</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">ERP·회계 대응 비용</td>
+                <td class="py-3 px-4">전사 시스템 개편·MPM 감사 (고비용, 내부 역량 보유)</td>
+                <td class="py-3 px-4">전담 인력 부족으로 외부 회계법인 의존도 심화</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">핵심 생존 전략</td>
+                <td class="py-3 px-4">비핵심 부동산 정리 및 본업 현금흐름·MPM 소통 강화</td>
+                <td class="py-3 px-4">세금계산서·수출 데이터 표준화 및 담보 탈피 신용 관리</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: 2027 한국 경제 6대 영역별 파급 효과 ==================== -->
+  <section id="macro-impact" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide mb-3">SECTION 03 · 2027 거시경제·시장 파급력</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
+        2027년 한국 경제 6대 영역별 심층 전망
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        한국 경제, 금융권, 주식 시장, 채권 시장, 금리, 물가까지 2027년 금융·회계 OS 대전환이 만들어낼 거시적 연쇄 반응을 분석합니다.
+      </p>
+    </div>
+
+    <!-- Macro Outlook Chart Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">[그래프 4] 2025~2027년 한국 거시경제 핵심 지표 전망</h3>
+          <p class="text-xs text-slate-500 mt-1">실질 GDP 성장률(%), 소비자물가 CPI 상승률(%), 국고채 3년물 금리 추이(%) 종합</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">2027 GDP 전망: ~3.1%</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">2027 CPI 전망: ~2.4%</span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700">국고채 3년물: 3.3~4.1%</span>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="macroChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive 6-Domain Tabs -->
+    <div class="bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden">
+      <!-- Editorial Header Strip -->
+      <div class="relative h-32 sm:h-40 bg-navy-900 flex items-end p-6">
+        <img
+          src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1400&q=80"
+          alt="글로벌 금융 및 주식 채권 시장 차트"
+          class="absolute inset-0 w-full h-full object-cover opacity-25"
+          onerror="this.style.display='none';"
+        />
+        <div class="relative z-10 flex flex-wrap gap-2 w-full">
+          <button onclick="selectDomain('economy')" id="tab-economy" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow">1. 한국 경제</button>
+          <button onclick="selectDomain('finance')" id="tab-finance" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/15 text-slate-200 hover:bg-white/25">2. 금융권</button>
+          <button onclick="selectDomain('stock')" id="tab-stock" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/15 text-slate-200 hover:bg-white/25">3. 주식 시장</button>
+          <button onclick="selectDomain('bond')" id="tab-bond" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/15 text-slate-200 hover:bg-white/25">4. 채권 시장</button>
+          <button onclick="selectDomain('rate')" id="tab-rate" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/15 text-slate-200 hover:bg-white/25">5. 금리</button>
+          <button onclick="selectDomain('inflation')" id="tab-inflation" class="domain-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white/15 text-slate-200 hover:bg-white/25">6. 물가</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Domain Content Panel -->
+      <div id="domain-content" class="p-6 sm:p-8">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: INTERACTIVE SIMULATORS ==================== -->
+  <section id="simulators" class="py-16 lg:py-24 bg-navy-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold tracking-wide mb-3">SECTION 04 · 인터랙티브 분석 도구</span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight mb-4">
+          직접 확인하는 2027년 충격 시뮬레이터
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          IFRS 18 도입에 따른 기업 손익계산서 변화와 바젤Ⅲ 하에서 부동산 가격 조정 시 은행 건전성(LRIM) 변화를 직접 시뮬레이션해 보세요.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Tool A: IFRS 18 Income Statement Simulator -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">TOOL A · 회계 변환</span>
+              <span class="text-xs text-slate-400">단위: 억 원</span>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">IFRS 18 손익계산서 변환 시뮬레이터</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5">
+              기업 유형을 선택하고 기준을 전환해 보세요. <strong>당기순이익은 동일</strong>하지만 영업이익이 어떻게 달라지는지 한눈에 확인할 수 있습니다.
+            </p>
+
+            <!-- Company Selector -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button onclick="setIfrsCompany('holding')" id="comp-holding" class="ifrs-comp-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">지주회사 A사</button>
+              <button onclick="setIfrsCompany('mfg')" id="comp-mfg" class="ifrs-comp-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">제조·수출 B사</button>
+              <button onclick="setIfrsCompany('const')" id="comp-const" class="ifrs-comp-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">부동산·건설 C사</button>
+            </div>
+
+            <!-- Standard Toggle -->
+            <div class="flex items-center justify-between bg-slate-900/80 p-2 rounded-xl border border-slate-700 mb-6">
+              <button onclick="setIfrsMode('old')" id="mode-old" class="w-1/2 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 transition">기존 (K-IFRS 1001호)</button>
+              <button onclick="setIfrsMode('new')" id="mode-new" class="w-1/2 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition">2027 (IFRS 18 적용)</button>
+            </div>
+
+            <!-- Dynamic Financial Table -->
+            <div id="ifrs-sim-output" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div id="ifrs-sim-insight" class="mt-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200 leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tool B: LRIM Stress Test Simulator -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">TOOL B · LRIM 모델</span>
+              <span class="text-xs text-slate-400">Land-RWA Impact Model</span>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">바젤Ⅲ × 부동산 가격 충격 스트레스 테스트</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5">
+              토지·부동산 가격 조정 시나리오를 선택하면 국내 5대 은행의 <strong>CET1(보통주자본비율), RWA 증가율, PF 부도율</strong> 변화를 시뮬레이션합니다.
+            </p>
+
+            <!-- Scenario Buttons -->
+            <div class="grid grid-cols-4 gap-2 mb-5">
+              <button onclick="setLrimScenario(0)" id="lrim-btn-0" class="lrim-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">기준 (0%)</button>
+              <button onclick="setLrimScenario(1)" id="lrim-btn-1" class="lrim-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">완만 (-10%)</button>
+              <button onclick="setLrimScenario(2)" id="lrim-btn-2" class="lrim-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">중간 (-20%)</button>
+              <button onclick="setLrimScenario(3)" id="lrim-btn-3" class="lrim-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">심각 (-30%)</button>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700 text-center">
+                <div class="text-[11px] text-slate-400">은행 CET1 비율</div>
+                <div id="lrim-cet1" class="text-xl font-black text-emerald-400 mt-1">12.6%</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700 text-center">
+                <div class="text-[11px] text-slate-400">RWA 증가율</div>
+                <div id="lrim-rwa" class="text-xl font-black text-amber-400 mt-1">+6.5%</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700 text-center">
+                <div class="text-[11px] text-slate-400">PF 부도율 추정</div>
+                <div id="lrim-pf" class="text-xl font-black text-red-400 mt-1">6.8%</div>
+              </div>
+            </div>
+
+            <!-- Chart 5: Dynamic LRIM Chart -->
+            <div class="h-56 relative bg-slate-900/50 rounded-xl p-3 border border-slate-700/70">
+              <canvas id="lrimChart"></canvas>
+            </div>
+          </div>
+
+          <div id="lrim-policy-note" class="mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: 전략적 제언 ==================== -->
+  <section id="strategy" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-bold tracking-wide mb-3">SECTION 05 · 실행 로드맵</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
+        2027 대전환을 기회로 바꾸는 전략적 제언
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        “부동산 담보보다 현금흐름을, 회계 착시보다 진짜 이익을.” 각 경제 주체별 핵심 대응 체크리스트입니다.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 1. Corporate CFO -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black">01</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">기업 (대기업·중소기업 CFO)</h3>
+            <p class="text-xs text-slate-500">재무·회계 투명화 및 자금조달 체질 개선</p>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>IFRS 18 사전 시뮬레이션:</strong> 2026년 결산 기준 섀도(Shadow) 손익계산서를 작성해 영업이익 변동폭과 은행 대출 약정(Covenant) 저촉 여부 선제 점검.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>MPM 거버넌스 구축:</strong> 조정영업이익 등 IR 지표의 산출 근거를 문서화하여 외부감사 대응 및 투자자 소통 일관성 확보.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>중소기업 현금흐름 데이터 표준화:</strong> 부동산 담보 의존을 줄이고 세금계산서·수출대금·매출채권 기반 신용평가(RW 85%) 적극 활용.</span></li>
+        </ul>
+      </div>
+
+      <!-- 2. Financial Institutions -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black">02</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">금융기관 (시중은행·저축은행·증권)</h3>
+            <p class="text-xs text-slate-500">RWA 최적화 및 생산적 금융 전환</p>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>현금흐름 기반 기업 심사 고도화:</strong> 담보 가치 평가 중심에서 벗어나 기술력·매출 안정성 기반의 생산금융(98.7조 원 여력) 심사 모델 확립.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>부동산 PF 자기자본 및 손실분담 강화:</strong> 토지비 브리지론과 본 PF를 분리 공시하고, 책임준공 등 부외 우발채무를 투명하게 관리.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>CET1 방어 스트레스 테스트 상시화:</strong> 지가 조정 시나리오별 RWA 민감도를 상시 점검하여 자본비율 급락 선제 차단.</span></li>
+        </ul>
+      </div>
+
+      <!-- 3. Individual Investors -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black">03</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">개인 투자자 (주식·채권)</h3>
+            <p class="text-xs text-slate-500">회계 착시 경계 및 본업 현금흐름 선별</p>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>2027년 1분기 ‘영업이익 착시’ 주의:</strong> 지주사의 영업이익 급감이나 일회성 자산 매각 기업의 영업이익 급증에 휘둘리지 말고 주석 병기 수치와 현금흐름표 동시 확인.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>생산이익 vs 지대이익 구분:</strong> 땅이나 자산 평가차익이 아니라 본업의 기술·수출 현금흐름이 탄탄한 밸류업 수혜주 중심 포트폴리오 재편.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>채권 신용 양극화 대응:</strong> 고금리 비우량 PF 관련 채권보다 우량 국채·AA급 이상 투자적격 회사채 중심의 방어적 접근.</span></li>
+        </ul>
+      </div>
+
+      <!-- 4. Policy Authorities -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black">04</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">정책 당국 (<span class="brand-yellow-light">토지와 자유</span> 제언)</h3>
+            <p class="text-xs text-slate-500">금융안정·회계투명성·자본배분 개혁</p>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>토지·부동산 익스포저 통합 공시제:</strong> 금융회사·상장사의 업무용/투자용 토지, PF 우발채무를 표준화 공시하여 지대 추구와 위험 은폐 차단.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>단계적 연착륙(전환경로 동기화):</strong> 급격한 신용경색을 막기 위해 은행 CET1·PF 연체율에 연동한 거시건전성 속도 조절 장치 가동.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>준헌법적 균형재정 및 생산금융 유도:</strong> 선심성 추경·관치금융을 배격하고, 부동산에 묶인 자본이 기술·제조·고용으로 흐르는 시장 질서 확립.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <div class="text-white font-black text-lg tracking-tight"><span class="brand-yellow-dark">토지와 자유</span> (LandnLiberty.kr)</div>
+          <p class="text-xs text-slate-400 mt-1">“노력의 열매는 개인에게, 땅의 이익은 국민에게, 금융의 위험은 숨김없이”</p>
+        </div>
+        <div class="text-xs text-slate-400 space-y-1">
+          <p><strong>참고 자료 및 출처:</strong> 바젤은행감독위원회(BCBS), 국제회계기준위원회(IASB), 금융위원회, 금융감독원, 한국은행, 한국금융연구원, <span class="brand-yellow-dark">토지와 자유</span>(LandnLiberty.kr) 자체 분석(LRIM)</p>
+          <p class="text-slate-500">※ 본 리포트의 시뮬레이션 수치는 2026년 말 기준 확정 고시 및 거시 전망을 토대로 작성된 정책·분석용 모델입니다.</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+        <span>© 2026 <span class="brand-yellow-dark">토지와 자유</span> · Land &amp; Liberty (LandnLiberty.kr). All rights reserved.</span>
+        <span>2027 금융·회계 OS 대전환 심층 리포트 v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC & CHARTS ==================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // 2. Analogy Switcher (Section 1)
+    function switchAnalogy(type) {
+      const baselBox = document.getElementById('analogy-basel');
+      const ifrsBox = document.getElementById('analogy-ifrs');
+      const btnBasel = document.getElementById('btn-analogy-basel');
+      const btnIfrs = document.getElementById('btn-analogy-ifrs');
+
+      if (type === 'basel') {
+        baselBox.classList.remove('hidden');
+        baselBox.classList.add('grid');
+        ifrsBox.classList.add('hidden');
+        ifrsBox.classList.remove('grid');
+        btnBasel.classList.add('tab-active');
+        btnBasel.classList.remove('text-slate-600');
+        btnIfrs.classList.remove('tab-active');
+        btnIfrs.classList.add('text-slate-600');
+      } else {
+        ifrsBox.classList.remove('hidden');
+        ifrsBox.classList.add('grid');
+        baselBox.classList.add('hidden');
+        baselBox.classList.remove('grid');
+        btnIfrs.classList.add('tab-active');
+        btnIfrs.classList.remove('text-slate-600');
+        btnBasel.classList.remove('tab-active');
+        btnBasel.classList.add('text-slate-600');
+      }
+    }
+
+    // 3. Section 3: 6-Domain Interactive Dashboard Data
+    const domainData = {
+      economy: {
+        badge: '거시경제 · 구조 전환',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        title: '1. 한국 경제: 부동산 편중 성장의 종언과 생산적 자본 배분',
+        summary: '2027년 실질 GDP 성장률은 약 3.1% 내외로 전망됩니다. 단기적으로는 부동산 PF 구조조정에 따른 건설투자 위축 진통이 불가피하나, 중장기적으로는 토지에 묶여 있던 신용이 제조·IT·수출·고용으로 이동하며 잠재성장률을 끌어올리는 구조적 전환기가 됩니다.',
+        metrics: [
+          { label: '2027 실질 GDP 전망', value: '~3.1%', desc: '수출·설비투자 회복 견인' },
+          { label: '생산금융 공급여력', value: '98.7조 원', desc: '부동산 → 기업금융 이동' },
+          { label: '핵심 리스크', value: 'PF 연착륙', desc: '건설·지방 경기 단기 둔화' }
+        ],
+        points: [
+          '담보 가치 상승에 기대어 성장하던 ‘부동산·건설 주도 성장 모델’이 바젤Ⅲ 규제로 구조적 한계에 봉착합니다.',
+          'IFRS 18을 통해 기업의 지대(토지) 수익과 생산(기술) 수익이 투명하게 구분되면서 자본시장의 자원 배분 효율성이 높아집니다.'
+        ]
+      },
+      finance: {
+        badge: '금융권 · 건전성 전쟁',
+        badgeColor: 'bg-blue-100 text-blue-800',
+        title: '2. 금융권: 5대 시중은행 CET1 방어 및 RWA 관리 대전',
+        summary: '2027년 Output Floor 72.5% 완성으로 은행권의 자본비율(CET1) 관리가 최우선 과제가 됩니다. 주담대(하한 20%)와 부동산 PF(150%) 취급은 보수화되는 반면, 우량 기업금융과 현금흐름 기반 중소기업 여신 경쟁이 치열해집니다.',
+        metrics: [
+          { label: 'Output Floor', value: '72.5%', desc: '내부모형 RWA 절감 제한' },
+          { label: 'PF/ADC 위험가중치', value: '150%', desc: '시행사 자기자본 상향 압박' },
+          { label: '주담대 RW 하한', value: '20%', desc: '2026.1부터 15%→20% 상향' }
+        ],
+        points: [
+          '부동산 PF 사업장의 실질 자기자본 비율 상향 및 책임준공·채무보증 등 부외 우발채무의 투명한 공시가 정착됩니다.',
+          '저축은행·캐피탈 등 제2금융권의 부동산 익스포저 정리가 가속화되며 금융권 전반의 옥석 가리기가 진행됩니다.'
+        ]
+      },
+      stock: {
+        badge: '주식 시장 · 밸류업 재평가',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        title: '3. 주식 시장: 2027년 1분기 ‘영업이익 착시 경계령’과 밸류업',
+        summary: 'IFRS 18 첫 실적 발표 시즌인 2027년 1분기에는 코스피 상장사 약 1/3의 영업이익이 변동하며 단기 혼선이 예상됩니다. 지주사·건설주의 변동성이 커지는 반면, 본업 현금흐름이 탄탄한 기업은 글로벌 비교가능성 제고로 밸류에이션 재평가(Re-rating)를 받게 됩니다.',
+        metrics: [
+          { label: '영업이익 20%↑ 변동', value: '263개사', desc: '코스피 상장사 기준' },
+          { label: '영업이익 100%↑ 변동', value: '63개사', desc: '지주사·자산매각 기업 집중' },
+          { label: '시장 키워드', value: '본업 현금흐름', desc: '회계 착시 제거 · 코리아 디스카운트 해소' }
+        ],
+        points: [
+          '지주회사는 자회사 배당·지분법이익이 투자 범주로 빠지며 영업이익이 급감해 보일 수 있으나, 주석 병기 수치와 배당 여력을 함께 봐야 합니다.',
+          '경영진 자체 성과지표(MPM)가 외부감사 대상에 편입되어 IR 자료의 신뢰도가 높아지고 외국인 자금 유입에 긍정적으로 작용합니다.'
+        ]
+      },
+      bond: {
+        badge: '채권 시장 · WGBI와 스프레드',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        title: '4. 채권 시장: WGBI 편입 이후 수급 안정과 회사채 양극화',
+        summary: '2026년 4~11월 세계국채지수(WGBI) 편입을 통해 약 75~90조 원 규모의 글로벌 패시브 자금이 유입된 이후, 2027년 국채 시장은 선진국 수준으로 안정화됩니다. 반면 회사채 시장은 우량채(AA↑)와 PF 관련 비우량채(A↓) 간 신용 스프레드가 극명하게 벌어집니다.',
+        metrics: [
+          { label: 'WGBI 유입 규모', value: '75~90조 원', desc: '2026.4~11 분할 유입 완료' },
+          { label: '국고채 3년물 범위', value: '3.3~4.1%', desc: '하향 안정화 및 바이백 효과' },
+          { label: '회사채 시장', value: '신용 양극화', desc: '우량채 강세 vs 비우량 PF채 약세' }
+        ],
+        points: [
+          '2027년 1분기 WGBI 패시브 자금 유입 종료 직후의 일시적 수요 공백은 고금리 국채 선제적 바이백과 균형재정 기조로 방어해야 합니다.',
+          '바젤Ⅲ 환경에서 은행과 기관투자자의 우량 국채·투자적격 회사채 선호가 뚜렷해집니다.'
+        ]
+      },
+      rate: {
+        badge: '금리 · 가산금리 양극화',
+        badgeColor: 'bg-red-100 text-red-800',
+        title: '5. 금리: 기준금리 정점 통과 속 ‘대출 가산금리 양극화’ 고착',
+        summary: '통화정책이 기준금리 3.5% 내외의 긴축 후반부를 지나 점진적 완화를 모색하더라도, 바젤Ⅲ RWA 규제에 따른 자본비용이 대출 가산금리에 반영되면서 차주별·용도별 금리 격차가 크게 벌어집니다.',
+        metrics: [
+          { label: '기준금리 기조', value: '3.5% 내외', desc: '긴축 후반부·완화 전환 모색' },
+          { label: '부동산·고LTV 금리', value: '상방 압력', desc: 'RW 상향분 가산금리 반영' },
+          { label: '생산금융 금리', value: '하방 안정', desc: '우량 기업·중소기업 우대' }
+        ],
+        points: [
+          '주택담보대출(RW 20%)과 부동산 PF(RW 150%)는 은행의 자본 적립 비용이 커져 기준금리가 내려도 대출금리 인하 폭이 제한적입니다.',
+          '반면 현금흐름이 검증된 제조·수출·기술 중소기업(RW 85%)과 투자적격 대기업(RW 65%)은 상대적으로 낮은 조달 금리를 적용받습니다.'
+        ]
+      },
+      inflation: {
+        badge: '물가 · 주거비 안정화',
+        badgeColor: 'bg-teal-100 text-teal-800',
+        title: '6. 물가: 소비자물가 2.4% 안정화와 부동산 거품 진정',
+        summary: '2027년 소비자물가(CPI) 상승률은 2026년 2.7%에서 2.4% 수준으로 점진적 안정화가 예상됩니다. 바젤Ⅲ 시행으로 부동산 시장으로의 과잉 유동성 공급이 차단되면서 주택가격과 임대료 상승 압력이 둔화되는 효과가 나타납니다.',
+        metrics: [
+          { label: '2026 CPI 전망', value: '2.7%', desc: '완만한 둔화 흐름' },
+          { label: '2027 CPI 전망', value: '2.4%', desc: '한국은행 목표치 근접' },
+          { label: '자산가격 영향', value: '거품 진정', desc: '부동산 유동성 축소 효과' }
+        ],
+        points: [
+          '가계 체감물가의 핵심인 주거비(전·월세) 및 상가 임대료의 투기적 상승 압력이 완화됩니다.',
+          '다만 은행권의 자본비용 전가와 글로벌 에너지·지정학적 변동성은 여전히 물가 상방 리스크로 관리해야 합니다.'
+        ]
+      }
+    };
+
+    function selectDomain(key) {
+      document.querySelectorAll('.domain-tab').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+        btn.classList.add('bg-white/15', 'text-slate-200');
+      });
+      const activeBtn = document.getElementById('tab-' + key);
+      activeBtn.classList.remove('bg-white/15', 'text-slate-200');
+      activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
+
+      const d = domainData[key];
+      const container = document.getElementById('domain-content');
+      container.innerHTML = `
+        <div class="flex flex-col lg:flex-row gap-8">
+          <div class="lg:w-7/12">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${d.badgeColor} mb-3">${d.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">${d.title}</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">${d.summary}</p>
+            <div class="space-y-3">
+              ${d.points.map(p => `
+                <div class="flex items-start gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                  <span class="text-emerald-600 font-black mt-0.5">▸</span>
+                  <p class="text-sm text-slate-700 leading-relaxed">${p}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lg:w-5/12 grid grid-cols-1 gap-3 content-start">
+            ${d.metrics.map(m => `
+              <div class="p-4 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-slate-400">${m.label}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">${m.desc}</div>
+                </div>
+                <div class="text-xl sm:text-2xl font-black text-emerald-400">${m.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Tool A: IFRS 18 Income Statement Simulator
+    const ifrsSimData = {
+      holding: {
+        name: '지주회사 A사',
+        old: { op: 1200, nonOp: -150, fin: -100, net: 750, note: '자회사 배당금(900억)과 브랜드 로열티(300억)가 모두 영업이익(1,200억)으로 계상됨.' },
+        new: { op: 300, inv: 900, fin: -250, net: 750, note: '자회사 배당·지분법이익(900억)이 [투자 범주]로 이동! 영업이익은 1,200억 → 300억(-75%)으로 급감하지만, 당기순이익(750억)은 동일합니다.' }
+      },
+      mfg: {
+        name: '제조·수출 대기업 B사',
+        old: { op: 2400, nonOp: 350, fin: -200, net: 1950, note: '본업 영업이익 2,400억 외에 유휴 공장 매각차익(350억)이 영업외수익으로 분리됨.' },
+        new: { op: 2750, inv: 50, fin: -250, net: 1950, note: '유형자산 처분손익(350억)이 [영업 범주]에 포함되면서 영업이익이 2,400억 → 2,750억(+14.6%)으로 증가해 보이는 일회성 착시 발생!' }
+      },
+      const: {
+        name: '부동산 개발·건설사 C사',
+        old: { op: 850, nonOp: -220, fin: -330, net: 230, note: '시공 이익 850억, PF 이자비용 및 투자부동산 평가손실이 영업외로 분산 표기됨.' },
+        new: { op: 630, inv: 100, fin: -430, net: 230, note: '일부 자산손상·대손이 [영업 범주]에 반영되고 PF 차입금 이자비용이 [재무 범주]에 명확히 분리되어 본업 수익성과 이자 부담이 적나라하게 드러납니다.' }
+      }
+    };
+
+    let currentIfrsComp = 'holding';
+    let currentIfrsMode = 'new';
+
+    function setIfrsCompany(comp) {
+      currentIfrsComp = comp;
+      document.querySelectorAll('.ifrs-comp-btn').forEach(b => {
+        b.classList.remove('bg-amber-500', 'text-slate-950');
+        b.classList.add('bg-slate-700', 'text-slate-200');
+      });
+      const active = document.getElementById('comp-' + comp);
+      active.classList.remove('bg-slate-700', 'text-slate-200');
+      active.classList.add('bg-amber-500', 'text-slate-950');
+      renderIfrsSim();
+    }
+
+    function setIfrsMode(mode) {
+      currentIfrsMode = mode;
+      const btnOld = document.getElementById('mode-old');
+      const btnNew = document.getElementById('mode-new');
+      if (mode === 'old') {
+        btnOld.classList.add('bg-slate-700', 'text-white', 'shadow');
+        btnOld.classList.remove('text-slate-400');
+        btnNew.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+        btnNew.classList.add('text-slate-400');
+      } else {
+        btnNew.classList.add('bg-emerald-600', 'text-white', 'shadow');
+        btnNew.classList.remove('text-slate-400');
+        btnOld.classList.remove('bg-slate-700', 'text-white', 'shadow');
+        btnOld.classList.add('text-slate-400');
+      }
+      renderIfrsSim();
+    }
+
+    function renderIfrsSim() {
+      const data = ifrsSimData[currentIfrsComp][currentIfrsMode];
+      const out = document.getElementById('ifrs-sim-output');
+      const insight = document.getElementById('ifrs-sim-insight');
+
+      if (currentIfrsMode === 'old') {
+        out.innerHTML = `
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+            <span class="text-sm font-bold text-emerald-400">영업이익 (현행 기준)</span>
+            <span class="text-lg font-black text-white">${data.op.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/60 border border-slate-700/60">
+            <span class="text-sm text-slate-300">기타영업외손익</span>
+            <span class="text-base font-bold text-slate-200">${data.nonOp > 0 ? '+' : ''}${data.nonOp.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/60 border border-slate-700/60">
+            <span class="text-sm text-slate-300">금융손익 (이자 등)</span>
+            <span class="text-base font-bold text-red-400">${data.fin.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-700/50">
+            <span class="text-sm font-bold text-emerald-300">당기순이익 (법인세 차감 후)</span>
+            <span class="text-lg font-black text-emerald-300">${data.net.toLocaleString()}억 원</span>
+          </div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/90 border border-amber-500/60">
+            <span class="text-sm font-bold text-amber-400">1. 영업 범주 (영업이익)</span>
+            <span class="text-lg font-black text-amber-300">${data.op.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/60 border border-blue-500/40">
+            <span class="text-sm text-blue-300">2. 투자 범주 (배당·지분법 등)</span>
+            <span class="text-base font-bold text-blue-300">${data.inv > 0 ? '+' : ''}${data.inv.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-slate-900/60 border border-red-500/40">
+            <span class="text-sm text-red-300">3. 재무 범주 (차입금 이자 등)</span>
+            <span class="text-base font-bold text-red-400">${data.fin.toLocaleString()}억 원</span>
+          </div>
+          <div class="flex justify-between items-center p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-700/50">
+            <span class="text-sm font-bold text-emerald-300">당기순이익 (기존과 100% 동일)</span>
+            <span class="text-lg font-black text-emerald-300">${data.net.toLocaleString()}억 원</span>
+          </div>
+        `;
+      }
+      insight.innerHTML = `<strong>[분석 인사이트]</strong> ${data.note}`;
+    }
+
+    // 5. Tool B: LRIM Stress Test Simulator
+    const lrimScenarios = [
+      {
+        label: '기준 (0%)',
+        cet1: 13.4, rwa: 0.0, pf: 3.2,
+        note: '<strong>[안정 국면]</strong> 5대 시중은행 평균 CET1 비율 13.4%로 규제 하한선(10.5% 내외) 대비 충분한 자본 여력을 보유하고 있습니다.'
+      },
+      {
+        label: '완만한 조정 (-10%)',
+        cet1: 12.6, rwa: 6.5, pf: 6.8,
+        note: '<strong>[관리 가능 구간]</strong> 지가 10% 하락 시 RWA가 +6.5% 상승하나, 은행 자체 충당금과 생산금융 전환 여력으로 충분히 흡수 가능합니다.'
+      },
+      {
+        label: '중간 충격 (-20%)',
+        cet1: 11.4, rwa: 14.8, pf: 14.5,
+        note: '<strong>[주의·속도조절 구간]</strong> PF 부도율이 14.5%로 급등하며 건설사 현금흐름이 악화됩니다. <strong>담보 재평가 2~3년 분산 반영 및 부실 PF 선제 구조조정</strong>이 필수입니다.'
+      },
+      {
+        label: '심각한 충격 (-30%)',
+        cet1: 9.8, rwa: 26.2, pf: 27.0,
+        note: '<strong>[시스템 경보 구간]</strong> CET1이 10% 선을 하회하며 자본확충 압박이 커집니다. <strong>경기안정화 준비금 가동, 주담대 RW 탄력 조정(전환경로 동기화)</strong> 등 비상 방파제가 즉시 작동해야 합니다.'
+      }
+    ];
+
+    let lrimChartInstance = null;
+
+    function setLrimScenario(idx) {
+      document.querySelectorAll('.lrim-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.classList.remove('bg-slate-700', 'text-slate-200');
+          b.classList.add(idx >= 2 ? 'bg-red-600' : 'bg-emerald-600', 'text-white');
+        } else {
+          b.classList.remove('bg-emerald-600', 'bg-red-600', 'text-white');
+          b.classList.add('bg-slate-700', 'text-slate-200');
+        }
+      });
+
+      const s = lrimScenarios[idx];
+      document.getElementById('lrim-cet1').textContent = s.cet1.toFixed(1) + '%';
+      document.getElementById('lrim-cet1').className = 'text-xl font-black mt-1 ' + (s.cet1 < 10.5 ? 'text-red-400' : s.cet1 < 12 ? 'text-amber-400' : 'text-emerald-400');
+      document.getElementById('lrim-rwa').textContent = (s.rwa > 0 ? '+' : '') + s.rwa.toFixed(1) + '%';
+      document.getElementById('lrim-pf').textContent = s.pf.toFixed(1) + '%';
+      document.getElementById('lrim-policy-note').innerHTML = s.note;
+
+      if (lrimChartInstance) {
+        lrimChartInstance.data.datasets[0].data = [s.cet1, s.rwa, s.pf];
+        lrimChartInstance.data.datasets[0].backgroundColor = [
+          s.cet1 < 10.5 ? '#EF4444' : '#10B981',
+          '#F59E0B',
+          '#DC2626'
+        ];
+        lrimChartInstance.update();
+      }
+    }
+
+    // 6. Initialize All Charts on DOMContentLoaded
+    window.addEventListener('DOMContentLoaded', () => {
+      Chart.defaults.font.family = "'Pretendard', 'Noto Sans KR', sans-serif";
+
+      // Chart 1: Basel III RW & Output Floor
+      new Chart(document.getElementById('baselChart'), {
+        type: 'bar',
+        data: {
+          labels: ['주담대 하한\n(2026.1↑)', '투자적격\n대기업', 'Output Floor\n(2027 완성)', '무등급\n중소기업', '부동산 PF\n·ADC 대출'],
+          datasets: [{
+            label: '적용 비율 / 위험가중치 (%)',
+            data: [20, 65, 72.5, 85, 150],
+            backgroundColor: ['#D97706', '#2563EB', '#0F172A', '#059669', '#DC2626'],
+            borderRadius: 8,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 170, grid: { color: '#E2E8F0' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+
+      // Chart 2A: IFRS 18 KOSPI Doughnut
+      new Chart(document.getElementById('ifrsDoughnutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['변동 없음/미미 (~67%)', '20%~100% 변동 (200개사)', '100% 이상 급변 (63개사)'],
+          datasets: [{
+            data: [537, 200, 63],
+            backgroundColor: ['#CBD5E1', '#F59E0B', '#DC2626'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+            title: { display: true, text: '코스피 영업이익 변동 분포', font: { size: 11, weight: 'bold' } }
+          }
+        }
+      });
+
+      // Chart 2B: IFRS 18 Sector Impact Horizontal Bar
+      new Chart(document.getElementById('ifrsSectorChart'), {
+        type: 'bar',
+        data: {
+          labels: ['지주회사', '건설·부동산', '금융·보험', '제조·IT'],
+          datasets: [{
+            label: '영향도 지수 (100점 만점)',
+            data: [95, 84, 72, 42],
+            backgroundColor: ['#DC2626', '#D97706', '#2563EB', '#059669'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: '업종별 IFRS 18 영향도', font: { size: 11, weight: 'bold' } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 100, grid: { color: '#E2E8F0' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+
+      // Chart 3: Corporate Radar Chart (Large vs SME)
+      new Chart(document.getElementById('corporateRadarChart'), {
+        type: 'radar',
+        data: {
+          labels: ['자금조달 안정성', '회계 투명성 제고', 'ERP·공시 비용부담', '부동산·PF 리스크', '현금흐름 평가 수혜', '밸류에이션 재평가'],
+          datasets: [
+            {
+              label: '대기업 (코스피·지주)',
+              data: [88, 90, 82, 65, 70, 85],
+              backgroundColor: 'rgba(15, 23, 42, 0.2)',
+              borderColor: '#0F172A',
+              pointBackgroundColor: '#0F172A',
+              borderWidth: 2
+            },
+            {
+              label: '중소기업 (제조·수출)',
+              data: [62, 68, 75, 78, 92, 60],
+              backgroundColor: 'rgba(5, 150, 105, 0.22)',
+              borderColor: '#059669',
+              pointBackgroundColor: '#059669',
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { stepSize: 20, display: false },
+              pointLabels: { font: { size: 11, weight: 'bold' }, color: '#334155' }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 12, weight: 'bold' } } }
+          }
+        }
+      });
+
+      // Chart 4: 2025~2027 Macro Outlook Combined Chart
+      new Chart(document.getElementById('macroChart'), {
+        type: 'bar',
+        data: {
+          labels: ['2025년 (실적)', '2026년 (추정)', '2027년 (전망)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: '실질 GDP 성장률 (%)',
+              data: [2.2, 2.6, 3.1],
+              backgroundColor: 'rgba(5, 150, 105, 0.8)',
+              borderRadius: 8,
+              barPercentage: 0.45,
+              order: 2
+            },
+            {
+              type: 'line',
+              label: '소비자물가 CPI 상승률 (%)',
+              data: [2.5, 2.7, 2.4],
+              borderColor: '#D97706',
+              backgroundColor: '#D97706',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 5,
+              order: 1
+            },
+            {
+              type: 'line',
+              label: '국고채 3년물 평균 금리 (%)',
+              data: [3.4, 3.7, 3.5],
+              borderColor: '#0F172A',
+              backgroundColor: '#0F172A',
+              borderWidth: 3,
+              borderDash: [5, 5],
+              tension: 0.3,
+              pointRadius: 5,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 12, weight: 'bold' } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 4.5, grid: { color: '#E2E8F0' }, ticks: { callback: v => v + '%' } },
+            x: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+          }
+        }
+      });
+
+      // Chart 5: Dynamic LRIM Simulator Chart
+      lrimChartInstance = new Chart(document.getElementById('lrimChart'), {
+        type: 'bar',
+        data: {
+          labels: ['은행 CET1 비율 (%)', 'RWA 증가율 (%)', 'PF 부도율 (%)'],
+          datasets: [{
+            label: '시나리오별 추정치 (%)',
+            data: [12.6, 6.5, 6.8],
+            backgroundColor: ['#10B981', '#F59E0B', '#DC2626'],
+            borderRadius: 8,
+            barPercentage: 0.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 30,
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { color: '#CBD5E1', callback: v => v + '%' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#F1F5F9', font: { size: 11, weight: 'bold' } }
+            }
+          }
+        }
+      });
+
+      // Initialize default interactive states
+      selectDomain('economy');
+      renderIfrsSim();
+      setLrimScenario(1);
+    });
+  </script>
+</body>
+</html>

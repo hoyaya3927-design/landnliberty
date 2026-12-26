@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIS 규제의 변화와 4대 금융위기 비교: 1997 · 2008 · 2020 코로나19 · 2026~2027 AI발 위기</title>
+
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js 4.4.1 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 58%, #0f172a 100%);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+    @media (min-width: 768px) {
+      .chart-box {
+        height: 360px;
+      }
+    }
+    /* '토지와 자유' 노란 굵은 글씨 강조 스타일 */
+    .brand-yellow-dark {
+      color: #facc15 !important;
+      font-weight: 800 !important;
+    }
+    .brand-yellow-light {
+      color: #b45309 !important;
+      font-weight: 800 !important;
+      background-color: #fef08a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- =====================================================================
+       상단 고정 내비게이션 & 모바일 햄버거 메뉴
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#overview" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg">
+            BIS
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm tracking-tight"><span class="brand-yellow-dark">토지와 자유</span></span>
+            <span class="block text-[11px] text-slate-400">금융위기·BIS 통합 리포트</span>
+          </div>
+        </a>
+        <!-- 데스크톱 메뉴 7개 -->
+        <nav class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-medium">
+          <a href="#bis-change" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">BIS 규제 변화</a>
+          <a href="#crises-compare" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">4대 위기 비교</a>
+          <a href="#covid-response" class="px-2.5 py-2 rounded-lg text-amber-300 hover:text-amber-200 hover:bg-amber-950/50 transition">코로나19 대응</a>
+          <a href="#svb-special" class="px-2.5 py-2 rounded-lg text-rose-300 hover:text-rose-200 hover:bg-rose-950/60 transition font-bold">SVB 파산 특집</a>
+          <a href="#ai-transmission" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">AI발 위기 전이</a>
+          <a href="#responses" class="px-2.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition">각국 대응·방파제</a>
+          <a href="#simulator" class="px-2.5 py-2 rounded-lg text-emerald-300 hover:text-emerald-200 hover:bg-emerald-950/60 transition">2027 시뮬레이터</a>
+        </nav>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#bis-change" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">① BIS 규제 변화 (1988~2028)</a>
+      <a href="#crises-compare" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">② 4대 금융위기 심층 비교</a>
+      <a href="#covid-response" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-amber-300 bg-amber-950/30 hover:bg-amber-950/60">③ 코로나19 3대 축 대응 (정부·중앙은행·BIS)</a>
+      <a href="#svb-special" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-bold text-rose-300 bg-rose-950/40 hover:bg-rose-950/70">④ 특집: 2023 실리콘밸리뱅크(SVB) 파산 분석</a>
+      <a href="#ai-transmission" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">⑤ AI발 위기 전이 경로</a>
+      <a href="#responses" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800">⑥ 각국 대응 매트릭스 &amp; 5대 방파제</a>
+      <a href="#simulator" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-950/40 hover:bg-emerald-950/70">⑦ 실시간 2027 시뮬레이터</a>
+    </div>
+  </header>
+<nav class="ll-sitetabs" aria-label="사이트 서브탭" style="background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25)"><div style="max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:12.5px;font-weight:700;line-height:1.4"><a href="index.html" style="color:#94a3b8;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지와 자유</a><a href="index.html#/home#dividend" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지배당 계산</a><a href="index.html#/home#lineage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">K-보수주의 3.0</a><a href="index.html#/home#usage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">디지털 대동법</a><span aria-hidden="true" style="flex:0 0 auto;width:1px;height:16px;background:rgba(148,163,184,.35)"></span><a href="01_2027-2028_future_tax_policy_package.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2027–2028 거시경제 전망</a><a href="02_2027_finance_great_shift_ifrs18.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">글로벌 금융·회계 패러다임 전환</a><a href="03_BIS_global_finance_regulation_change.html" aria-current="page" style="color:#5eead4;background:rgba(20,184,166,.18);text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">BIS 규제의 변화와 4대 금융위기 비교</a><a href="04_2028-2030_global_finance_risk_report.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2028-2030 글로벌 복합 금융위기 리포트</a></div></nav>
+
+  <!-- =====================================================================
+       히어로 섹션 (다크 네이비 그라데이션 + 4대 KPI + 4단계 SVG 아키텍처)
+       ===================================================================== -->
+  <section id="overview" class="relative overflow-hidden hero-gradient text-white">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- 좌측 타이틀 -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-slate-200 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+            <span class="brand-yellow-dark">토지와 자유</span> 특별 정책 리포트 · 2026년 12월 기준
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight leading-[1.2]">
+            BIS 규제의 변화와<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400">
+              4대 금융위기 비교
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            1997 외환위기 · 2008 글로벌 금융위기 · <strong class="text-amber-300">2020 코로나19 팬데믹</strong> · 2026~2027 AI발 완만한 금융위기 초입.<br />
+            코로나19 당시 각국 정부·중앙은행·BIS의 역대 최대 공조가 어떻게 단기 붕괴를 막고, 동시에 2027년 고금리·부채·AI 거품의 도화선이 되었는지 심층 해부합니다.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#covid-response" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+              코로나19 3대 축 대응 보기 →
+            </a>
+            <a href="#simulator" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm backdrop-blur transition">
+              2027 스트레스 시뮬레이터
+            </a>
+          </div>
+        </div>
+
+        <!-- 우측 인라인 SVG 아키텍처 다이어그램 (4단계 흐름) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-900/90 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">4대 금융위기 × 바젤 규제 변화 흐름</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">1997 → 2027</span>
+            </div>
+            <svg viewBox="0 0 460 245" class="w-full h-auto" role="img" aria-label="1997 바젤1에서 2020 코로나19 유예를 거쳐 2027 바젤3 엔드게임으로 이어지는 4단계 변화 흐름도">
+              <defs>
+                <linearGradient id="heroLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f43f5e" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="68%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="heroArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <g stroke="#1e293b" stroke-width="1">
+                <line x1="16" y1="45" x2="444" y2="45" />
+                <line x1="16" y1="95" x2="444" y2="95" />
+                <line x1="16" y1="145" x2="444" y2="145" />
+                <line x1="16" y1="190" x2="444" y2="190" />
+              </g>
+              <path d="M 48 168 L 168 118 L 288 84 L 412 50 L 412 190 L 48 190 Z" fill="url(#heroArea)" />
+              <path d="M 48 168 L 168 118 L 288 84 L 412 50" fill="none" stroke="url(#heroLine)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 노드 1: 1997 -->
+              <circle cx="48" cy="168" r="6.5" fill="#f43f5e" stroke="#fff" stroke-width="2" />
+              <rect x="8" y="198" width="96" height="40" rx="7" fill="#1e293b" stroke="#f43f5e" />
+              <text x="56" y="214" text-anchor="middle" font-size="10" font-weight="800" fill="#fda4af">1997 외환</text>
+              <text x="56" y="229" text-anchor="middle" font-size="9" fill="#cbd5e1">바젤Ⅰ · 7.04%</text>
+
+              <!-- 노드 2: 2008 -->
+              <circle cx="168" cy="118" r="6.5" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+              <rect x="118" y="198" width="100" height="40" rx="7" fill="#1e293b" stroke="#f59e0b" />
+              <text x="168" y="214" text-anchor="middle" font-size="10" font-weight="800" fill="#fcd34d">2008 금융</text>
+              <text x="168" y="229" text-anchor="middle" font-size="9" fill="#cbd5e1">바젤Ⅱ → Ⅲ</text>
+
+              <!-- 노드 3: 2020 코로나19 -->
+              <circle cx="288" cy="84" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2" />
+              <rect x="232" y="198" width="108" height="40" rx="7" fill="#1e293b" stroke="#38bdf8" />
+              <text x="286" y="214" text-anchor="middle" font-size="10" font-weight="800" fill="#7dd3fc">2020 코로나19</text>
+              <text x="286" y="229" text-anchor="middle" font-size="9" fill="#cbd5e1">1년 유예·QE 폭발</text>
+
+              <!-- 노드 4: 2027 -->
+              <circle cx="412" cy="50" r="7.5" fill="#10b981" stroke="#fff" stroke-width="2.5" />
+              <rect x="350" y="198" width="104" height="40" rx="7" fill="#1e293b" stroke="#10b981" />
+              <text x="402" y="214" text-anchor="middle" font-size="10" font-weight="800" fill="#6ee7b7">2027 AI 조정</text>
+              <text x="402" y="229" text-anchor="middle" font-size="9" fill="#cbd5e1">바젤Ⅲ 엔드게임</text>
+
+              <!-- 상단 안내 -->
+              <rect x="195" y="12" width="248" height="25" rx="6" fill="rgba(250,204,21,0.14)" stroke="#facc15" />
+              <text x="319" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde047">2020 유동성 유산 → 2027 고금리·부채·AI 충돌</text>
+            </svg>
+            <!-- SVG 도식 해설(읽는 법) -->
+            <div class="mt-3 p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300 leading-relaxed">
+              <p class="font-bold text-cyan-300 mb-1">💡 SVG 도식 해설 (읽는 법)</p>
+              <p>좌측(1997)에서 우측(2027)으로 올라가는 우상향 곡선은 4차례 금융위기를 거치며 글로벌 바젤 자본·유동성 규제가 단계적으로 강화되어 온 궤적을 보여줍니다. 특히 2020년 코로나19 시기의 한시적 유예와 유동성 폭발이 2027년 고금리·부채·AI 거품과 충돌하며 바젤Ⅲ 엔드게임으로 귀결되는 흐름을 한눈에 파악할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 핵심 KPI 4개 카드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-5 hover:border-rose-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300">1997 한국 은행 BIS</span>
+            <span class="text-xs text-slate-400">자본 붕괴</span>
+          </div>
+          <p class="text-2xl font-black text-white">7.04%</p>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">위기 직전 자본 붕괴로 8% 미달, 5개 은행 퇴출 및 IMF 구제금융 촉발.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/80 border border-amber-500/50 p-5 hover:border-amber-400 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">2020 코로나19 투입</span>
+            <span class="text-xs text-slate-400">역대 최대 공조</span>
+          </div>
+          <p class="text-xl sm:text-2xl font-black text-white">미 5조$+ / 한 175조+</p>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">초저금리·무제한 QE 및 바젤Ⅲ 최종안 1년 유예로 단기 붕괴 차단.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-5 hover:border-blue-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">2026~2027 Output Floor</span>
+            <span class="text-xs text-slate-400">규제 강화</span>
+          </div>
+          <p class="text-2xl font-black text-white">70% → 72.5%</p>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">2028년 최종 완성. 위험가중치 하한 강화 및 한국 주담대 20%·PF 150%.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-5 hover:border-emerald-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">2026 한국 WGBI 편입</span>
+            <span class="text-xs text-slate-400">대외 방파제</span>
+          </div>
+          <p class="text-2xl font-black text-white">75~90조 원</p>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">국채 안정 방파제 유입 vs 글로벌 부채·AI 과잉투자 리스크 대치.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 1: BIS 규제의 변화 (1988~2028) — SVG 1 + 5단계 테이블 + 차트 1
+       ===================================================================== -->
+  <section id="bis-change" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600">Section 01 · BIS Regulatory Transformation</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">BIS 규제의 변화 (1988~2028)</h2>
+      <p class="text-slate-600 mt-3 text-base leading-relaxed">
+        1997년 외환위기, 2008년 글로벌 금융위기, 2020년 코로나19 팬데믹을 거치며 BIS 바젤 규제는
+        ‘자본 강화 → 유동성 방벽 → 위기 시 한시 유연화 → 최종 Output Floor 및 비은행 감시’로 변화를 거듭해 왔습니다.
+      </p>
+    </div>
+
+    <!-- [한국어 인라인 SVG 1]: 위기 → BIS 규제 변화 피드백 루프 -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold text-blue-600 uppercase">Infographic 01 · Crisis-to-Regulation Feedback Loop</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">위기 → BIS 규제 변화 피드백 루프 (1997 · 2008 · 2020 · 2026~2027)</h3>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">SVG 피드백 루프</span>
+      </div>
+
+      <!-- SVG(Scalable Vector Graphics)란? 안내 토글 박스 -->
+      <details class="mb-5 rounded-xl bg-blue-50/70 border border-blue-200 p-4 text-xs sm:text-sm text-slate-700">
+        <summary class="font-extrabold text-blue-900 cursor-pointer select-none">
+          ℹ️ SVG(Scalable Vector Graphics)란? — 본 리포트의 모든 도식이 선명하고 깨지지 않는 이유 (클릭하여 펼치기)
+        </summary>
+        <p class="mt-2.5 leading-relaxed text-slate-700">
+          <strong>SVG</strong>는 점(픽셀)의 집합으로 저장되는 일반 사진(JPG·PNG)과 달리, <strong>수학적 좌표와 도형·텍스트 코드</strong>로 그려지는 웹 표준 벡터 그래픽입니다.
+          스마트폰이나 대형 모니터에서 아무리 확대해도 글자와 선이 전혀 깨지지 않으며, 도식 안의 <strong>한국어 텍스트를 브라우저에서 직접 검색·복사</strong>할 수 있습니다.
+          또한 외부 이미지 서버에 의존하지 않고 HTML 파일 내부에 직접 내장되어 있어 <strong>링크 끊김(엑스박스) 없이 영구적으로 빠르고 안정적인 열람</strong>이 가능합니다.
+        </p>
+      </details>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 980 235" class="w-full min-w-[760px] h-auto" role="img" aria-label="4대 위기에 따른 BIS 규제 변화 피드백 루프">
+          <defs>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+            </marker>
+          </defs>
+
+          <!-- 1997 -->
+          <rect x="14" y="24" width="215" height="126" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2" />
+          <text x="121" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">① 1997 외환위기</text>
+          <text x="121" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">자본적정성 붕괴</text>
+          <text x="121" y="98" text-anchor="middle" font-size="10.5" fill="#334155">바젤Ⅰ 획일적 가중치 한계</text>
+          <text x="121" y="118" text-anchor="middle" font-size="10.5" fill="#334155">→ 바젤Ⅱ(신용차등) 촉발</text>
+
+          <line x1="232" y1="87" x2="258" y2="87" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" />
+
+          <!-- 2008 -->
+          <rect x="262" y="24" width="215" height="126" rx="14" fill="#fefce8" stroke="#fcd34d" stroke-width="2" />
+          <text x="369" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">② 2008 GFC</text>
+          <text x="369" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">유동성·완충자본 신설</text>
+          <text x="369" y="98" text-anchor="middle" font-size="10.5" fill="#334155">내부모형 실패·MBS 동결</text>
+          <text x="369" y="118" text-anchor="middle" font-size="10.5" fill="#334155">→ 바젤Ⅲ(CET1·LCR·NSFR)</text>
+
+          <line x1="480" y1="87" x2="506" y2="87" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" />
+
+          <!-- 2020 코로나19 -->
+          <rect x="510" y="24" width="215" height="126" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" />
+          <text x="617" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">③ 2020 코로나19</text>
+          <text x="617" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">규제 한시 유연화 검증</text>
+          <text x="617" y="98" text-anchor="middle" font-size="10.5" fill="#334155">최종안 1년 유예·CCyB 0%</text>
+          <text x="617" y="118" text-anchor="middle" font-size="10.5" fill="#334155">→ 완충자본 낙인효과 확인</text>
+
+          <line x1="728" y1="87" x2="754" y2="87" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" />
+
+          <!-- 2026~2027 -->
+          <rect x="758" y="24" width="208" height="126" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+          <text x="862" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#34d399">④ 2026~27 AI·부채</text>
+          <text x="862" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#facc15">엔드게임 &amp; NBFI 감시</text>
+          <text x="862" y="98" text-anchor="middle" font-size="10.5" fill="#e2e8f0">Output Floor 72.5%·PF 150%</text>
+          <text x="862" y="118" text-anchor="middle" font-size="10.5" fill="#e2e8f0">→ 비은행·사모신용 전이</text>
+
+          <!-- 하단 피드백 루프 -->
+          <path d="M 862 154 L 862 200 L 121 200 L 121 156" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrRose)" />
+          <rect x="315" y="185" width="350" height="28" rx="14" fill="#ffffff" stroke="#fda4af" />
+          <text x="490" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">은행 규제 강화·유동성 누적 → 비은행·자산시장으로 새 위험 이동</text>
+        </svg>
+      </div>
+      <!-- SVG 도식 해설(읽는 법) -->
+      <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="font-bold text-slate-900 mb-1">💡 SVG 도식 해설 (읽는 법)</p>
+        <p>상단의 <strong>파란색 실선 화살표</strong>는 각 금융위기가 발생했을 때 BIS가 기존 규제의 허점을 보완하며 바젤Ⅰ → Ⅱ → Ⅲ → 엔드게임으로 규제를 강화해 온 정방향 흐름을 뜻합니다. 하단의 <strong>붉은색 점선 피드백 화살표</strong>는 은행권 규제가 촘촘해질수록 위험이 규제가 덜한 비은행(NBFI)·사모신용·부동산 자산시장으로 이동하는 ‘풍선효과’를 경고합니다.</p>
+      </div>
+    </div>
+
+    <!-- 5단계 바젤 규제 비교 테이블 -->
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-10">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-base font-extrabold">바젤 규제 5단계 비교 (바젤Ⅰ ~ 코로나19 한시 완화 ~ 바젤Ⅲ 엔드게임)</h3>
+        <span class="text-xs text-slate-400">가로 스크롤 지원</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[920px]">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3.5 font-bold w-32">구분</th>
+              <th class="p-3.5 font-bold">바젤Ⅰ (1988)</th>
+              <th class="p-3.5 font-bold">바젤Ⅱ (2004)</th>
+              <th class="p-3.5 font-bold">바젤Ⅲ (2010)</th>
+              <th class="p-3.5 font-bold bg-amber-50 text-amber-900">코로나19 한시 완화 (2020~2022)</th>
+              <th class="p-3.5 font-bold text-blue-700">바젤Ⅲ 엔드게임 (2023~2028)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3.5 font-bold bg-slate-50">핵심 목표</td>
+              <td class="p-3.5">국제 은행 최소 자본 8% 확립</td>
+              <td class="p-3.5">3대 축·내부등급법(IRB) 도입</td>
+              <td class="p-3.5">CET1·완충자본·LCR·NSFR 신설</td>
+              <td class="p-3.5 bg-amber-50/50 font-semibold text-amber-950">팬데믹 신용경색 방지 및 실물 유동성 공급</td>
+              <td class="p-3.5 font-semibold text-blue-900">내부모형 편차 차단·현금흐름 중심 여신</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold bg-slate-50">주요 조치</td>
+              <td class="p-3.5">단순 5단계 위험가중치(0~100%)</td>
+              <td class="p-3.5">신용·시장·운영위험 세분화</td>
+              <td class="p-3.5">자본의 질 강화, 레버리지 비율 도입</td>
+              <td class="p-3.5 bg-amber-50/50 leading-relaxed">
+                <strong>2020.03.27 GHOS</strong> 최종안 1년 유예(2023.01), Output Floor 2028.01 연장, CCyB·CCoB·LCR 사용 허용, <strong>IFRS 9 ECL 5년 경과조치 리셋</strong>, SLR 지급준비금 제외
+              </td>
+              <td class="p-3.5 leading-relaxed">Output Floor 70→72.5%(2028 완성), 부동산 PF(ADC) 150%, 한국 주담대 하한 20%</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold bg-slate-50">한계·교훈</td>
+              <td class="p-3.5 text-rose-700">유동성·단기외채 사각지대</td>
+              <td class="p-3.5 text-rose-700">파생상품 위험 과소평가</td>
+              <td class="p-3.5 text-rose-700">비은행(NBFI) 풍선효과</td>
+              <td class="p-3.5 bg-amber-50/50 text-amber-900">시장 낙인효과로 완충자본 미활용·좀비기업 연명</td>
+              <td class="p-3.5 text-slate-700">비은행 사모신용·지방 담보 경색 관리 과제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- [Chart.js 1]: 한국 은행권 BIS 총자본비율 및 CET1 비율 장기 추이 -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="mb-4">
+        <span class="text-xs font-bold text-blue-600 uppercase">Chart 01 · Korea Banking Capital Trend (1997~2027E)</span>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-1">한국 은행권 BIS 총자본비율 및 CET1 비율 장기 추이 (%)</h3>
+        <p class="text-xs text-slate-500 mt-1">1997(7.04%) → 2008(12.3%) → 2020 코로나19(15.0%대 방어 vs 만기연장 잠재부실) → 2027E(15.8% · Output Floor 압력)</p>
+      </div>
+      <div class="chart-box">
+        <canvas id="chartKoreaBIS"></canvas>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-3">* 출처: 금융감독원 은행경영통계(1997~2025), <span class="brand-yellow-light">토지와 자유</span> 2026~2027E 추정치.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 2: 4대 금융위기 심층 비교 (인터랙티브 4탭 + 6축 레이더 차트)
+       ===================================================================== -->
+  <section id="crises-compare" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600">Section 02 · 4 Major Financial Crises</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">4대 금융위기 심층 비교</h2>
+        <p class="text-slate-600 mt-3 text-base leading-relaxed">
+          4개 위기 탭을 전환하며 각 시기별 4단계 타임라인과 6축 리스크 프로파일의 구조적 차이를 확인하세요.
+        </p>
+      </div>
+
+      <!-- 인터랙티브 4개 탭 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-8" role="tablist">
+        <button data-crisis-tab="c1997" class="crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">① 1997 외환위기</button>
+        <button data-crisis-tab="c2008" class="crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">② 2008 글로벌 금융위기</button>
+        <button data-crisis-tab="c2020" class="crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-md transition">③ 2020~2022 코로나19</button>
+        <button data-crisis-tab="c2027" class="crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">④ 2026~2027 AI발 위기</button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- 좌측: 선택된 위기 상세 + 4단계 타임라인 -->
+        <div id="crisis-detail-panel" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <!-- JS 동적 렌더링 -->
+        </div>
+
+        <!-- 우측: [Chart.js 2] 6축 레이더 차트 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <span class="text-xs font-bold text-blue-600 uppercase">Chart 02 · 4 Crises 6-Axis Radar</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">4대 금융위기 6축 리스크 프로파일 비교</h3>
+          <p class="text-xs text-slate-500 mt-1">코로나19의 역대급 실물 타격·재정 팽창이 2027년 인플레·부채·비은행 전이 리스크로 연결</p>
+          <div class="chart-box mt-4" style="height: 370px;">
+            <canvas id="chartCrisesRadar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 3 (핵심 신규 통합): 코로나19 팬데믹 글로벌 3대 축 대응 심층 분석
+       ===================================================================== -->
+  <section id="covid-response" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Section 03 · COVID-19 3-Pillar Global Response</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">코로나19 팬데믹 글로벌 3대 축 대응 심층 분석</h2>
+      <p class="text-slate-600 mt-3 text-base leading-relaxed font-medium">
+        “단기 붕괴는 막았으나, 2026~2027 고금리·고부채·AI 거품의 도화선이 된 역대 최대 정책 공조”
+      </p>
+    </div>
+
+    <!-- [한국어 인라인 SVG 2]: 코로나19 충격 → 3대 축 공조 → 단기 결과 → 중장기 후폭풍 -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold text-amber-600 uppercase">Infographic 02 · COVID-19 Policy Chain &amp; Aftermath</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">코로나19 3대 축 총력 대응과 2026~2027 중장기 후폭풍 연결 구조</h3>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">SVG 인과 구조도</span>
+      </div>
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 980 250" class="w-full min-w-[760px] h-auto" role="img" aria-label="코로나19 충격에서 정부 중앙은행 BIS 3대 축 대응, 단기 반등, 중장기 후폭풍으로 이어지는 인과 구조도">
+          <!-- 1열: 충격 -->
+          <rect x="12" y="50" width="165" height="150" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2" />
+          <text x="94" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">코로나19 충격</text>
+          <text x="94" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">(2020.03)</text>
+          <text x="94" y="130" text-anchor="middle" font-size="10.5" fill="#334155">글로벌 실물 대봉쇄</text>
+          <text x="94" y="150" text-anchor="middle" font-size="10.5" fill="#334155">달러 유동성 경색</text>
+          <text x="94" y="170" text-anchor="middle" font-size="10.5" fill="#334155">증시·채권 동반 급락</text>
+
+          <line x1="180" y1="125" x2="210" y2="125" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" />
+
+          <!-- 2열: 3대 축 총력 대응 -->
+          <rect x="216" y="16" width="245" height="66" rx="11" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+          <text x="338" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">① 각국 정부 재정 투입</text>
+          <text x="338" y="62" text-anchor="middle" font-size="10.5" fill="#1d4ed8">미 5조$+ · EU 8천억€ · 한 175조+</text>
+
+          <rect x="216" y="92" width="245" height="66" rx="11" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+          <text x="338" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">② 중앙은행 무제한 QE·스와프</text>
+          <text x="338" y="138" text-anchor="middle" font-size="10.5" fill="#047857">제로금리 · Fed 8.9조$ · 한미 600억$</text>
+
+          <rect x="216" y="168" width="245" height="66" rx="11" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+          <text x="338" y="194" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">③ BIS 규제 1년 유예·개방</text>
+          <text x="338" y="214" text-anchor="middle" font-size="10.5" fill="#a16207">최종안 연기 · CCyB 0% · IFRS 9 리셋</text>
+
+          <line x1="464" y1="125" x2="494" y2="125" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)" />
+
+          <!-- 3열: 단기 결과 -->
+          <rect x="500" y="50" width="185" height="150" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+          <text x="592" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">단기 결과</text>
+          <text x="592" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">(2020~2021)</text>
+          <text x="592" y="130" text-anchor="middle" font-size="10.5" fill="#334155">대형은행 파산 제로</text>
+          <text x="592" y="150" text-anchor="middle" font-size="10.5" fill="#334155">금융시스템 붕괴 차단</text>
+          <text x="592" y="170" text-anchor="middle" font-size="10.5" fill="#334155">증시·실물 V자 반등</text>
+
+          <line x1="688" y1="125" x2="718" y2="125" stroke="#e11d48" stroke-width="3" marker-end="url(#arrRose)" />
+
+          <!-- 4열: 중장기 후폭풍 -->
+          <rect x="724" y="24" width="244" height="202" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2" />
+          <text x="846" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fda4af">중장기 후폭풍</text>
+          <text x="846" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#facc15">(2022~2027 위기 초입)</text>
+          <text x="846" y="104" text-anchor="middle" font-size="10.5" fill="#e2e8f0">▪ 글로벌 인플레이션 9% 폭발</text>
+          <text x="846" y="128" text-anchor="middle" font-size="10.5" fill="#e2e8f0">▪ 국가채무 급증 (한 1,067조)</text>
+          <text x="846" y="152" text-anchor="middle" font-size="10.5" fill="#e2e8f0">▪ 만기연장·좀비기업 연명</text>
+          <text x="846" y="176" text-anchor="middle" font-size="10.5" fill="#e2e8f0">▪ 초고속 금리인상 &amp; AI 버블</text>
+          <text x="846" y="204" text-anchor="middle" font-size="10.5" font-weight="800" fill="#34d399">→ 2026~2027 복합위기 연결</text>
+        </svg>
+      </div>
+      <!-- SVG 도식 해설(읽는 법) -->
+      <div class="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="font-bold text-amber-950 mb-1">💡 SVG 도식 해설 (읽는 법)</p>
+        <p>왼쪽의 <strong>코로나19 대봉쇄 충격</strong>에 맞서 중앙의 <strong>정부(재정)·중앙은행(무제한 QE)·BIS(규제 유예) 3대 축</strong>이 동시에 가동되면서 2020~2021년 단기 붕괴를 막아냈습니다(녹색 박스). 그러나 오른쪽의 <strong>붉은 화살표</strong>가 보여주듯, 이 역대 최대 유동성 살포는 2022년 인플레이션 폭발과 초고속 금리 인상, 2023년 SVB 파산, 그리고 2026~2027년 고부채·AI 거품 충돌로 이어지는 중장기 후폭풍의 출발점이 되었습니다.</p>
+      </div>
+    </div>
+
+    <!-- 코로나19 3대 축 인터랙티브 상세 탭 (A / B / C) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" role="tablist">
+      <button data-covid-tab="bis" class="covid-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-md transition">
+        탭 A: BIS · 바젤위원회(BCBS) 규제 유연화
+      </button>
+      <button data-covid-tab="cb" class="covid-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+        탭 B: 주요 중앙은행 통화·유동성 (Fed·ECB·BOJ·한은)
+      </button>
+      <button data-covid-tab="gov" class="covid-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+        탭 C: 각국 정부 재정·금융안정 (미·EU·일·한)
+      </button>
+    </div>
+
+    <div id="covid-detail-panel" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10">
+      <!-- JS 동적 렌더링 -->
+    </div>
+
+    <!-- [Chart.js 3 & 4]: 코로나19 재정 투입 비교 & 중앙은행 대차대조표 팽창률/금리 최저점 -->
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-600 uppercase">Chart 03 · IMF Fiscal Monitor (GDP %)</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">코로나19 주요국 재정 투입 규모 비교 (GDP 대비 %)</h3>
+          <p class="text-xs text-slate-500 mt-1">미국은 직접 재정지출(25.5%) 압도적, 일본·독일·한국은 유동성·보증·대출 지원 비중이 높음</p>
+        </div>
+        <div class="chart-box mt-4">
+          <canvas id="chartCovidFiscal"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-3">* 출처: IMF Fiscal Monitor Database of Country Fiscal Measures in Response to the COVID-19 Pandemic.</p>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold text-blue-600 uppercase">Chart 04 · Official Central Bank Audit (2020.02 vs 2022 Peak)</span>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-1">코로나19 전후 중앙은행 대차대조표 팽창률 &amp; 최저 기준금리 (정밀 교정)</h3>
+        <p class="text-xs text-slate-500 mt-1">좌축(막대): 2020년 2월 말 대비 2022년 상반기 정점 총자산 팽창률(%) / 우축(선): 팬데믹 최저 기준금리(%)</p>
+        <div class="chart-box mt-4">
+          <canvas id="chartCovidCB"></canvas>
+        </div>
+
+        <!-- 데이터 정밀 점검(Audit) 리포트 박스 & 요약 검증 테이블 -->
+        <div class="mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">🔍 데이터 정밀 점검(Audit) 리포트 — 공식 중앙은행 통계 교정 내역</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">기준: 2020.02 말 vs 2022 상반기 정점</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] sm:text-xs text-left border-collapse min-w-[520px]">
+              <thead>
+                <tr class="bg-slate-200/80 text-slate-800">
+                  <th class="p-2 font-bold">중앙은행</th>
+                  <th class="p-2 font-bold">2020.02 총자산</th>
+                  <th class="p-2 font-bold">2022 정점 총자산</th>
+                  <th class="p-2 font-bold text-blue-700">팽창률</th>
+                  <th class="p-2 font-bold text-rose-700">최저 기준금리 (산정 기준)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+                <tr>
+                  <td class="p-2 font-bold">미국 연준(Fed)</td>
+                  <td class="p-2">4.16조 $</td>
+                  <td class="p-2">8.96조 $</td>
+                  <td class="p-2 font-extrabold text-blue-700">+115.4%</td>
+                  <td class="p-2 font-bold text-rose-700">0.13% <span class="font-normal text-slate-500">(0.00~0.25% 중간값)</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">유럽중앙은행(ECB)</td>
+                  <td class="p-2">4.69조 €</td>
+                  <td class="p-2">8.84조 €</td>
+                  <td class="p-2 font-extrabold text-blue-700">+88.5%</td>
+                  <td class="p-2 font-bold text-rose-700">-0.50% <span class="font-normal text-slate-500">(예금금리 DFR, MRO 0.00%)</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">영란은행(BOE)</td>
+                  <td class="p-2">0.58조 £</td>
+                  <td class="p-2">1.00조 £</td>
+                  <td class="p-2 font-extrabold text-blue-700">+72.4%</td>
+                  <td class="p-2 font-bold text-rose-700">0.10% <span class="font-normal text-slate-500">(Bank Rate)</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">일본은행(BOJ)</td>
+                  <td class="p-2">586조 ¥</td>
+                  <td class="p-2">736조 ¥</td>
+                  <td class="p-2 font-extrabold text-indigo-700">+25.6%</td>
+                  <td class="p-2 font-bold text-rose-700">-0.10% <span class="font-normal text-slate-500">(정책금리)</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">한국은행(BOK)</td>
+                  <td class="p-2">522조 원</td>
+                  <td class="p-2">605조 원</td>
+                  <td class="p-2 font-extrabold text-emerald-700">+15.9%</td>
+                  <td class="p-2 font-bold text-rose-700">0.50% <span class="font-normal text-slate-500">(기준금리)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="text-[11px] sm:text-xs text-slate-600 space-y-1 leading-relaxed pt-1">
+            <li>• <strong>일본은행(+25.6%) 기저효과:</strong> 아베노믹스 QQE로 팬데믹 이전부터 이미 총자산이 GDP 대비 100%를 넘겨 2022년 정점 기준 <strong>GDP 대비 135%</strong>에 도달했기 때문에 증가율(%)만 낮아 보입니다.</li>
+            <li>• <strong>한국은행(+15.9%) 비기축통화국 제약:</strong> 원화는 기축통화가 아니므로 무제한 국채 매입(QE) 시 환율 급등 위험이 커, 대신 <strong>금융중개지원대출·10조 SPV·한미 600억$ 통화스와프</strong>를 중심으로 대응했습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 4 (신설 특집): 2023 실리콘밸리뱅크(SVB) 파산 심층 분석
+       ===================================================================== -->
+  <section id="svb-special" class="py-16 lg:py-24 bg-rose-950/[0.03] border-t border-rose-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-rose-600 bg-rose-100 px-3 py-1 rounded-full">
+          Section 04 · Special Feature · 2023 SVB Collapse
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3">
+          2023 실리콘밸리뱅크(SVB) 파산 심층 분석:<br class="hidden sm:inline" />
+          <span class="text-rose-700">코로나 유동성 역습과 바젤Ⅲ의 사각지대</span>
+        </h2>
+        <p class="text-slate-600 mt-3 text-base leading-relaxed">
+          2020~2021년 코로나19 초저금리 유동성이 실리콘밸리 테크 예금으로 몰려들었다가, 2022~2023년 연준의 초고속 금리 인상을 만나며 발생한
+          <strong>미국 역사상 두 번째 규모(자산 2,090억 달러)의 은행 파산</strong>을 해부합니다.
+        </p>
+      </div>
+
+      <!-- SVB 핵심 KPI 4카드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="rounded-2xl bg-white border border-rose-200 p-5 shadow-sm">
+          <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">코로나 유동성 폭증</span>
+          <p class="text-2xl font-black text-slate-900 mt-2">620억$ → 1,890억$</p>
+          <p class="text-xs text-slate-600 mt-1.5">2019~2021년 VC 투자 광풍으로 예금이 불과 2년 만에 <strong>3배 급증</strong>.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-rose-200 p-5 shadow-sm">
+          <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">미보호 예금 비중</span>
+          <p class="text-2xl font-black text-rose-700 mt-2">88 ~ 94%</p>
+          <p class="text-xs text-slate-600 mt-1.5">FDIC 예금보험 한도(25만$) 초과 법인·스타트업 예금이 대부분 차지.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-rose-200 p-5 shadow-sm">
+          <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">48시간 디지털 뱅크런</span>
+          <p class="text-2xl font-black text-amber-700 mt-2">420억$ + 1,000억$</p>
+          <p class="text-xs text-slate-600 mt-1.5">3월 9일 하루 만에 420억$ 인출, 다음 날 1,000억$ 추가 인출 대기.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-rose-200 p-5 shadow-sm">
+          <span class="text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full">HTM 채권 미실현손실</span>
+          <p class="text-2xl font-black text-slate-900 mt-2">150억$+</p>
+          <p class="text-xs text-slate-600 mt-1.5">장부상 CET1은 12.1%였으나 만기보유(HTM) 손실 반영 시 자기자본 잠식.</p>
+        </div>
+      </div>
+
+      <!-- [한국어 인라인 SVG 4]: SVB 파산 5단계 도미노 메커니즘 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold text-rose-600 uppercase">Infographic 04 · SVB 5-Step Domino Mechanism</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">SVB 파산 5단계 도미노 메커니즘 (유동성 폭증 → 규제 착시 → 48시간 붕괴)</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 self-start sm:self-auto">SVG 도미노 구조도</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 980 215" class="w-full min-w-[780px] h-auto" role="img" aria-label="SVB 파산 5단계 도미노 메커니즘">
+            <!-- 1단계 -->
+            <rect x="10" y="24" width="172" height="162" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" />
+            <text x="96" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">① 코로나 VC 유동성</text>
+            <text x="96" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">예금 3배 급증</text>
+            <text x="96" y="102" text-anchor="middle" font-size="10" fill="#334155">620억$ → 1,890억$</text>
+            <text x="96" y="122" text-anchor="middle" font-size="10" fill="#334155">스타트업 법인예금</text>
+            <text x="96" y="142" text-anchor="middle" font-size="10" fill="#334155">미보호 비중 88~94%</text>
+
+            <line x1="184" y1="105" x2="206" y2="105" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrBlue)" />
+
+            <!-- 2단계 -->
+            <rect x="210" y="24" width="172" height="162" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2" />
+            <text x="296" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">② 장기채·MBS 매입</text>
+            <text x="296" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#a16207">듀레이션 미스매치</text>
+            <text x="296" y="102" text-anchor="middle" font-size="10" fill="#334155">HTM 913억$ 분류</text>
+            <text x="296" y="122" text-anchor="middle" font-size="10" fill="#334155">단기 예금으로 10년+</text>
+            <text x="296" y="142" text-anchor="middle" font-size="10" fill="#334155">장기 국채·MBS 투자</text>
+
+            <line x1="384" y1="105" x2="406" y2="105" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrRose)" />
+
+            <!-- 3단계 -->
+            <rect x="410" y="24" width="172" height="162" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2" />
+            <text x="496" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">③ 초고속 금리인상</text>
+            <text x="496" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">미실현손실 150억$+</text>
+            <text x="496" y="102" text-anchor="middle" font-size="10" fill="#334155">연준 0.25% → 5.00%+</text>
+            <text x="496" y="122" text-anchor="middle" font-size="10" fill="#334155">채권가격 급락</text>
+            <text x="496" y="142" text-anchor="middle" font-size="10" fill="#334155">실질 자기자본 잠식</text>
+
+            <line x1="584" y1="105" x2="606" y2="105" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrRose)" />
+
+            <!-- 4단계 -->
+            <rect x="610" y="24" width="172" height="162" rx="14" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2" />
+            <text x="696" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">④ 바젤Ⅲ 규제 공백</text>
+            <text x="696" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">장부상 CET1 12.1%</text>
+            <text x="696" y="102" text-anchor="middle" font-size="10" fill="#334155">2018 EGRRCPA 완화</text>
+            <text x="696" y="122" text-anchor="middle" font-size="10" fill="#334155">LCR 면제·AOCI 필터</text>
+            <text x="696" y="142" text-anchor="middle" font-size="10" fill="#334155">위험 은폐·착시 발생</text>
+
+            <line x1="784" y1="105" x2="806" y2="105" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrRose)" />
+
+            <!-- 5단계 -->
+            <rect x="810" y="24" width="160" height="162" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2" />
+            <text x="890" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fda4af">⑤ 디지털 뱅크런</text>
+            <text x="890" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#facc15">48시간 만에 파산</text>
+            <text x="890" y="102" text-anchor="middle" font-size="10" fill="#e2e8f0">SNS·모바일 420억$ 인출</text>
+            <text x="890" y="122" text-anchor="middle" font-size="10" fill="#e2e8f0">2023.3.10 FDIC 폐쇄</text>
+            <text x="890" y="142" text-anchor="middle" font-size="10" fill="#34d399">연준 BTFP 긴급 발동</text>
+          </svg>
+        </div>
+        <!-- SVG 도식 해설(읽는 법) -->
+        <div class="mt-4 p-4 rounded-xl bg-rose-50/70 border border-rose-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="font-bold text-rose-950 mb-1">💡 SVG 도식 해설 (읽는 법)</p>
+          <p>이 5단계 도미노 구조도는 <strong>‘안전한 미국 국채를 샀던 은행이 왜 48시간 만에 파산했는가’</strong>를 설명합니다. 단기 예금(①)으로 장기 국채(②)를 매입한 상태에서 급격한 금리 인상(③)이 닥쳤고, 2018년 중소형 은행 규제 완화(④)가 손실을 장부 뒤에 숨기는 ‘회계 착시’를 만들었습니다. 결국 증자 발표를 계기로 SNS와 모바일 뱅킹을 통한 초고속 디지털 뱅크런(⑤)이 발생하며 즉각 붕괴했습니다.</p>
+        </div>
+      </div>
+
+      <!-- SVB 전용 Chart.js 2종 (2열 그리드) -->
+      <div class="grid lg:grid-cols-12 gap-8 mb-10">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <span class="text-xs font-bold text-rose-600 uppercase">Chart SVB-A · Accounting Illusion vs Reality</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">SVB 장부상 자본비율(CET1) vs HTM 시가평가 실질 자본비율 (%)</h3>
+          <p class="text-xs text-slate-500 mt-1">AOCI 필터와 HTM 분류로 12.1%로 보이던 SVB 자본비율은 시가평가 반영 시 0.4%로 급락</p>
+          <div class="chart-box mt-4">
+            <canvas id="chartSVBCapital"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <span class="text-xs font-bold text-amber-600 uppercase">Chart SVB-B · Uninsured Deposit Concentration</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">주요 미국 은행 미보호 예금(25만$ 초과) 비중 비교 (%)</h3>
+          <p class="text-xs text-slate-500 mt-1">파산한 시그니처(90%)·SVB(88%)·퍼스트리퍼블릭(68%) 모두 미국 은행 평균(43%)을 압도</p>
+          <div class="chart-box mt-4">
+            <canvas id="chartSVBDeposits"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVB 3개 심층 분석 탭 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" role="tablist">
+        <button data-svb-tab="timeline" class="svb-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-700 text-white shadow-md transition">
+          탭 1: 구조적 원인 &amp; 48시간 타임라인
+        </button>
+        <button data-svb-tab="global" class="svb-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+          탭 2: 글로벌 전이 &amp; BIS 바젤Ⅲ 교훈
+        </button>
+        <button data-svb-tab="korea" class="svb-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+          탭 3: 토지와 자유 관점 — 한국 PF와의 쌍둥이 위험
+        </button>
+      </div>
+
+      <div id="svb-detail-panel" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <!-- JS 동적 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 5: 2026~2027 AI발 완만한 금융위기 전이 경로와 취약성 (SVG 5 + 차트 5)
+       ===================================================================== -->
+  <section id="ai-transmission" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-rose-600">Section 05 · 2026~2027 AI Crisis Transmission</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">2026~2027 AI발 완만한 금융위기 전이 경로와 취약성</h2>
+        <p class="text-slate-600 mt-3 text-base leading-relaxed">
+          코로나19 당시 풀린 막대한 유동성과 국가부채 유산 위에 AI 과잉투자·고금리 장기화·사모신용(NBFI) 경색이 겹치며 한국 실물·금융으로 전이되는 경로를 분석합니다.
+        </p>
+      </div>
+
+      <!-- [한국어 인라인 SVG 5]: 전이 경로도 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold text-rose-600 uppercase">Infographic 05 · Contagion Map to Korea</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">코로나19 유동성 유산 + AI 과잉투자·고금리 부채·사모신용 → 한국 경제 전이 경로도</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">SVG 전이 경로도</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 980 250" class="w-full min-w-[760px] h-auto" role="img" aria-label="코로나19 유동성 유산과 AI 과잉투자 고금리 부채 사모신용 충격이 한국 경제로 전이되는 경로도">
+            <!-- 1열 -->
+            <rect x="12" y="14" width="220" height="66" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="1.5" />
+            <text x="122" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">코로나19 유동성·부채 유산</text>
+            <text x="122" y="60" text-anchor="middle" font-size="10" fill="#a16207">미 부채 40조$ · 한 1,067조+ · 고금리</text>
+
+            <rect x="12" y="92" width="220" height="66" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+            <text x="122" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">글로벌 AI 과잉투자 조정</text>
+            <text x="122" y="138" text-anchor="middle" font-size="10" fill="#be123c">Capex 1조$+ 수익성 검증·주가 변동</text>
+
+            <rect x="12" y="170" width="220" height="66" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" />
+            <text x="122" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">사모신용(NBFI)·CRE 경색</text>
+            <text x="122" y="216" text-anchor="middle" font-size="10" fill="#6d28d9">비은행 차환 실패·상업부동산 부실</text>
+
+            <line x1="236" y1="47" x2="274" y2="95" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose)" />
+            <line x1="236" y1="125" x2="274" y2="125" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose)" />
+            <line x1="236" y1="203" x2="274" y2="155" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose)" />
+
+            <!-- 2열 -->
+            <rect x="280" y="40" width="205" height="170" rx="14" fill="#1e293b" />
+            <text x="382" y="70" text-anchor="middle" font-size="12.5" font-weight="800" fill="#38bdf8">글로벌 금융 전이 채널</text>
+            <rect x="296" y="86" width="173" height="32" rx="7" fill="rgba(255,255,255,0.1)" />
+            <text x="382" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">미·유럽 장기금리 고착</text>
+            <rect x="296" y="126" width="173" height="32" rx="7" fill="rgba(255,255,255,0.1)" />
+            <text x="382" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">원/달러 환율 변동성</text>
+            <rect x="296" y="166" width="173" height="30" rx="7" fill="rgba(244,63,94,0.25)" />
+            <text x="382" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="#fda4af">신용스프레드 양극화</text>
+
+            <line x1="489" y1="125" x2="525" y2="125" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrRose)" />
+
+            <!-- 3열 -->
+            <rect x="531" y="14" width="215" height="66" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="638" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">한국 반도체·AI 수출 둔화</text>
+            <text x="638" y="60" text-anchor="middle" font-size="10" fill="#1d4ed8">빅테크 설비투자 조정 직격</text>
+
+            <rect x="531" y="92" width="215" height="66" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+            <text x="638" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">부동산 PF·만기연장 한계</text>
+            <text x="638" y="138" text-anchor="middle" font-size="10" fill="#c2410c">바젤Ⅲ ADC 150%·자영업 부채</text>
+
+            <rect x="531" y="170" width="215" height="66" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+            <text x="638" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">지방 부동산·제2금융 경색</text>
+            <text x="638" y="216" text-anchor="middle" font-size="10" fill="#b91c1c">담보가치 하락·신용 축소</text>
+
+            <line x1="750" y1="125" x2="782" y2="125" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrBlue)" />
+
+            <!-- 4열 -->
+            <rect x="788" y="30" width="180" height="190" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+            <text x="878" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#34d399">한국형 방파제</text>
+            <text x="878" y="88" text-anchor="middle" font-size="10.5" fill="#e2e8f0">WGBI 75~90조 유입</text>
+            <text x="878" y="110" text-anchor="middle" font-size="10.5" fill="#e2e8f0">바젤Ⅲ 생산금융 전환</text>
+            <text x="878" y="132" text-anchor="middle" font-size="10.5" fill="#e2e8f0">IFRS 18 투명 공시</text>
+            <rect x="802" y="152" width="152" height="52" rx="8" fill="rgba(250,204,21,0.14)" stroke="#facc15" />
+            <text x="878" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#facc15">디지털 대동법 2.0</text>
+            <text x="878" y="192" text-anchor="middle" font-size="9.5" fill="#e2e8f0">균형재정·LVT·KRW-S</text>
+          </svg>
+        </div>
+        <!-- SVG 도식 해설(읽는 법) -->
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="font-bold text-slate-900 mb-1">💡 SVG 도식 해설 (읽는 법)</p>
+          <p>가장 왼쪽의 <strong>3대 글로벌 리스크</strong>(코로나19 부채 유산·AI 과잉투자 조정·사모신용 경색)가 중앙의 <strong>금리·환율·신용스프레드 채널</strong>을 타고 한국 경제의 3대 약한 고리(반도체 수출 둔화·부동산 PF·지방 제2금융 경색)로 전달되는 구조를 나타냅니다. 오른쪽 끝의 <strong>한국형 방파제</strong>는 이 충격을 흡수하기 위한 WGBI·바젤Ⅲ·IFRS 18 및 디지털 대동법 2.0 대응 체계를 보여줍니다.</p>
+        </div>
+      </div>
+
+      <!-- [Chart.js 5]: 글로벌 AI Capex vs 사모신용 시장 규모 및 연체 위험 (듀얼 축) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold text-rose-600 uppercase">Chart 05 · Global AI Capex vs Private Credit (2020~2027E)</span>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-1">글로벌 AI 인프라 투자(Capex) vs 사모신용(Private Credit) 규모 및 연체 위험 추이</h3>
+        <p class="text-xs text-slate-500 mt-1">좌축: AI Capex &amp; 사모신용 규모(조 달러) / 우축: 사모신용·고금리 차환 연체 위험(%)</p>
+        <div class="chart-box mt-4">
+          <canvas id="chartAICapexCredit"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 5: 시기별 각국 대응 매트릭스 & 한국형 5대 구조 개혁 방파제
+       ===================================================================== -->
+  <section id="responses" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600">Section 05 · Global Matrix &amp; 5 Structural Breakwaters</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">시기별 각국 대응 매트릭스 &amp; 한국형 5대 구조 개혁 방파제</h2>
+      <p class="text-slate-600 mt-3 text-base leading-relaxed">
+        5개 시기 필터로 1997·2008·2020 코로나19·2026~2027 AI 위기 초입의 각국 및 BIS 대응을 비교하고, 한국이 취해야 할 구조 개혁 방파제를 확인하세요.
+      </p>
+    </div>
+
+    <!-- 인터랙티브 필터 버튼 5개 -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button data-resp-filter="all" class="resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">전체 보기</button>
+      <button data-resp-filter="e1997" class="resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">1997 외환위기</button>
+      <button data-resp-filter="e2008" class="resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">2008 금융위기</button>
+      <button data-resp-filter="e2020" class="resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow transition">2020 코로나19</button>
+      <button data-resp-filter="e2027" class="resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">2026~2027 AI 위기 초입</button>
+    </div>
+
+    <!-- 반응형 비교 테이블 -->
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-12">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[820px]">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3.5 font-bold w-32">위기 시기</th>
+              <th class="p-3.5 font-bold w-36">대응 주체</th>
+              <th class="p-3.5 font-bold">핵심 조치 및 사후 평가</th>
+            </tr>
+          </thead>
+          <tbody id="response-table-body" class="divide-y divide-slate-200 text-slate-700">
+            <!-- JS 동적 렌더링 -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 폴 볼커 vs 김재익 비교 인사이트 박스 -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-12">
+      <div class="mb-5">
+        <span class="text-xs font-bold text-amber-600 uppercase">Historical Lesson · Inflation &amp; Fiscal Discipline</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">코로나19 이후 인플레·부채 누적 국면의 교훈: 폴 볼커 vs 김재익</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="p-5 rounded-xl bg-amber-50 border border-amber-200">
+          <h4 class="font-extrabold text-amber-900 text-sm mb-2">🇺🇸 폴 볼커(FRB 의장): 고금리 충격 요법</h4>
+          <p class="text-xs sm:text-sm text-amber-950/85 leading-relaxed">
+            기준금리 20%+ 초긴축으로 인플레이션을 제압했으나, 부채가 많은 가계·기업의 연쇄 파산과 극심한 경기침체를 동반했습니다.
+            코로나19 이후 부채가 역대 최대인 현재에는 단순 고금리만으로 해결하기 어려운 구조적 제약이 큽니다.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <h4 class="font-extrabold text-emerald-900 text-sm mb-2">🇰🇷 김재익(경제수석): 안정 자유주의 (‘안정·자율·개방’)</h4>
+          <p class="text-xs sm:text-sm text-emerald-950/85 leading-relaxed">
+            화폐가치 안정과 <strong>균형재정</strong>을 최우선으로 두고 관치금융 축소·시장 개방을 병행해 30%대 물가를 2년 만에 5%대로 안정시켰습니다.
+            부채·인플레가 누적된 2027년 한국에 필요한 해법은 포퓰리즘 추경이 아닌 <strong>재정 규율과 생산적 자본 배분</strong>입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- '토지와 자유' 제안: 한국형 5대 구조 개혁 방파제 -->
+    <div>
+      <div class="mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Digital Daedongbeop 2.0 · 5 Structural Breakwaters</span>
+        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
+          <span class="brand-yellow-light">토지와 자유</span> 제안: 한국형 5대 구조 개혁 방파제 (디지털 대동법 2.0)
+        </h3>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-slate-900 text-white mb-3">방파제 01</span>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-2">균형재정 · 국채 바이백</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">선심성 추경 중단 및 WGBI 편입(75~90조 원) 레버리지를 활용한 고금리 국채 상환·신용 방어.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-blue-600 text-white mb-3">방파제 02</span>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-2">바젤Ⅲ 생산적 금융</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">현금흐름 기반 중소기업 신용평가, PF 자기자본 상향, 금융권 공동 PF 데이터베이스 구축.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-600 text-white mb-3">방파제 03</span>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-2">IFRS 18 토지 공시제</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">상장·금융사의 업무용/투자용 토지·PF 우발채무 세분화 공시로 지대이익과 생산이익 투명 분리.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-amber-600 text-white mb-3">방파제 04</span>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-2">LVT 10년 단계 전환</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">소득·법인·거래세 인하 + 토지가치세 전환. 실거주 1주택 고령층 납부이연·상한제 철저 보호.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="inline-block text-xs font-black px-2.5 py-1 rounded-lg bg-indigo-600 text-white mb-3">방파제 05</span>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-2">KRW-S 토지배당기금</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">소매형 CBDC 금지. 적격 원화 스테이블코인 기반 광역시도별 토지배당으로 통화 팽창 없는 내수 안정화.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       섹션 6: 실시간 2027 위기 스트레스 시뮬레이터 (Chart.js 6)
+       ===================================================================== -->
+  <section id="simulator" class="py-16 lg:py-24 bg-slate-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Section 06 · Interactive 2027 Stress Simulator</span>
+        <h2 class="text-2xl sm:text-4xl font-black mt-2">실시간 2027 위기 스트레스 시뮬레이터</h2>
+        <p class="text-slate-300 mt-3 text-base leading-relaxed">
+          AI 투자 조정 강도, 글로벌 고금리·부채 스트레스, 한국 정책 대응 조합을 선택해 2027년 핵심 거시·금융 지표와 정책 진단을 실시간으로 확인하세요.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- 좌측 3가지 컨트롤 -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-7 space-y-6">
+          <div>
+            <p class="text-xs font-bold text-slate-300 mb-2">1) AI 투자(Capex) 조정 강도</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-ai="soft" class="sim-ai-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">연착륙 (-10%)</button>
+              <button data-ai="mid" class="sim-ai-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow transition">중기 조정 (-25%)</button>
+              <button data-ai="hard" class="sim-ai-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">버블 붕괴 (-45%)</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-slate-300 mb-2">2) 글로벌 고금리 · 부채 스트레스</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-macro="low" class="sim-macro-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">완만</button>
+              <button data-macro="high" class="sim-macro-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow transition">높음</button>
+              <button data-macro="severe" class="sim-macro-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">심각</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-slate-300 mb-2">3) 한국 정책 대응 조합</p>
+            <div class="grid grid-cols-1 gap-2">
+              <button data-pol="A" class="sim-pol-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition">
+                옵션 A: 코로나식 선심성 추경·만기연장 반복 (유동성·부채 재팽창)
+              </button>
+              <button data-pol="B" class="sim-pol-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition">
+                옵션 B: 현행 점진적 관리 (WGBI 활용 + 부분 PF 정리)
+              </button>
+              <button data-pol="C" class="sim-pol-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow text-left transition">
+                옵션 C: <span class="brand-yellow-dark">토지와 자유</span> 디지털 대동법 2.0 패키지 (균형재정 + 바젤Ⅲ 생산금융 + LVT·토지배당)
+              </button>
+            </div>
+          </div>
+
+          <!-- 맞춤형 정책 진단 리포트 -->
+          <div id="sim-diagnosis" class="p-4 rounded-xl bg-emerald-950/50 border border-emerald-700/50 text-xs sm:text-sm text-emerald-100 leading-relaxed">
+            <!-- JS 갱신 -->
+          </div>
+        </div>
+
+        <!-- 우측 4대 KPI + Chart.js 6 -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">한국 GDP 성장률</p>
+              <p id="out-gdp" class="text-xl sm:text-2xl font-black text-blue-400 mt-1">2.5%</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">원/달러 환율</p>
+              <p id="out-fx" class="text-lg sm:text-xl font-black text-amber-400 mt-1">1,410원</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">은행권 CET1 비율</p>
+              <p id="out-cet1" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1">13.4%</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">부동산 PF 연체율</p>
+              <p id="out-pf" class="text-xl sm:text-2xl font-black text-rose-400 mt-1">6.1%</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-emerald-400 uppercase">Chart 06 · Real-time Stability Index</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">시나리오별 4대 거시·금융 안정성 지수 (100점 만점)</h3>
+            <div class="relative w-full h-64 mt-3">
+              <canvas id="chartSimStability"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       푸터
+       ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+        <div class="space-y-1">
+          <p class="text-slate-200 font-bold">BIS 규제의 변화와 4대 금융위기 비교 (1997 · 2008 · 2020 코로나19 · 2026~2027 AI발 위기)</p>
+          <p>발행처: <span class="brand-yellow-dark">토지와 자유</span> (LandnLiberty.kr) · 거시금융·규제 연구 아카이브</p>
+          <p class="text-slate-500">참고 출처: BIS/BCBS, IMF Fiscal Monitor, Fed, ECB, BOJ, 한국은행, 금융위원회, <span class="brand-yellow-dark">토지와 자유</span> 자체 분석.</p>
+        </div>
+        <a href="#overview" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 font-semibold transition shrink-0">
+          ↑ 맨 위로 이동
+        </a>
+      </div>
+      <div class="pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 leading-relaxed">
+        ※ <strong>유의사항:</strong> 본 리포트의 2026~2027E 전망치와 스트레스 시뮬레이터는 정책 비교 및 거시경제 시나리오 이해를 위한 <span class="brand-yellow-dark">토지와 자유</span> 내부 분석 모델입니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JavaScript: 모바일 메뉴, 탭·필터, Chart.js 6종, 2027 시뮬레이터
+       ===================================================================== -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. 모바일 메뉴 토글
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+      Chart.defaults.color = '#475569';
+
+      // 2. [Chart 1] 한국 은행권 BIS 총자본비율 및 CET1 비율 장기 추이
+      new Chart(document.getElementById('chartKoreaBIS'), {
+        type: 'bar',
+        data: {
+          labels: ['1997', '2002', '2008', '2013', '2019', '2020(코로나)', '2023', '2026E', '2027E'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'BIS 총자본비율 (%)',
+              data: [7.04, 10.52, 12.30, 14.53, 15.25, 15.00, 15.66, 15.75, 15.80],
+              backgroundColor: ['#e11d48', '#64748b', '#f59e0b', '#2563eb', '#3b82f6', '#0ea5e9', '#1d4ed8', '#059669', '#059669'],
+              borderRadius: 6,
+              maxBarThickness: 36
+            },
+            {
+              type: 'line',
+              label: '보통주자본비율 CET1 (%)',
+              data: [null, null, null, 11.20, 12.14, 12.45, 13.01, 13.35, 13.20],
+              borderColor: '#0f172a',
+              backgroundColor: '#0f172a',
+              borderWidth: 2.5,
+              tension: 0.25,
+              pointRadius: 4
+            },
+            {
+              type: 'line',
+              label: '바젤 최소 권고선 (8.0%)',
+              data: [8, 8, 8, 8, 8, 8, 8, 8, 8],
+              borderColor: '#e11d48',
+              borderDash: [6, 4],
+              borderWidth: 2,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.parsed.y}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 18, ticks: { callback: (v) => v + '%' }, grid: { color: '#e2e8f0' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 3. 섹션 2: 4대 금융위기 인터랙티브 4탭
+      const crisesDetail = {
+        c1997: {
+          badge: '1997 외환위기 · 급성 유동성·외환 붕괴',
+          badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+          title: '단기외채·재벌 차입·종금사 부실이 부른 IMF 구제금융',
+          summary: '대기업 과잉 차입과 종금사 단기외화 조달이 아시아 외환위기와 맞물리며 외환보유고가 고갈되고 한국 은행 BIS가 7.04%로 추락했습니다.',
+          steps: [
+            { phase: '① 발단', text: '대기업 부채비율 400%+ 차입경영, 종금사 단기외채 급증, 한보·기아 연쇄 부도.' },
+            { phase: '② 확산', text: '태국 바트화 폭락 전이, 외국계 은행 만기 연장 거부, 가용 외환보유고 고갈.' },
+            { phase: '③ 정점', text: '1997.11 IMF 구제금융, 환율 1,960원대 급등, BIS 8% 미달 5개 은행 퇴출.' },
+            { phase: '④ 구조 변화', text: '168조 원 공적자금 투입, 자본시장 개방, 기업 부채비율 200% 감축 및 바젤Ⅱ 착수.' }
+          ]
+        },
+        c2008: {
+          badge: '2008 글로벌 금융위기 · 시스템적 신용·파생상품 위기',
+          badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+          title: '서브프라임·MBS/CDO 붕괴와 리먼 파산 → 바젤Ⅲ 탄생',
+          summary: '바젤Ⅱ 내부모형이 파생상품 꼬리위험을 놓치며 글로벌 은행권이 동결되었고, 이후 미 연준 QE와 바젤Ⅲ 자본·유동성 규제가 탄생했습니다.',
+          steps: [
+            { phase: '① 발단', text: '미국 저금리 주택버블, 서브프라임 모기지 유동화(MBS/CDO) 과잉 레버리지.' },
+            { phase: '② 확산', text: '2008.9 리먼 파산, 글로벌 달러 자금시장 동결, 한국 환율 1,500원대 급등.' },
+            { phase: '③ 정점', text: '한미 300억 달러 통화스와프, 미 연준 제로금리·양적완화(QE1~3) 전격 가동.' },
+            { phase: '④ 구조 변화', text: '2010년 바젤Ⅲ(CET1·LCR·NSFR) 출범, 초저금리 장기화로 글로벌 부채 수퍼사이클 개막.' }
+          ]
+        },
+        c2020: {
+          badge: '2020~2022 코로나19 팬데믹 쇼크 · 외생 실물 봉쇄 → 유동성 폭발',
+          badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+          title: '실물 대봉쇄를 역대 최대 공조로 막았으나, 2027 부채·AI 위기의 씨앗을 잉태',
+          summary: '전례 없는 실물 봉쇄에 각국 정부(미 5조$+·한 175조+), 중앙은행(무제한 QE), BIS(규제 1년 유예)가 총력 대응해 단기 붕괴를 막았으나 인플레·국가부채 급증의 후폭풍을 남겼습니다.',
+          steps: [
+            { phase: '① 실물 대봉쇄', text: '2020.3 팬데믹 선언, 글로벌 이동·생산 마비, 달러 유동성 경색 및 증시 급락.' },
+            { phase: '② 역대 최대 공조', text: '미 5조$+ 재정, Fed 8.9조$ QE, 한은 0.5%·한미 600억$ 스와프, BIS 바젤Ⅲ 1년 유예.' },
+            { phase: '③ 인플레·버블 폭발', text: '2021~2022 글로벌 물가 9%대 폭등, 한국 국가채무 1,067조 원 돌파, 부동산·자산 버블.' },
+            { phase: '④ 2027 위기의 씨앗', text: '2022~2024 초고속 금리인상 → 고부채·만기연장 좀비기업·AI 거품과 충돌하는 구조 형성.' }
+          ]
+        },
+        c2027: {
+          badge: '2026~2027 AI발 완만한 금융위기 초입 · 복합·만성 위기',
+          badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+          title: 'AI Capex 1조 달러+ 수익성 회의 · 고금리 장기화 · 사모신용/PF 충돌',
+          summary: '은행권 BIS는 15%대로 견고하나, 위기의 진원지가 은행 밖 국가부채(미 40조$+), AI 과잉투자, 비은행 사모신용(NBFI)·한국 PF 부실로 이동했습니다.',
+          steps: [
+            { phase: '① AI 과잉투자 회의', text: '빅테크 AI Capex 1조 달러+ 누적 대비 수익성 검증 국면 진입 및 주가 변동성 확대.' },
+            { phase: '② 고금리·부채 압박', text: '미 국가부채 40조 달러 돌파, 프랑스 재정적자(-6% 초과) 등 선진국 국채금리 고착.' },
+            { phase: '③ 비은행·PF 경색', text: '글로벌 사모신용·상업부동산(CRE) 연체 확대, 한국 코로나 만기연장 종료·PF 부실 표면화.' },
+            { phase: '④ 규제·회계 전환', text: '바젤Ⅲ 엔드게임(Output Floor 72.5%)·IFRS 18 동시 시행 → 생산금융·균형재정 전환 필수.' }
+          ]
+        }
+      };
+
+      const crisisPanel = document.getElementById('crisis-detail-panel');
+      const crisisBtns = document.querySelectorAll('.crisis-tab-btn');
+
+      function renderCrisis(key) {
+        const d = crisesDetail[key];
+        crisisPanel.innerHTML = `
+          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border ${d.badgeClass} mb-3">${d.badge}</span>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-2">${d.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">${d.summary}</p>
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            ${d.steps.map(s => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-extrabold text-blue-700 mb-1.5">${s.phase}</p>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      crisisBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          crisisBtns.forEach((b) => {
+            b.className = 'crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
+          });
+          const activeClass = btn.dataset.crisisTab === 'c2020'
+            ? 'bg-amber-500 text-slate-950 shadow-md'
+            : 'bg-slate-900 text-white shadow-md';
+          btn.className = `crisis-tab-btn px-3 py-3 rounded-xl text-xs sm:text-sm font-bold ${activeClass} transition`;
+          renderCrisis(btn.dataset.crisisTab);
+        });
+      });
+      renderCrisis('c2020');
+
+      // 4. [Chart 2] 4대 위기 6축 레이더 차트
+      new Chart(document.getElementById('chartCrisesRadar'), {
+        type: 'radar',
+        data: {
+          labels: [
+            '외환·유동성 충격',
+            '은행 자본 훼손',
+            '실물·고용 봉쇄',
+            '정부 재정·부채 팽창',
+            '인플레·금리 압력',
+            '비은행·자산 거품 전이'
+          ],
+          datasets: [
+            {
+              label: '1997 외환위기',
+              data: [96, 92, 74, 42, 68, 55],
+              borderColor: '#e11d48',
+              backgroundColor: 'rgba(225, 29, 72, 0.14)',
+              borderWidth: 2
+            },
+            {
+              label: '2008 금융위기',
+              data: [88, 90, 78, 72, 35, 86],
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.14)',
+              borderWidth: 2
+            },
+            {
+              label: '2020~2022 코로나19',
+              data: [76, 32, 98, 98, 92, 74],
+              borderColor: '#0284c7',
+              backgroundColor: 'rgba(2, 132, 199, 0.16)',
+              borderWidth: 2.5
+            },
+            {
+              label: '2026~2027 AI 위기 초입',
+              data: [62, 40, 56, 94, 84, 95],
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.16)',
+              borderWidth: 2.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { stepSize: 20, backdropColor: 'transparent', font: { size: 10 } },
+              pointLabels: { font: { size: 11, weight: 'bold' }, color: '#1e293b' }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } }
+          }
+        }
+      });
+
+      // 5. 섹션 3: 코로나19 3대 축 인터랙티브 상세 탭 (BIS · 중앙은행 · 각국 정부)
+      const covidTabs = {
+        bis: {
+          badge: '축 ① 국제결제은행(BIS) · 바젤은행감독위원회(BCBS)',
+          badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+          title: '바젤Ⅲ 최종안 1년 유예와 완충자본 개방으로 은행권 신용경색 차단',
+          summary: '2020년 3월 27일 중앙은행 총재 및 감독기관장 회의(GHOS)는 은행이 실물경제 대출에 자본을 집중할 수 있도록 규제 일정을 전격 유예하고 완충자본 사용을 허용했습니다.',
+          cards: [
+            {
+              head: '① 바젤Ⅲ 최종안 시행 1년 유예 (2022.01 → 2023.01)',
+              body: '신용·시장·운영위험 개편안 시행을 1년 늦추고, <strong>Output Floor(72.5%) 최종 완성 시점도 2027년에서 2028년 1월로 연기</strong>해 대형은행의 자본 확충 압박을 완화했습니다.'
+            },
+            {
+              head: '② 완충자본(CCyB·CCoB) 및 LCR 하한 사용 허용',
+              body: '경기대응완충자본(CCyB)을 0%로 인하하고 자본보전완충자본(CCoB)과 유동성커버리지비율(LCR 100%)을 일시 하회하더라도 제재하지 않는 유연성을 부여했습니다.'
+            },
+            {
+              head: '③ IFRS 9 기대신용손실(ECL) 5년 경과조치 리셋',
+              body: '팬데믹 봉쇄로 대손충당금이 급증해 보통주자본(CET1)이 급락하는 것을 막기 위해, 2020~2021년 신규 충당금 증가분을 최대 5년에 걸쳐 자본에 분할 반영하도록 허용했습니다.'
+            },
+            {
+              head: '④ 시장 낙인효과(Stigma Effect)와 2027년 교훈',
+              body: '제도적으로 완충자본 사용을 허용했음에도 은행들은 신용등급 하락과 배당 제한을 우려해 완충자본 사용을 꺼리는 <strong>‘낙인효과’</strong>가 확인되었습니다. 이는 향후 위기 시 명시적 자본 버퍼 설계의 교훈이 되었습니다.'
+            }
+          ]
+        },
+        cb: {
+          badge: '축 ② 주요 중앙은행 · 통화정책 및 달러 유동성 공조',
+          badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
+          title: '제로금리 복귀 + 무제한 양적완화(QE) + 글로벌 달러 통화스와프 네트워크',
+          summary: '미국 연준(Fed)을 필두로 주요국 중앙은행은 2008년 글로벌 금융위기 당시 수개월에 걸쳐 내놓았던 비상 대책을 단 2주 만에 일괄 가동하며 금융시장 동결을 돌파했습니다.',
+          cards: [
+            {
+              head: '① 미국 연준(Fed): 제로금리 & 무제한 QE (4.16조 → 8.96조$)',
+              body: '기준금리를 0.00~0.25%로 전격 인하하고 국채·MBS 무제한 매입(QE)을 선언했습니다. CPFF·PMCCF·SMCCF 등 <strong>9대 긴급대출기구</strong>로 회사채 시장까지 직접 매입했습니다.'
+            },
+            {
+              head: '② 글로벌 달러 스와프 & 유럽·일본 초완화 공조',
+              body: '연준은 한국·브라질·호주 등 14개국과 통화스와프를 체결·확대해 달러 경색을 해소했고, ECB는 <strong>1.85조 유로 규모의 PEPP</strong>, BOJ는 수익률곡선통제(YCC) 무제한 국채 매입을 단행했습니다.'
+            },
+            {
+              head: '③ 한국은행(BOK): 사상 최저 0.50% & 한미 600억$ 스와프',
+              body: '기준금리를 1.25%에서 <strong>0.50%</strong>로 인하하고, 3개월간 전액공급형 RP 매입, 10조 원 규모 저신용 회사채·CP 매입기구(SPV), 한미 600억 달러 통화스와프로 외환·채권시장을 방어했습니다.'
+            },
+            {
+              head: '④ 중장기 후폭풍: 2022년 인플레 9%와 초고속 금리인상',
+              body: '역대 최대 규모의 본원통화 공급은 공급망 병목과 맞물려 40년 만의 고물가를 유발했고, 2022~2023년 급격한 긴축 과정에서 SVB 파산과 고부채 충격을 낳았습니다.'
+            }
+          ]
+        },
+        gov: {
+          badge: '축 ③ 각국 정부 · 초대형 재정지출 및 금융안정 패키지',
+          badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          title: '재정준칙 정지와 역대 최대 직접 현금·보증·만기연장 투입',
+          summary: '봉쇄 조치로 소득이 끊긴 가계와 기업의 연쇄 도산을 막기 위해 각국 정부는 평시 재정준칙을 정지하고 GDP의 15~45%에 달하는 재정·보증 패키지를 집행했습니다.',
+          cards: [
+            {
+              head: '① 미국: CARES Act · ARPA 등 5조 달러+ 직접 재정 (GDP 25.5%)',
+              body: '전 국민 현금 수표 지급, 추가 실업수당, 중소기업 급여보호프로그램(PPP) 등 압도적인 직접 재정지출을 집행해 소비를 V자로 반등시켰으나 연방부채 급증의 기점이 되었습니다.'
+            },
+            {
+              head: '② EU · 일본: 공동채권 도입과 300조 엔+ 유동성·보증 방벽',
+              body: 'EU는 안정·성장협약(SGP) 재정준칙을 정지하고 사상 첫 공동채권 기반 <strong>NextGenerationEU(8,069억€)</strong>를 출범시켰으며, 일본은 무이자·무담보 대출 등 GDP 45% 규모의 종합 대책을 가동했습니다.'
+            },
+            {
+              head: '③ 한국: 175조 원+ 민생·금융안정 패키지 & 만기연장·상환유예',
+              body: '전 국민 재난지원금과 수차례 추경, 기간산업안정기금·채권시장안정펀드를 가동했고, 중소기업·소상공인 대출 <strong>만기연장 및 원리금 상환유예</strong>를 수년간 시행했습니다.'
+            },
+            {
+              head: '④ 2027년 과제: 국가채무 1,067조+ 돌파와 잠재부실 연착륙',
+              body: '<span class="brand-yellow-light">토지와 자유</span> 분석에 따르면, 당시 만기연장으로 이연된 부실 PF·자영업 부채와 국가채무 급증이 2026~2027년 고금리와 맞물려 구조조정 및 균형재정 전환을 요구하고 있습니다.'
+            }
+          ]
+        }
+      };
+
+      const covidPanel = document.getElementById('covid-detail-panel');
+      const covidBtns = document.querySelectorAll('.covid-tab-btn');
+
+      function renderCovidTab(key) {
+        const d = covidTabs[key];
+        covidPanel.innerHTML = `
+          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border ${d.badgeClass} mb-3">${d.badge}</span>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-2">${d.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">${d.summary}</p>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${d.cards.map(c => `
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-extrabold text-slate-900 text-sm mb-2">${c.head}</h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      covidBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          covidBtns.forEach((b) => {
+            b.className = 'covid-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
+          });
+          btn.className = 'covid-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-md transition';
+          renderCovidTab(btn.dataset.covidTab);
+        });
+      });
+      renderCovidTab('bis');
+
+      // 6. [Chart 3] 코로나19 주요국 재정 투입 규모 비교 (GDP 대비 %)
+      new Chart(document.getElementById('chartCovidFiscal'), {
+        type: 'bar',
+        data: {
+          labels: ['미국', '일본', '독일', '영국', '한국'],
+          datasets: [
+            {
+              label: '직접 재정지출·세제지원 (GDP %)',
+              data: [25.5, 16.7, 15.3, 19.3, 6.4],
+              backgroundColor: '#f59e0b',
+              borderRadius: 5
+            },
+            {
+              label: '유동성·보증·대출 지원 (GDP %)',
+              data: [2.4, 28.3, 27.8, 16.6, 10.2],
+              backgroundColor: '#2563eb',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.parsed.y}%` } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, max: 52, ticks: { callback: (v) => v + '%' }, grid: { color: '#e2e8f0' } }
+          }
+        }
+      });
+
+      // 7. [Chart 4] 주요 중앙은행 대차대조표 팽창률 & 최저 기준금리 (공식 통계 정밀 교정)
+      new Chart(document.getElementById('chartCovidCB'), {
+        type: 'bar',
+        data: {
+          labels: ['미국 연준\n(Fed)', '유럽중앙은행\n(ECB)', '영란은행\n(BOE)', '일본은행\n(BOJ)', '한국은행\n(BOK)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: '총자산 팽창률 (2020.02→2022정점, %)',
+              data: [115.4, 88.5, 72.4, 25.6, 15.9],
+              backgroundColor: ['#2563eb', '#0ea5e9', '#6366f1', '#8b5cf6', '#10b981'],
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '팬데믹 최저 기준금리 (%)',
+              data: [0.13, -0.50, 0.10, -0.10, 0.50],
+              borderColor: '#e11d48',
+              backgroundColor: '#e11d48',
+              borderWidth: 3,
+              pointRadius: 5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (c) => c.dataset.yAxisID === 'y'
+                  ? ` ${c.dataset.label}: +${c.parsed.y}%`
+                  : ` ${c.dataset.label}: ${c.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: { position: 'left', beginAtZero: true, max: 130, ticks: { callback: (v) => '+' + v + '%' }, grid: { color: '#e2e8f0' } },
+            y1: { position: 'right', min: -1.0, max: 1.5, ticks: { callback: (v) => v + '%' }, grid: { drawOnChartArea: false } },
+            x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+          }
+        }
+      });
+
+      // 7-B. [섹션 4 SVB 전용 차트 A & B + 3개 탭]
+      new Chart(document.getElementById('chartSVBCapital'), {
+        type: 'bar',
+        data: {
+          labels: ['SVB (장부상 CET1)', 'SVB (HTM 시가반영 실질)', 'JP모건 (대형은행)', '미국 대형은행 평균'],
+          datasets: [{
+            label: '보통주자본비율 CET1 (%)',
+            data: [12.1, 0.4, 13.2, 12.6],
+            backgroundColor: ['#f59e0b', '#e11d48', '#2563eb', '#10b981'],
+            borderRadius: 7,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => ` CET1: ${c.parsed.y}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 16, ticks: { callback: (v) => v + '%' }, grid: { color: '#e2e8f0' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chartSVBDeposits'), {
+        type: 'bar',
+        data: {
+          labels: ['시그니처은행 (파산)', '실리콘밸리뱅크 SVB (파산)', '퍼스트리퍼블릭 (파산)', '미국 전체 은행 평균'],
+          datasets: [{
+            label: '미보호 예금 비중 (%)',
+            data: [90, 88, 68, 43],
+            backgroundColor: ['#be123c', '#e11d48', '#f59e0b', '#64748b'],
+            borderRadius: 6,
+            maxBarThickness: 32
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => ` 미보호 예금 비중: ${c.parsed.x}%` } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + '%' }, grid: { color: '#e2e8f0' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+
+      const svbTabs = {
+        timeline: {
+          title: 'SVB 파산의 구조적 원인 & 48시간 붕괴 타임라인',
+          cards: [
+            {
+              head: '① 2023.03.08 — 18억$ 매각손실 및 22.5억$ 증자 발표',
+              body: '매도가능증권(AFS) 210억$ 매각으로 18억$ 손실 확정 및 긴급 유상증자를 발표했으나, 시장에 “자본이 위태롭다”는 패닉 신호를 보냄.'
+            },
+            {
+              head: '② 2023.03.09 — 420억$ 초고속 디지털 뱅크런',
+              body: '피터 틸(Founders Fund) 등 주요 VC들이 스타트업에 예금 인출을 권고. X(트위터)·슬랙·모바일 뱅킹을 통해 단 하루 만에 <strong>420억 달러(전체 예금의 25%)</strong>가 빠져나감.'
+            },
+            {
+              head: '③ 2023.03.10 — 1,000억$ 추가 인출 대기 & FDIC 폐쇄',
+              body: '다음 날 1,000억 달러 추가 인출 주문이 몰리자 캘리포니아 금융보호혁신부(DFPI)가 영업을 정지시키고 FDIC를 파산관재인으로 지정.'
+            },
+            {
+              head: '④ 2023.03.12 — 시스템 리스크 예외 & BTFP 긴급 발동',
+              body: '재무부·연준·FDIC가 ‘시스템 리스크 예외’를 발동해 미보호 예금 전액 보장을 선언하고, 은행 보유 국채를 시가가 아닌 <strong>액면가(Par Value)</strong>로 담보 대출해주는 <strong>BTFP</strong>를 신설.'
+            }
+          ]
+        },
+        global: {
+          title: '글로벌 연쇄 전이 & BIS 바젤Ⅲ의 핵심 교훈',
+          cards: [
+            {
+              head: '① 미국 지역은행 도미노 파산',
+              body: '미보호 예금 비중이 높던 <strong>시그니처은행(3.12)</strong>과 부유층 중심 <strong>퍼스트리퍼블릭은행(5.1, JP모건 인수)</strong>이 잇따라 붕괴하며 미국 중소형 은행 신뢰 위기 촉발.'
+            },
+            {
+              head: '② 유럽 크레디트스위스(CS) 붕괴 & AT1 전액 상각',
+              body: '스위스 2위 은행 CS에서 대규모 자금 이탈이 발생해 UBS에 긴급 합병. 이 과정에서 스위스 당국(FINMA)이 <strong>AT1 코코본드 170억 달러를 전액 상각(0원)</strong>해 글로벌 채권시장에 큰 충격.'
+            },
+            {
+              head: '③ BIS 교훈 1 — 금리위험(IRRBB) & AOCI 필터 폐지',
+              body: '국채처럼 신용위험이 0%인 자산도 금리 급등 시 치명적 손실을 낳는다는 사실이 입증. BIS는 <strong>은행계정 금리위험(IRRBB)</strong> 규제 강화와 중소형 은행의 AOCI(기타포괄손익) 자본 제외 특혜 폐지를 권고.'
+            },
+            {
+              head: '④ BIS 교훈 2 — 디지털 뱅크런 LCR 이탈률 재산정',
+              body: '기존 바젤Ⅲ LCR(유동성커버리지비율)은 30일간 10~40% 예금 이탈을 가정했으나, SVB는 <strong>단 하루 만에 25%</strong>가 빠져나감. SNS·모바일 시대에 맞춘 유동성 스트레스 테스트 개편 착수.'
+            }
+          ]
+        },
+        korea: {
+          title: '<span class="brand-yellow-light">토지와 자유</span> 관점: SVB와 한국 부동산 PF의 ‘쌍둥이 위험’',
+          cards: [
+            {
+              head: '① SVB ‘HTM 회계 착시’ vs 한국 ‘PF 만기연장 착시’',
+              body: 'SVB가 국채 미실현손실을 HTM(만기보유) 장부 뒤에 숨겨 CET1 12.1% 착시를 만들었다면, 한국 금융권은 코로나 이후 <strong>부실 부동산 PF·자영업 대출의 반복적 만기연장</strong>으로 연체율 착시를 키워왔습니다.'
+            },
+            {
+              head: '② SVB ‘테크 예금 편중’ vs 한국 ‘토지 담보 편중’',
+              body: 'SVB가 실리콘밸리 단일 섹터 예금에 집중해 붕괴했듯, 한국 은행·제2금융권은 부동산·토지 담보 대출에 과도하게 편중되어 지가 하락 시 동시 부실화될 구조적 위험을 안고 있습니다.'
+            },
+            {
+              head: '③ 2027 바젤Ⅲ 엔드게임 & IFRS 18의 필수성',
+              body: 'SVB 사태는 ‘위험을 숨기는 규제 완화’가 결국 더 큰 공적자금과 시스템 위기를 부른다는 증거입니다. 2027년 Output Floor 72.5%, PF 150% 가중치, IFRS 18 투명 공시는 한국 금융을 지키는 필수 방벽입니다.'
+            },
+            {
+              head: '④ LRIM 스트레스 테스트와 생산적 금융 전환',
+              body: '<span class="brand-yellow-light">토지와 자유</span>가 제안하는 지가 하락 시나리오별 <strong>LRIM 스트레스 테스트</strong>와 현금흐름 기반 생산적 금융 전환은 한국판 SVB 사태를 사전에 차단하는 근본 해법입니다.'
+            }
+          ]
+        }
+      };
+
+      const svbPanel = document.getElementById('svb-detail-panel');
+      const svbBtns = document.querySelectorAll('.svb-tab-btn');
+
+      function renderSvbTab(key) {
+        const d = svbTabs[key];
+        svbPanel.innerHTML = `
+          <h3 class="text-lg sm:text-xl font-black text-slate-900 mb-5">${d.title}</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${d.cards.map(c => `
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="font-extrabold text-slate-900 text-sm mb-2">${c.head}</h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      svbBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          svbBtns.forEach((b) => {
+            b.className = 'svb-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
+          });
+          btn.className = 'svb-tab-btn px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-700 text-white shadow-md transition';
+          renderSvbTab(btn.dataset.svbTab);
+        });
+      });
+      renderSvbTab('timeline');
+
+      // 8. [Chart 5] 글로벌 AI Capex vs 사모신용(Private Credit) & 연체 위험
+      new Chart(document.getElementById('chartAICapexCredit'), {
+        type: 'bar',
+        data: {
+          labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026E', '2027E'],
+          datasets: [
+            {
+              type: 'bar',
+              label: '글로벌 AI Capex (조 달러)',
+              data: [0.10, 0.14, 0.17, 0.21, 0.31, 0.46, 0.62, 0.48],
+              backgroundColor: 'rgba(37,99,235,0.85)',
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'bar',
+              label: '글로벌 사모신용 규모 (조 달러)',
+              data: [0.95, 1.15, 1.42, 1.70, 2.02, 2.32, 2.60, 2.50],
+              backgroundColor: 'rgba(139,92,246,0.72)',
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '사모신용·고금리 차환 연체 위험 (%)',
+              data: [2.1, 1.5, 2.0, 2.8, 3.7, 5.0, 6.8, 8.6],
+              borderColor: '#e11d48',
+              backgroundColor: '#e11d48',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } } },
+          scales: {
+            y: { position: 'left', beginAtZero: true, max: 3.0, ticks: { callback: (v) => v + '조$' }, grid: { color: '#e2e8f0' } },
+            y1: { position: 'right', beginAtZero: true, max: 10, ticks: { callback: (v) => v + '%' }, grid: { drawOnChartArea: false } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 9. 섹션 5: 시기별 각국 대응 매트릭스 (5개 필터)
+      const respRows = [
+        { era: 'e1997', label: '1997 외환위기', entity: '🇰🇷 한국', text: 'IMF 195억$ 구제금융, 30%대 고금리 긴축, 168조 원 공적자금, BIS 8% 미달 5개 은행 퇴출 및 자본시장 전면 개방.' },
+        { era: 'e1997', label: '1997 외환위기', entity: '🇺🇸 미국 / 🏛️ BIS', text: '미국: 강달러·IMF 구조조정 요구 / BIS: 바젤Ⅰ의 신용차등·유동성 한계 확인 → 바젤Ⅱ 개정 착수.' },
+
+        { era: 'e2008', label: '2008 금융위기', entity: '🇰🇷 한국', text: '한미 300억$ 통화스와프, 기준금리 5.25→2.0% 인하, 외화채무 지급보증 및 대규모 추경으로 빠른 반등.' },
+        { era: 'e2008', label: '2008 금융위기', entity: '🇺🇸 미국 · 🇪🇺 EU · 🏛️ BIS', text: '미 연준 제로금리·QE1~3·TARP 7,000억$, ECB 무제한 유동성, 중국 4조 위안 부양 / BIS: 2010년 바젤Ⅲ(CET1·LCR·NSFR) 출범.' },
+
+        { era: 'e2020', label: '2020 코로나19', entity: '🇰🇷 한국', text: '한은 0.5% 사상 최저금리·무제한 RP·10조 SPV·한미 600억$ 스와프, 정부 175조 원+ 금융안정·만기연장·수차례 추경. (사후: 국가채무 1,067조·자영업 부채 누적)' },
+        { era: 'e2020', label: '2020 코로나19', entity: '🇺🇸 미국', text: 'CARES·ARPA 등 5조$+ 재정(GDP 25.5%), 연준 제로금리·무제한 QE(8.9조$)·9대 긴급대출기구. (사후: 2022년 9% 인플레·초고속 금리인상 촉발)' },
+        { era: 'e2020', label: '2020 코로나19', entity: '🇪🇺 EU / 🇯🇵🇨🇳 일·중', text: 'EU: PEPP 1.85조€·NextGenEU 8천억€·SGP 재정준칙 면제 / 일본: 300조 엔+·YCC 무제한 국채매입 / 중국: 제로코로나 봉쇄·선별 유동성.' },
+        { era: 'e2020', label: '2020 코로나19', entity: '🏛️ BIS (BCBS)', text: '바젤Ⅲ 최종안 1년 유예(2023.01), Output Floor 2028.01 연장, CCyB 0%·IFRS 9 5년 경과조치 리셋. (사후: 은행 파산 제로, 단 완충자본 낙인효과·NBFI 리스크 확인)' },
+
+        { era: 'e2027', label: '2026~27 AI 위기', entity: '🇰🇷 한국', text: '주담대 하한 15→20% 선제 상향, 98.7조 생산적 금융, WGBI 편입(75~90조 유입) 및 국채 바이백. (과제: PF 구조조정·균형재정·IFRS 18 정착)' },
+        { era: 'e2027', label: '2026~27 AI 위기', entity: '🇺🇸 미 · 🇪🇺 EU · 🏛️ BIS', text: '미국: 국가부채 40조$+·바젤Ⅲ 완화 논의 / EU: 바젤Ⅲ 엄격 시행·프랑스 재정위기 / BIS: Output Floor 72.5%·AI 거품 및 사모신용(NBFI) 경고.' }
+      ];
+
+      const respBody = document.getElementById('response-table-body');
+      const respFilterBtns = document.querySelectorAll('.resp-filter-btn');
+
+      function renderRespTable(filter) {
+        const list = filter === 'all' ? respRows : respRows.filter(r => r.era === filter);
+        respBody.innerHTML = list.map(r => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">${r.label}</td>
+            <td class="p-3.5 font-bold text-blue-800 whitespace-nowrap">${r.entity}</td>
+            <td class="p-3.5 leading-relaxed">${r.text}</td>
+          </tr>
+        `).join('');
+      }
+
+      respFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          respFilterBtns.forEach((b) => {
+            b.className = 'resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
+          });
+          const activeClass = btn.dataset.respFilter === 'e2020'
+            ? 'bg-amber-500 text-slate-950 shadow'
+            : 'bg-blue-600 text-white shadow';
+          btn.className = `resp-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${activeClass} transition`;
+          renderRespTable(btn.dataset.respFilter);
+        });
+      });
+      renderRespTable('e2020');
+
+      // 10. 섹션 6: 실시간 2027 위기 스트레스 시뮬레이터 + [Chart 6]
+      const sim = { ai: 'mid', macro: 'high', pol: 'C' };
+
+      const simChart = new Chart(document.getElementById('chartSimStability'), {
+        type: 'bar',
+        data: {
+          labels: ['성장 안정성', '외환·환율 안정성', '은행 CET1 건전성', 'PF·부동산 안정성'],
+          datasets: [
+            {
+              label: '평시 기준선',
+              data: [80, 82, 85, 78],
+              backgroundColor: 'rgba(148,163,184,0.38)',
+              borderRadius: 6
+            },
+            {
+              label: '선택 시나리오 안정성',
+              data: [72, 76, 85, 74],
+              backgroundColor: ['#3b82f6', '#f59e0b', '#10b981', '#e11d48'],
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.15)' } },
+            x: { ticks: { color: '#e2e8f0', font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      function updateSimulator() {
+        let gdp = 3.1, fx = 1375, cet1 = 13.5, pf = 4.0;
+
+        if (sim.ai === 'soft') { gdp -= 0.3; fx += 20; cet1 -= 0.1; pf += 0.8; }
+        if (sim.ai === 'mid')  { gdp -= 0.8; fx += 60; cet1 -= 0.4; pf += 2.4; }
+        if (sim.ai === 'hard') { gdp -= 1.7; fx += 130; cet1 -= 1.1; pf += 5.8; }
+
+        if (sim.macro === 'high')   { gdp -= 0.4; fx += 55; cet1 -= 0.3; pf += 1.9; }
+        if (sim.macro === 'severe') { gdp -= 1.0; fx += 140; cet1 -= 0.9; pf += 4.5; }
+
+        if (sim.pol === 'A') {
+          gdp += 0.2; fx += 105; cet1 -= 0.6; pf += 2.6;
+        } else if (sim.pol === 'B') {
+          gdp += 0.2; fx -= 35; cet1 += 0.2; pf -= 1.0;
+        } else {
+          gdp += 0.6; fx -= 80; cet1 += 0.6; pf -= 2.2;
+        }
+
+        gdp = Math.max(-1.5, Number(gdp.toFixed(1)));
+        cet1 = Math.max(9.8, Number(cet1.toFixed(1)));
+        pf = Math.max(2.5, Number(pf.toFixed(1)));
+
+        document.getElementById('out-gdp').textContent = gdp.toFixed(1) + '%';
+        document.getElementById('out-fx').textContent = fx.toLocaleString() + '원';
+        document.getElementById('out-cet1').textContent = cet1.toFixed(1) + '%';
+        document.getElementById('out-pf').textContent = pf.toFixed(1) + '%';
+
+        const sGdp = Math.max(10, Math.min(98, Math.round(50 + gdp * 14)));
+        const sFx = Math.max(10, Math.min(98, Math.round(100 - (fx - 1320) * 0.22)));
+        const sCet1 = Math.max(10, Math.min(98, Math.round((cet1 - 9.0) * 18)));
+        const sPf = Math.max(10, Math.min(98, Math.round(100 - pf * 5.2)));
+
+        simChart.data.datasets[1].data = [sGdp, sFx, sCet1, sPf];
+        simChart.update();
+
+        const diag = document.getElementById('sim-diagnosis');
+        if (sim.pol === 'A' && (sim.ai === 'hard' || sim.macro === 'severe')) {
+          diag.className = 'p-4 rounded-xl bg-rose-950/60 border border-rose-700/60 text-xs sm:text-sm text-rose-100 leading-relaxed';
+          diag.innerHTML = '<strong>위험 경보 (코로나식 부양의 역습):</strong> 이미 부채가 누적된 상태에서 선심성 추경과 만기연장을 반복하면 환율이 급등하고 은행 CET1이 권고 하한(11.5%)을 위협합니다. <span class="brand-yellow-dark">토지와 자유</span>의 균형재정·구조조정 패키지로 즉각 전환해야 합니다.';
+        } else if (sim.pol === 'C') {
+          diag.className = 'p-4 rounded-xl bg-emerald-950/50 border border-emerald-700/50 text-xs sm:text-sm text-emerald-100 leading-relaxed';
+          diag.innerHTML = '<strong><span class="brand-yellow-dark">토지와 자유</span> 디지털 대동법 2.0 방파제 작동:</strong> 균형재정·WGBI 국채 바이백, 바젤Ⅲ 현금흐름 생산금융, LVT 10년 단계 전환 및 KRW-S 토지배당이 통화 팽창 없이 환율과 부실 PF를 안정적으로 연착륙시킵니다.';
+        } else if (sim.pol === 'B') {
+          diag.className = 'p-4 rounded-xl bg-blue-950/50 border border-blue-700/50 text-xs sm:text-sm text-blue-100 leading-relaxed';
+          diag.innerHTML = '<strong>부분 방어 (현행 점진 관리):</strong> WGBI 자금 유입과 부분 PF 정리로 급성 충격은 완화되나, 근본적인 재정 규율과 토지·금융 구조 개혁이 빠져 있어 저성장과 부채 부담이 장기화됩니다.';
+        } else {
+          diag.className = 'p-4 rounded-xl bg-amber-950/50 border border-amber-700/50 text-xs sm:text-sm text-amber-100 leading-relaxed';
+          diag.innerHTML = '<strong>주의 구간 (부채 이연 리스크):</strong> 코로나19 때와 같은 추경·만기연장 처방은 단기 성장 방어 효과는 제한적인 반면, 환율 불안과 PF 연체 누적을 심화시킵니다.';
+        }
+      }
+
+      document.querySelectorAll('.sim-ai-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sim.ai = btn.dataset.ai;
+          document.querySelectorAll('.sim-ai-btn').forEach(b => b.className = 'sim-ai-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition');
+          btn.className = 'sim-ai-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow transition';
+          updateSimulator();
+        });
+      });
+
+      document.querySelectorAll('.sim-macro-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sim.macro = btn.dataset.macro;
+          document.querySelectorAll('.sim-macro-btn').forEach(b => b.className = 'sim-macro-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition');
+          btn.className = 'sim-macro-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow transition';
+          updateSimulator();
+        });
+      });
+
+      document.querySelectorAll('.sim-pol-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sim.pol = btn.dataset.pol;
+          document.querySelectorAll('.sim-pol-btn').forEach(b => b.className = 'sim-pol-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 text-left transition');
+          const color = sim.pol === 'C' ? 'bg-emerald-600' : (sim.pol === 'B' ? 'bg-blue-600' : 'bg-rose-600');
+          btn.className = `sim-pol-btn py-2.5 px-3 rounded-xl text-xs font-bold ${color} text-white shadow text-left transition`;
+          updateSimulator();
+        });
+      });
+
+      updateSimulator();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027–2028 거시경제 전망과 디지털 대동법 정책 패키지 | 토지와 자유</title>
+  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            cream: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+    @media (min-width: 768px) {
+      .chart-box {
+        height: 360px;
+      }
+    }
+    .chart-box-sm {
+      position: relative;
+      width: 100%;
+      height: 280px;
+    }
+    /* 커스텀 레인지 슬라이더 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    /* '토지와 자유' 노란 굵은 글씨 강조 스타일 */
+    .brand-yellow-dark {
+      color: #FDE047;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .brand-yellow-light {
+      color: #FDE047;
+      font-weight: 800;
+      background-color: #0F172A;
+      padding: 2px 7px;
+      border-radius: 5px;
+      display: inline-block;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-emerald-600 selection:text-white">
+<nav class="ll-sitetabs" aria-label="사이트 서브탭" style="margin-top:64px;position:relative;z-index:40;background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25)"><div style="max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:12.5px;font-weight:700;line-height:1.4"><a href="index.html" style="color:#94a3b8;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지와 자유</a><a href="index.html#/home#dividend" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지배당 계산</a><a href="index.html#/home#lineage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">K-보수주의 3.0</a><a href="index.html#/home#usage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">디지털 대동법</a><span aria-hidden="true" style="flex:0 0 auto;width:1px;height:16px;background:rgba(148,163,184,.35)"></span><a href="01_2027-2028_future_tax_policy_package.html" aria-current="page" style="color:#5eead4;background:rgba(20,184,166,.18);text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2027–2028 거시경제 전망</a><a href="02_2027_finance_great_shift_ifrs18.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">글로벌 금융·회계 패러다임 전환</a><a href="03_BIS_global_finance_regulation_change.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">BIS 규제의 변화와 4대 금융위기 비교</a><a href="04_2028-2030_global_finance_risk_report.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2028-2030 글로벌 복합 금융위기 리포트</a></div></nav>
+
+  <!-- 상단 고정 내비게이션 바 -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm tracking-tight leading-tight"><span class="brand-yellow-dark">토지와 자유</span></div>
+            <div class="text-[11px] text-slate-400 font-medium">안정 자유주의 · 질서자유주의 정책 리서치</div>
+          </div>
+        </a>
+
+        <!-- 데스크톱 메뉴 -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <a href="#macro-diagnosis" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">거시경제 진단</a>
+          <a href="#forecast-2728" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">2027-28 예측</a>
+          <a href="#tax-shift" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">조세 대전환</a>
+          <a href="#land-dividend" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">토지배당기금</a>
+          <a href="#healthy-deflation" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">건전한 디플레이션</a>
+          <a href="#simulator" class="ml-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">가계 시뮬레이터</a>
+        </nav>
+
+        <!-- 모바일 메뉴 버튼 -->
+        <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#0F172A] border-t border-slate-800 px-4 pb-4 pt-2 space-y-1 text-sm font-semibold">
+      <a href="#macro-diagnosis" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">거시경제 진단</a>
+      <a href="#forecast-2728" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">2027-28 예측</a>
+      <a href="#tax-shift" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">조세 대전환</a>
+      <a href="#land-dividend" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">토지배당기금</a>
+      <a href="#healthy-deflation" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">건전한 디플레이션</a>
+      <a href="#simulator" class="mobile-nav-link block px-3 py-2.5 rounded-lg bg-emerald-600 text-white text-center mt-2">가계 시뮬레이터</a>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 (Hero Banner & Executive KPI Cards) -->
+  <section id="top" class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-[#0F172A] text-white">
+    <!-- 서울 스카이라인 배경 사진 + 폴백 SVG + 딥 네이비 그라데이션 오버레이 -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1920&q=80"
+        alt="서울 도심 스카이라인"
+        class="w-full h-full object-cover opacity-30"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F172A]/90 via-[#0F172A]/85 to-[#0F172A]"></div>
+      <!-- 커스텀 SVG 서울 도시 실루엣 & 데이터 그리드 -->
+      <svg class="absolute bottom-0 inset-x-0 w-full h-44 text-slate-800/40 pointer-events-none" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,200 L0,140 L45,140 L45,100 L85,100 L85,150 L130,150 L130,75 L165,75 L165,120 L220,120 L220,55 L260,55 L260,130 L315,130 L315,90 L360,90 L360,145 L420,145 L420,30 L455,15 L490,30 L490,140 L560,140 L560,85 L615,85 L615,135 L680,135 L680,60 L725,60 L725,115 L790,115 L790,45 L830,45 L830,125 L895,125 L895,95 L955,95 L955,150 L1020,150 L1020,70 L1070,70 L1070,130 L1140,130 L1140,50 L1190,50 L1190,120 L1260,120 L1260,85 L1320,85 L1320,145 L1385,145 L1385,105 L1440,105 L1440,200 Z" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span><span class="brand-yellow-dark">토지와 자유</span> · 2026년 12월 정책 스페셜 리포트</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+          2027–2028 거시경제 전망과<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">디지털 대동법 정책 패키지</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+          재정건전성·물가안정·건전한 디플레이션 로드맵 — 825조 원 확장예산과 향후 반도체 초과세수 절벽에 대비해
+          <strong class="text-white">토지가치세(LVT)·3대 세금 감세·17개 광역시도별 토지배당기금</strong>으로 지가와 임대료를 낮추는 구조 개혁 청사진을 제시합니다.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#forecast-2728" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 transition">
+            2027-28 물가·금리 시나리오 보기
+          </a>
+          <a href="#simulator" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-sm transition">
+            우리 가구 체감 효과 계산하기
+          </a>
+        </div>
+      </div>
+
+      <!-- Executive KPI Cards 4개 -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="rounded-2xl bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 shadow-xl">
+          <div class="flex items-center justify-between text-xs font-semibold text-amber-400 mb-2">
+            <span>2027년 확정 예산</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30">확장 재정</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white">825.0조 원</div>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            국가채무 <strong class="text-amber-300">1,509.5조 원</strong>(GDP 48.0%)<br />
+            국고채 이자 지출 <strong class="text-white">35.0조 원</strong> 급증
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="rounded-2xl bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 shadow-xl">
+          <div class="flex items-center justify-between text-xs font-semibold text-rose-400 mb-2">
+            <span>2027 법인세 정점 후 리스크</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30">세수 절벽</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white">216.7조 원</div>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            2028년 AI·반도체 사이클 둔화 시<br />
+            <strong class="text-rose-300">초과세수 소멸 및 적자국채 폭증</strong> 경고
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="rounded-2xl bg-slate-900/80 backdrop-blur border border-slate-700/80 p-5 shadow-xl">
+          <div class="flex items-center justify-between text-xs font-semibold text-sky-400 mb-2">
+            <span>2027-28 물가·금리 기본 전망</span>
+            <span class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30">고금리 압력</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white">CPI 2.8%</div>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+            2027 상반기 끈적한 고물가 지속<br />
+            기준금리 <strong class="text-sky-300">고금리 장기화 및 인상 압력</strong>
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-950/90 to-slate-900/90 backdrop-blur border border-emerald-500/40 p-5 shadow-xl">
+          <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 mb-2">
+            <span>디지털 대동법 목표</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30">구조 개혁</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-emerald-300">연 40~50조 LVT</div>
+          <p class="mt-2 text-xs text-slate-200 leading-relaxed">
+            소득·부가·법인세 <strong class="text-white">3대 세금 감세</strong> +<br />
+            지가·임대료 인하 기반 <strong class="text-emerald-300">건전한 디플레이션</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+
+    <!-- 섹션 1: 2027년 예산 구조와 반도체 초과세수 절벽 진단 -->
+    <section id="macro-diagnosis" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">SECTION 01 · 거시경제 및 재정 진단</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">2027년 예산 구조와 반도체 초과세수 절벽 진단</h2>
+          <p class="mt-2 text-slate-600 max-w-3xl">
+            반도체 슈퍼사이클이 만들어낸 일시적 초과세수를 영구적 재정 지출로 고정할 경우, 2028년 사이클 조정 국면에서 심각한 재정 적자와 국가채무 급증의 덫에 빠지게 됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 그래프 1: 총지출·국가채무 및 법인세 세수 추이 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">대한민국 총지출·국가채무 및 법인세 세수 추이 (2024~2030 전망)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">2027년 법인세 정점(216.7조 원) 이후 AI·반도체 사이클 둔화 시 세수 절벽 vs 경직적 총지출(2030년 1,005조 원) 괴리</p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 self-start">
+            단위: 조 원
+          </span>
+        </div>
+        <div class="chart-box">
+          <canvas id="budgetChart"></canvas>
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50 rounded-xl p-4 border border-slate-100">
+          <div>
+            <span class="font-bold text-slate-900">• 2026년 초과세수 착시:</span>
+            <span class="text-slate-600"> 총 국세 478.6조 원 중 반도체 호황 초과세수 +63.2조 원 발생.</span>
+          </div>
+          <div>
+            <span class="font-bold text-rose-700">• 2028년 세수 절벽 경고:</span>
+            <span class="text-slate-600"> 2027년 법인세 216.7조 정점 후 조정 시 세수 급감 불가피.</span>
+          </div>
+          <div>
+            <span class="font-bold text-amber-700">• 국가채무·이자 부담:</span>
+            <span class="text-slate-600"> 2027년 채무 1,509.5조 → 2030년 1,734.1조, 이자 35.0조 원 돌파.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 설명 카드 + 사진 2종 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 카드 1: 반도체 슈퍼사이클 착시 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="relative h-52 bg-slate-900 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80"
+              alt="반도체 웨이퍼 및 첨단 산업"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- 자동 대체 SVG 폴백 -->
+            <div class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-navy-800 to-emerald-950 flex items-center justify-center p-6">
+              <svg class="w-40 h-40 text-emerald-400/80" viewBox="0 0 120 120" fill="none">
+                <rect x="25" y="25" width="70" height="70" rx="10" stroke="currentColor" stroke-width="3" fill="#0F172A"/>
+                <rect x="40" y="40" width="40" height="40" rx="5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+                <path d="M40 15v10M60 15v10M80 15v10M40 95v10M60 95v10M80 95v10M15 40h10M15 60h10M15 80h10M95 40h10M95 60h10M95 80h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-rose-600/90">세수 변동성 리스크</span>
+              <span class="text-xs text-slate-200">AI·반도체 사이클 의존도</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">반도체 슈퍼사이클 착시와 구조적 지출 경직성</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                2026~2027년 반도체 수출 호황으로 유입되는 초과 법인세(2027년 216.7조 원)는 경기 순환적 수입입니다. 그러나 <strong>미래대응기금(39조 원)</strong> 및 의무 복지 지출 등 한번 늘어난 총지출(825조 원)은 경기가 꺾여도 줄어들지 않는 <strong>하방 경직성</strong>을 띱니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>국고채 이자 지출 추이</span>
+              <span class="text-rose-600 font-bold">29.2조 원 → 35.0조 원 (+19.9%)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2: 케네스 로고프 경고 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="relative h-52 bg-slate-900 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80"
+              alt="글로벌 금융 및 국채 금리 차트"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- 자동 대체 SVG 폴백 -->
+            <div class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 flex items-center justify-center p-6">
+              <svg class="w-44 h-36 text-amber-400/80" viewBox="0 0 160 110" fill="none">
+                <path d="M15 90 L45 70 L75 78 L110 35 L145 20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="110" cy="35" r="5" fill="#F59E0B"/>
+                <circle cx="145" cy="20" r="6" fill="#EF4444"/>
+                <line x1="15" y1="95" x2="145" y2="95" stroke="#64748B" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-600/90">글로벌 거시 경고</span>
+              <span class="text-xs text-slate-200">케네스 로고프(하버드대) 강연 분석</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">‘부채 수퍼사이클’의 귀환과 AI 거품 조정 경고</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                케네스 로고프 교수가 경고했듯 <strong>“저금리 공짜 점심의 시대”는 끝났습니다.</strong> AI·반도체 투자 거품이 조정될 때 한국이 충격을 흡수할 유일한 방파제는 사전적 건전재정입니다. 적자국채 남발로 버티려 하면 환율 급등과 고금리 고착이라는 복합 위기를 피할 수 없습니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span><span class="brand-yellow-light">토지와 자유</span> 처방</span>
+              <span class="text-emerald-700 font-bold">준헌법적 균형재정 + 비경기민감 LVT 세원</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 2027–2028 인플레이션 및 금리 변화 예측 -->
+    <section id="forecast-2728" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">SECTION 02 · 2027–2028 물가·금리 예측</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">2027–2028 인플레이션 및 금리 변화 시나리오</h2>
+        <p class="mt-2 text-slate-600 max-w-3xl">
+          아래 시나리오 버튼을 클릭하여 확장재정 유지, 세수절벽 스태그플레이션, 그리고 디지털 대동법 정책 패키지 도입 시의 분기별 물가(CPI)와 금리 경로를 비교해 보세요.
+        </p>
+      </div>
+
+      <!-- 인터랙티브 시나리오 토글 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="scenarioTabs">
+          <button type="button" data-scenario="all" class="scenario-btn active px-4 py-3 rounded-xl text-left border-2 border-slate-900 bg-slate-900 text-white transition">
+            <div class="text-xs font-bold opacity-80">전체 비교</div>
+            <div class="text-sm font-extrabold mt-0.5">3대 시나리오 한눈에 보기</div>
+          </button>
+          <button type="button" data-scenario="A" class="scenario-btn px-4 py-3 rounded-xl text-left border-2 border-slate-200 bg-slate-50 hover:border-amber-400 text-slate-800 transition">
+            <div class="text-xs font-bold text-amber-600">시나리오 A</div>
+            <div class="text-sm font-extrabold mt-0.5">현행 확장재정 유지</div>
+          </button>
+          <button type="button" data-scenario="B" class="scenario-btn px-4 py-3 rounded-xl text-left border-2 border-slate-200 bg-slate-50 hover:border-rose-400 text-slate-800 transition">
+            <div class="text-xs font-bold text-rose-600">시나리오 B</div>
+            <div class="text-sm font-extrabold mt-0.5">세수 급감 + 적자국채 확대</div>
+          </button>
+          <button type="button" data-scenario="C" class="scenario-btn px-4 py-3 rounded-xl text-left border-2 border-slate-200 bg-slate-50 hover:border-emerald-500 text-slate-800 transition">
+            <div class="text-xs font-bold text-emerald-600">시나리오 C (권고)</div>
+            <div class="text-sm font-extrabold mt-0.5">디지털 대동법 패키지 도입</div>
+          </button>
+        </div>
+
+        <!-- 동적 시나리오 설명 배너 -->
+        <div id="scenarioInfo" class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <strong class="text-slate-900">전체 시나리오 비교:</strong> 현행 확장재정 유지 시 2027년 상반기 CPI 2.8%와 고금리 장기화가 예상되며, 반도체 세수 급감 시 적자국채로 대응하면 2028년 스태그플레이션(CPI 3.3%, 국고채 4.9%) 위험이 커집니다. 반면 <strong class="text-emerald-700">디지털 대동법 도입 시</strong> 부가세 인하·임대료 원가 절감·균형재정으로 2028년 말 CPI 1.3%, 국고채 2.5%대의 질서 있는 안정화가 가능합니다.
+        </div>
+      </div>
+
+      <!-- 그래프 2 & 3 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 그래프 2: CPI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">2026.Q4 ~ 2028.Q4 소비자물가 상승률(CPI, %) 예측</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">한국은행 2026.12 전망 기준선 및 정책 시나리오별 경로</p>
+          <div class="chart-box">
+            <canvas id="cpiChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 그래프 3: 금리 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">2026.Q4 ~ 2028.Q4 국고채 3년물 및 기준금리(%) 예측</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">WGBI 자금 유입 시너지 + 적자국채 축소 여부에 따른 금리 분화</p>
+          <div class="chart-box">
+            <canvas id="rateChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 재정건전성과 내수 성장을 위한 '조세 구조 대전환(Tax Shift)' -->
+    <section id="tax-shift" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">SECTION 03 · 조세 구조 대전환 (TAX SHIFT)</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">“노력소득은 가볍게, 토지가치는 공평하게”</h2>
+        <p class="mt-2 text-slate-600 max-w-3xl">
+          증세가 아닌 세금 구조의 대전환입니다. 열심히 일하고 생산·소비하는 활동에 매기는 3대 세금(소득세·부가세·법인세)을 낮추고, 공동체가 만든 순수 토지가치에만 과세하는 LVT 중심으로 재정 구조를 개편합니다.
+        </p>
+      </div>
+
+      <!-- 커스텀 SVG 다이어그램: Tax Shift 흐름도 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-4">조세 구조 대전환(Tax Shift) 메커니즘 인포그래픽</h3>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 960 300" class="w-full min-w-[680px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FEF2F2"/>
+                <stop offset="100%" stop-color="#FFF7ED"/>
+              </linearGradient>
+              <linearGradient id="bgRight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ECFDF5"/>
+                <stop offset="100%" stop-color="#F0FDFA"/>
+              </linearGradient>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+
+            <!-- 왼쪽: 기존 세제 -->
+            <rect x="16" y="20" width="380" height="260" rx="18" fill="url(#bgLeft)" stroke="#FECACA" stroke-width="2"/>
+            <text x="206" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#991B1B">기존 조세 구조 (고비용·경기민감)</text>
+
+            <rect x="40" y="72" width="332" height="52" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+            <text x="56" y="95" font-size="13" font-weight="700" fill="#0F172A">노동·생산·소비 중과세</text>
+            <text x="56" y="113" font-size="11.5" fill="#64748B">소득세 · 부가세 · 영업 법인세 · 취득/양도 거래세</text>
+            <text x="356" y="102" text-anchor="end" font-size="12" font-weight="800" fill="#DC2626">부담 과중</text>
+
+            <rect x="40" y="138" width="332" height="52" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+            <text x="56" y="161" font-size="13" font-weight="700" fill="#0F172A">토지 보유세 저부담 · 투기 방치</text>
+            <text x="56" y="179" font-size="11.5" fill="#64748B">실효세율 0.17~0.20% (OECD 평균의 60% 수준)</text>
+            <text x="356" y="168" text-anchor="end" font-size="12" font-weight="800" fill="#D97706">지대 독점</text>
+
+            <rect x="40" y="204" width="332" height="54" rx="10" fill="#991B1B"/>
+            <text x="206" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">결과: 고물가 · 고임대료 · 세수 절벽</text>
+            <text x="206" y="246" text-anchor="middle" font-size="11" fill="#FECACA">반도체 경기 하락 시 재정 적자 및 내수 침체</text>
+
+            <!-- 중앙 전환 화살표 -->
+            <line x1="412" y1="150" x2="538" y2="150" stroke="#059669" stroke-width="5" marker-end="url(#arrowEmerald)"/>
+            <rect x="424" y="104" width="108" height="32" rx="16" fill="#0F172A"/>
+            <text x="478" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#34D399">TAX SHIFT</text>
+            <text x="478" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">총세수 중립</text>
+            <text x="478" y="192" text-anchor="middle" font-size="11" fill="#475569">10년 단계 전환</text>
+
+            <!-- 오른쪽: 디지털 대동법 세제 -->
+            <rect x="564" y="20" width="380" height="260" rx="18" fill="url(#bgRight)" stroke="#A7F3D0" stroke-width="2"/>
+            <text x="754" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">디지털 대동법 조세 구조 (안정·성장)</text>
+
+            <rect x="588" y="72" width="332" height="52" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+            <text x="604" y="95" font-size="13" font-weight="700" fill="#0F172A">토지가치세(LVT) 단일화 · 상한 1.0%p</text>
+            <text x="604" y="113" font-size="11.5" fill="#64748B">건물 과세 제외 · 종부세 통합 폐지 · 연 40~50조 원</text>
+            <text x="904" y="102" text-anchor="end" font-size="12" font-weight="800" fill="#059669">안정 세원</text>
+
+            <rect x="588" y="138" width="332" height="52" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+            <text x="604" y="161" font-size="13" font-weight="700" fill="#0F172A">3대 세금 감세 + 거래세 인하</text>
+            <text x="604" y="179" font-size="11.5" fill="#64748B">소득세 · 부가세 · 영업 법인세(IFRS 18) 과감히 인하</text>
+            <text x="904" y="168" text-anchor="end" font-size="12" font-weight="800" fill="#0284C7">내수 활력</text>
+
+            <rect x="588" y="204" width="332" height="54" rx="10" fill="#065F46"/>
+            <text x="754" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">결과: 균형재정 · 물가안정 · 내수 성장</text>
+            <text x="754" y="246" text-anchor="middle" font-size="11" fill="#A7F3D0">사라지지 않는 토지 세원으로 위기에도 흔들리지 않는 재정</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4대 세제 개편 카드 + 그래프 4 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-black flex items-center justify-center mb-3">01</div>
+            <h4 class="font-extrabold text-slate-900">토지가치세(LVT) 도입</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              건물·개량 가치는 과세에서 제외하고 순수 토지가치에만 과세합니다(10년 단계 전환, 상한 1.0%p). 종부세는 통합·폐지하고 취득세·양도세를 인하하며, <strong>65세 이상 실거주 1주택자는 납부이연 및 세부담 상한</strong>으로 철저히 보호합니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-black flex items-center justify-center mb-3">02</div>
+            <h4 class="font-extrabold text-slate-900">소득세 감세</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              근로·사업소득 중간 세율 구간을 완화하고 인플레이션을 반영해 근로소득 공제를 현실화합니다. 땀 흘려 일하는 중산층과 직장인의 실수령액을 높여 자생적 내수 소비력을 회복합니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 font-black flex items-center justify-center mb-3">03</div>
+            <h4 class="font-extrabold text-slate-900">부가가치세 감세</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              역진적 소비세인 부가가치세율을 단계적으로 인하합니다. 장바구니·생필품 물가와 외식·서비스 가격을 즉각 하향 안정시켜 서민층의 실질구매력을 직접 방어합니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-black flex items-center justify-center mb-3">04</div>
+            <h4 class="font-extrabold text-slate-900">법인세 개편 (IFRS 18 연계)</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              2027년 시행되는 국제회계기준(IFRS 18)과 연계해 생산·고용·R&D에서 발생한 <strong>‘영업(Operating)’ 이익</strong>은 과감히 감세하고, 부동산·토지 투기 등 <strong>‘투자(Investing)’ 지대 이익</strong>은 과세를 유지합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 그래프 4: 세수 구조 전환 비교 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">세수 구조 전환 비교 (비중 %)</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">경기민감 법인세 의존도를 낮추고 사라지지 않는 LVT 세원(연 40~50조) 확보</p>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="taxShiftChart"></canvas>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <strong>재정건전성 핵심:</strong> 반도체 경기가 꺾여 법인세가 급감해도 토지는 사라지지 않으므로, 연간 40~50조 원의 안정 세수가 국가채무 급증을 원천 차단합니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 17개 광역시도별 토지배당기금 & 3단계 로드맵 -->
+    <section id="land-dividend" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">SECTION 04 · 17개 광역시도별 토지배당기금</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">개발이익·재초환 적립과 3단계 토지배당 로드맵</h2>
+        <p class="mt-2 text-slate-600 max-w-3xl">
+          특정 카르텔이나 관치 개발(LH 땅장사)이 독점하던 개발이익과 재건축초과이익환수금(재초환)을 17개 광역시도별 독립 기금에 적립해 지역 주민에게 투명하게 환원합니다.
+        </p>
+      </div>
+
+      <!-- 재원 조성 SVG 인포그래픽 -->
+      <div class="bg-[#0F172A] text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">광역시도별 토지배당기금 재원 조성 및 산정 공식</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">개발이익 산정 기준선: (완료 후 토지가액 − 착수 전 토지가액) − (실제 투입비용 × 정상이윤율 8%)</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start">
+            알래스카 영구배당기금(PFD) 한국형 모델
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-emerald-400 text-xs font-bold mb-1">재원 ①</div>
+            <div class="font-bold text-sm text-white">개발이익 환수금</div>
+            <p class="text-xs text-slate-400 mt-1.5">정상이윤(8%) 초과 불로소득 투명 환수 (IFRS 18 무관 기준선)</p>
+          </div>
+          <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-emerald-400 text-xs font-bold mb-1">재원 ②</div>
+            <div class="font-bold text-sm text-white">재건축초과이익환수금</div>
+            <p class="text-xs text-slate-400 mt-1.5">1단계 유예 후 2단계부터 10%→20%→30% 단계적 정상 환수</p>
+          </div>
+          <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-emerald-400 text-xs font-bold mb-1">재원 ③</div>
+            <div class="font-bold text-sm text-white">공유지 임대수익</div>
+            <p class="text-xs text-slate-400 mt-1.5">지자체·국가 공유지 매각 지양, 장기 공공토지임대 수익 적립</p>
+          </div>
+          <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-emerald-400 text-xs font-bold mb-1">재원 ④</div>
+            <div class="font-bold text-sm text-white">역세권·산단 배후지 지대</div>
+            <p class="text-xs text-slate-400 mt-1.5">공공 인프라 투자로 상승한 역세권·항만·산단 지대 지역 귀속</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 그래프 5 & 6 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- 그래프 5: 도넛 차트 (40:30:20:10) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">광역시도별 토지배당기금 운용 준칙 (40 : 30 : 20 : 10)</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">경기변동성에 대비해 전액 일시 배당하지 않고 4대 목적 계정에 균형 배분</p>
+          <div class="chart-box-sm">
+            <canvas id="fundAllocationChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 그래프 6: 3단계 로드맵 막대 차트 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">토지배당 3단계 로드맵 (1인당 연 배당액 추이)</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">1단계(신규 세금 없음)부터 3단계(완전 단일화)까지 점진적·안정적 확대</p>
+          <div class="chart-box-sm">
+            <canvas id="roadmapChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 지급 레일 안내 박스 -->
+      <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-slate-900 text-base">시민 자유 보장 지급 레일: 감시형 소매 CBDC 금지 & 민간 원화 스테이블코인(KRW-S) 선택권</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              국가가 개인의 소비를 통제·감시할 수 있는 <strong>소매형 CBDC는 법으로 금지</strong>합니다. 대신 모든 국민은 <strong>현금 · 은행 계좌 · 바젤 적격 민간 원화 스테이블코인(KRW-S)</strong> 중 원하는 수단을 자유롭게 선택해 보편 배당을 수령합니다.
+            </p>
+          </div>
+        </div>
+        <span class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-extrabold whitespace-nowrap shadow-sm">
+          강제 지급 금지 · 프라이버시 보호
+        </span>
+      </div>
+    </section>
+
+    <!-- 섹션 5: '건전한 디플레이션(생산성·원가절감형 물가 안정)' 메커니즘 -->
+    <section id="healthy-deflation" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">SECTION 05 · 건전한 디플레이션 메커니즘</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">지가·임대료 인하가 여는 ‘건전한 디플레이션’</h2>
+        <p class="mt-2 text-slate-600 max-w-3xl">
+          경기가 무너져 물가가 떨어지는 ‘나쁜 디플레이션’이 아닙니다. 토지 투기 거품과 세금 원가를 걷어내어 기업과 자영업자의 고정비를 낮추고 국민의 실질소득을 높이는 <strong>원가절감형 물가 안정</strong>입니다.
+        </p>
+      </div>
+
+      <!-- 4단계 선순환 SVG 다이어그램 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-5">건전한 디플레이션 4단계 선순환 구조</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="relative rounded-2xl bg-slate-50 border border-slate-200 p-5">
+            <div class="text-xs font-black text-emerald-700 mb-2">STEP 01</div>
+            <h4 class="font-extrabold text-slate-900 text-sm">LVT로 토지 투기 거품 제거</h4>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">비생산적 토지 사재기 비용을 높여 투기 수요를 원천 차단하고 유휴 토지 공급을 촉진합니다.</p>
+          </div>
+          <div class="relative rounded-2xl bg-slate-50 border border-slate-200 p-5">
+            <div class="text-xs font-black text-emerald-700 mb-2">STEP 02</div>
+            <h4 class="font-extrabold text-slate-900 text-sm">지가·임대료·공공부지비 인하</h4>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">주거비(전월세), 상가 임대료, 공장 부지비 및 도로·인프라 토지 보상비가 구조적으로 하락합니다.</p>
+          </div>
+          <div class="relative rounded-2xl bg-slate-50 border border-slate-200 p-5">
+            <div class="text-xs font-black text-emerald-700 mb-2">STEP 03</div>
+            <h4 class="font-extrabold text-slate-900 text-sm">생산원가·고정비 + 부가세 절감</h4>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">자영업자 임대료 부담과 기업 원가가 줄고, 부가가치세·법인세 인하가 더해져 가격 인하 여력이 생깁니다.</p>
+          </div>
+          <div class="relative rounded-2xl bg-emerald-600 text-white p-5 shadow-md">
+            <div class="text-xs font-black text-emerald-200 mb-2">STEP 04</div>
+            <h4 class="font-extrabold text-white text-sm">건전한 물가 하락 & 내수 지탱</h4>
+            <p class="mt-2 text-xs text-emerald-50 leading-relaxed">상품·서비스 가격 안정으로 실질소득이 상승하고, 통화팽창 없는 토지배당이 내수 소비를 단단히 떠받칩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 비교 카드 + 도시 주거 사진 & LRIM 금융안정 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 나쁜 디플레이션 vs 건전한 디플레이션 -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-5">
+            <div class="inline-block px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 text-xs font-extrabold mb-3">피해야 할 경로</div>
+            <h4 class="text-base font-extrabold text-rose-950">나쁜 디플레이션 (수요 위축형)</h4>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-rose-900/90">
+              <li>• 부채 붕괴 및 고금리 충격으로 소비 급감</li>
+              <li>• 기업 매출 하락 → 임금 삭감 및 대량 실업</li>
+              <li>• 부동산 급락 시 은행·PF 연쇄 부실화</li>
+              <li>• 실질 부채 부담 폭증으로 장기 불황 고착</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-emerald-50/80 border border-emerald-300 p-5">
+            <div class="inline-block px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold mb-3">디지털 대동법 목표</div>
+            <h4 class="text-base font-extrabold text-emerald-950">건전한 디플레이션 (원가 절감형)</h4>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-emerald-950/90">
+              <li>• 지가·임대료 거품 제거 + 3대 세금 인하</li>
+              <li>• 기업 마진 유지 속 소비자 가격 하향 안정</li>
+              <li>• 통화팽창 없는 토지배당으로 내수 소비 방어</li>
+              <li>• 가계 실질구매력 상승 및 자생적 성장 선순환</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 금융안정 안전장치(LRIM) + 사진 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="relative h-36 bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+              alt="도시 주거 및 상업 빌딩"
+              class="w-full h-full object-cover opacity-80"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 text-white">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-600">금융안정 안전장치</span>
+              <h4 class="text-sm font-extrabold mt-1">LRIM 스트레스 테스트 & 바젤Ⅲ·IFRS 18 동기화</h4>
+            </div>
+          </div>
+          <div class="p-5 text-xs sm:text-sm text-slate-600 space-y-2">
+            <p>• <strong>세율 자동 속도조절:</strong> 지가 −10/−20/−30% 시나리오별 은행 보통주자본비율(CET1)과 PF 연체율에 연동해 LVT 전환 속도를 정교하게 조절합니다.</p>
+            <p>• <strong>생산적 금융 전환:</strong> 바젤Ⅲ 엔드게임 및 IFRS 18과 발맞춰 ‘부동산 담보 금융’을 <strong>‘현금흐름·기술력 기반 금융’</strong>으로 전환합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 6: 인터랙티브 '우리 가구·자영업자 체감 효과 시뮬레이터' -->
+    <section id="simulator" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">SECTION 06 · 인터랙티브 시뮬레이터</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900">우리 가구·자영업자 체감 효과 시뮬레이터</h2>
+        <p class="mt-2 text-slate-600 max-w-3xl">
+          가구원 수, 소득, 소비 지출, 주택 보유 형태와 정책 단계를 선택하면 3대 세금 절감액, 토지배당 수령액, 주거·임대료 원가 절감 효과를 실시간으로 계산합니다.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- 입력 패널 -->
+        <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-6">
+          <!-- 가구원 수 -->
+          <div>
+            <div class="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <label for="simMembers">가구원 수</label>
+              <span id="valMembers" class="text-emerald-700">4인 가구</span>
+            </div>
+            <input id="simMembers" type="range" min="1" max="5" step="1" value="4" class="w-full" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>1인</span><span>2인</span><span>3인</span><span>4인</span><span>5인</span>
+            </div>
+          </div>
+
+          <!-- 연 가구 소득 -->
+          <div>
+            <div class="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <label for="simIncome">연 가구 소득</label>
+              <span id="valIncome" class="text-emerald-700">8,000만 원</span>
+            </div>
+            <input id="simIncome" type="range" min="3000" max="20000" step="500" value="8000" class="w-full" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>3,000만</span><span>8,000만</span><span>1.4억</span><span>2억 원</span>
+            </div>
+          </div>
+
+          <!-- 월 소비 지출 -->
+          <div>
+            <div class="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <label for="simSpend">월 소비 지출 (생활비·사업비)</label>
+              <span id="valSpend" class="text-emerald-700">350만 원</span>
+            </div>
+            <input id="simSpend" type="range" min="100" max="600" step="25" value="350" class="w-full" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>100만</span><span>250만</span><span>400만</span><span>600만 원</span>
+            </div>
+          </div>
+
+          <!-- 거주/보유 형태 -->
+          <div>
+            <label for="simHousing" class="block text-sm font-bold text-slate-800 mb-2">거주 / 부동산 보유 형태</label>
+            <select id="simHousing" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+              <option value="rent">무주택 임차 (전월세·상가 임차)</option>
+              <option value="own1" selected>실거주 1주택 (일반 가구)</option>
+              <option value="senior1">65세 이상 고령 실거주 1주택 (납부이연 적용)</option>
+              <option value="multi">다주택 · 비사업용 토지 보유</option>
+            </select>
+          </div>
+
+          <!-- 적용 단계 -->
+          <div>
+            <span class="block text-sm font-bold text-slate-800 mb-2">디지털 대동법 적용 단계</span>
+            <div class="grid grid-cols-3 gap-2" id="stageBtns">
+              <button type="button" data-stage="1" class="stage-btn px-3 py-2.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition">
+                1단계<br/><span class="font-normal text-[11px]">2028~30</span>
+              </button>
+              <button type="button" data-stage="2" class="stage-btn px-3 py-2.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition">
+                2단계<br/><span class="font-normal text-[11px]">2031~33</span>
+              </button>
+              <button type="button" data-stage="3" class="stage-btn active px-3 py-2.5 rounded-xl text-xs font-bold border-2 border-emerald-600 bg-emerald-600 text-white transition">
+                3단계<br/><span class="font-normal text-[11px] opacity-90">2034~ 완성</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 결과 출력 패널 -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <h3 class="text-lg font-extrabold text-slate-900">예상 연간 가계 체감 효과</h3>
+              <span id="protectionBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                실거주 보호 · 세부담 상한 적용
+              </span>
+            </div>
+
+            <!-- 핵심 순 가처분소득 증가 카드 -->
+            <div class="rounded-2xl bg-[#0F172A] text-white p-5 mb-6 shadow-inner">
+              <div class="text-xs text-slate-300 font-semibold">연간 순 가처분소득 변화 (체감 혜택 합계)</div>
+              <div class="mt-1 flex items-baseline gap-3">
+                <span id="resNetYear" class="text-3xl sm:text-4xl font-black text-emerald-400">+496만 원</span>
+                <span id="resNetMonth" class="text-sm font-bold text-slate-300">(월 약 +41만 원)</span>
+              </div>
+            </div>
+
+            <!-- 항목별 시각 막대 -->
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-slate-700">① 3대 세금(소득세·부가세) 절감액</span>
+                  <span id="resTaxSave" class="text-sky-700">+198만 원</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="barTaxSave" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 45%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-slate-700">② 가구 토지배당 수령액 (17개 광역시도 기금)</span>
+                  <span id="resDividend" class="text-emerald-700">+300만 원</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="barDividend" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 65%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-slate-700">③ 주거·임대료·생필품 원가 절감 효과</span>
+                  <span id="resCostSave" class="text-amber-700">+68만 원</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="barCostSave" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 25%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-slate-700">④ 토지가치세(LVT) 순부담 변동</span>
+                  <span id="resLvtBurden" class="text-rose-600">-70만 원</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="barLvtBurden" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 18%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+            * 본 시뮬레이터는 1인당 연 배당액(1단계 12.5만 / 2단계 40만 / 3단계 75만 원 기준)과 단계별 소득세·부가세 감세율 및 임대료 안정 효과를 가정한 정책 예시 모델입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-[#0F172A] text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-6">
+          <div class="text-lg font-black"><span class="brand-yellow-dark">토지와 자유</span></div>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            <strong>김재익–미제스 안정 자유주의 × 독일 질서자유주의 × 헨리 조지 토지가치세(LVT)</strong>를 결합하여,
+            인플레이션과 국가부채 위기 속에서 대한민국의 재정건전성과 자유시장 질서를 지키는 정책 대안을 연구합니다.
+          </p>
+        </div>
+        <div class="md:col-span-6 text-xs text-slate-400 space-y-2 leading-relaxed">
+          <div class="font-bold text-slate-200 text-sm">데이터 출처 및 시뮬레이션 가정 안내</div>
+          <p>• 재정·예산 데이터: 2027년 확정 예산(825.0조 원), 국가채무(1,509.5조 원), 국고채 이자(35.0조 원), 2030년 총지출 전망(1,005조 원) 기준.</p>
+          <p>• 거시경제 전망: 한국은행 2026년 12월 물가·금리 전망 기준선 및 <span class="brand-yellow-dark">토지와 자유</span> 거시 시나리오 시뮬레이션(시나리오 A·B·C).</p>
+          <p>• 토지가치세 및 토지배당기금: 10년 단계 전환, 상한 1.0%p, 17개 광역시도 기금(40:30:20:10) 정책 설계안 기준.</p>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+        <span>© 2026 <span class="brand-yellow-dark">토지와 자유</span>. All rights reserved.</span>
+        <span>노력소득은 가볍게, 토지가치는 공평하게</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 인터랙티브 스크립트 및 Chart.js 초기화 -->
+  <script>
+    // 모바일 메뉴 토글
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Chart.js 공통 폰트 설정
+    Chart.defaults.font.family = "'Pretendard', 'Noto Sans KR', sans-serif";
+    Chart.defaults.color = '#475569';
+
+    // 1. 그래프 1: 대한민국 총지출·국가채무 및 법인세 세수 추이
+    new Chart(document.getElementById('budgetChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2024', '2025', '2026(추정)', '2027(확정)', '2028(전망)', '2029(전망)', '2030(전망)'],
+        datasets: [
+          {
+            type: 'bar',
+            label: '총지출 (조 원)',
+            data: [656.6, 673.0, 728.0, 825.0, 885.0, 945.0, 1005.0],
+            backgroundColor: 'rgba(15, 23, 42, 0.82)',
+            borderRadius: 6,
+            yAxisID: 'y',
+            order: 2
+          },
+          {
+            type: 'line',
+            label: '국가채무 (조 원)',
+            data: [1195.0, 1273.0, 1385.0, 1509.5, 1585.0, 1660.0, 1734.1],
+            borderColor: '#D97706',
+            backgroundColor: '#D97706',
+            borderWidth: 3,
+            pointRadius: 4,
+            tension: 0.25,
+            yAxisID: 'y',
+            order: 1
+          },
+          {
+            type: 'line',
+            label: '법인세 세수 (조 원, 우축)',
+            data: [62.5, 88.0, 151.2, 216.7, 138.0, 125.0, 132.0],
+            borderColor: '#E11D48',
+            backgroundColor: 'rgba(225, 29, 72, 0.12)',
+            borderWidth: 3,
+            borderDash: [6, 4],
+            pointRadius: 5,
+            fill: true,
+            tension: 0.3,
+            yAxisID: 'y1',
+            order: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true, padding: 16 } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}조 원`
+            }
+          }
+        },
+        scales: {
+          y: {
+            type: 'linear',
+            position: 'left',
+            title: { display: true, text: '총지출 · 국가채무 (조 원)' },
+            grid: { color: '#E2E8F0' }
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            min: 0,
+            max: 260,
+            title: { display: true, text: '법인세 세수 (조 원)' },
+            grid: { drawOnChartArea: false }
+          }
+        }
+      }
+    });
+
+    // 2. 그래프 2 & 3: 2027-2028 물가(CPI) & 금리 시나리오
+    const quarters = ['26.Q4', '27.Q1', '27.Q2', '27.Q3', '27.Q4', '28.Q1', '28.Q2', '28.Q3', '28.Q4'];
+
+    const cpiChart = new Chart(document.getElementById('cpiChart'), {
+      type: 'line',
+      data: {
+        labels: quarters,
+        datasets: [
+          {
+            label: '시나리오 A: 현행 확장재정 유지',
+            data: [2.6, 2.8, 2.7, 2.5, 2.4, 2.3, 2.2, 2.1, 2.1],
+            borderColor: '#D97706',
+            backgroundColor: '#D97706',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 3.5
+          },
+          {
+            label: '시나리오 B: 세수절벽 + 적자국채 확대',
+            data: [2.6, 2.8, 2.8, 2.8, 2.9, 3.1, 3.3, 3.2, 3.1],
+            borderColor: '#E11D48',
+            backgroundColor: '#E11D48',
+            borderWidth: 2.5,
+            borderDash: [5, 5],
+            tension: 0.3,
+            pointRadius: 3.5
+          },
+          {
+            label: '시나리오 C: 디지털 대동법 도입 (권고)',
+            data: [2.6, 2.7, 2.4, 2.1, 1.9, 1.7, 1.5, 1.4, 1.3],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.12)',
+            borderWidth: 3.5,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          y: { min: 0.5, max: 3.8, title: { display: true, text: 'CPI 상승률 (%)' }, grid: { color: '#F1F5F9' } }
+        }
+      }
+    });
+
+    const rateChart = new Chart(document.getElementById('rateChart'), {
+      type: 'line',
+      data: {
+        labels: quarters,
+        datasets: [
+          {
+            label: '시나리오 A: 국고채 3년물 (현행 유지)',
+            data: [3.75, 3.90, 4.05, 4.10, 4.00, 3.95, 3.90, 3.85, 3.80],
+            borderColor: '#D97706',
+            backgroundColor: '#D97706',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 3.5
+          },
+          {
+            label: '시나리오 B: 국고채 3년물 (적자국채 확대)',
+            data: [3.75, 3.95, 4.20, 4.45, 4.65, 4.80, 4.90, 4.75, 4.60],
+            borderColor: '#E11D48',
+            backgroundColor: '#E11D48',
+            borderWidth: 2.5,
+            borderDash: [5, 5],
+            tension: 0.3,
+            pointRadius: 3.5
+          },
+          {
+            label: '시나리오 C: 국고채 3년물 (디지털 대동법)',
+            data: [3.75, 3.70, 3.50, 3.25, 3.05, 2.85, 2.70, 2.60, 2.50],
+            borderColor: '#059669',
+            backgroundColor: '#059669',
+            borderWidth: 3.5,
+            tension: 0.3,
+            pointRadius: 4
+          },
+          {
+            label: '시나리오 C: 기준금리 (질서 있는 하향)',
+            data: [3.00, 3.00, 2.75, 2.75, 2.50, 2.50, 2.25, 2.25, 2.00],
+            borderColor: '#0284C7',
+            backgroundColor: '#0284C7',
+            borderWidth: 2.5,
+            stepped: true,
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          y: { min: 1.5, max: 5.2, title: { display: true, text: '금리 (%)' }, grid: { color: '#F1F5F9' } }
+        }
+      }
+    });
+
+    // 시나리오 버튼 인터랙션
+    const scenarioTexts = {
+      all: '<strong class="text-slate-900">전체 시나리오 비교:</strong> 현행 확장재정 유지 시 2027년 상반기 CPI 2.8%와 고금리 장기화가 예상되며, 반도체 세수 급감 시 적자국채로 대응하면 2028년 스태그플레이션(CPI 3.3%, 국고채 4.9%) 위험이 커집니다. 반면 <strong class="text-emerald-700">디지털 대동법 도입 시</strong> 부가세 인하·임대료 원가 절감·균형재정으로 2028년 말 CPI 1.3%, 국고채 2.5%대의 질서 있는 안정화가 가능합니다.',
+      A: '<strong class="text-amber-700">시나리오 A (현행 확장재정 유지):</strong> 825조 원 확장재정과 유가·공공요금 압력이 맞물려 2027년 상반기 CPI가 2.8%까지 오르고 끈적한 고물가가 이어집니다. 한국은행의 금리 인하 여력이 막히며 국고채 3년물 금리가 3.8~4.1%대에 고착됩니다.',
+      B: '<strong class="text-rose-700">시나리오 B (반도체 세수 급감 + 적자국채 확대):</strong> 2028년 AI·반도체 사이클 조정으로 법인세 세수 절벽이 닥쳤을 때 적자국채 발행으로 지출을 메우면 환율 급등과 기대인플레이션이 자극되어 CPI 3.3%, 국고채 금리 4.9%의 스태그플레이션 위험에 직면합니다.',
+      C: '<strong class="text-emerald-700">시나리오 C (디지털 대동법 패키지 도입):</strong> 토지가치세(LVT)로 안정 세원을 확보해 적자국채를 축소하고(WGBI 자금 유입 시너지), 부가세 인하와 지가·임대료 원가 절감을 결합해 2028년 말 CPI 1.3%의 건전한 저물가와 국고채 2.5%·기준금리 2.0%의 질서 있는 하향 안정화를 달성합니다.'
+    };
+
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.scenario;
+        document.querySelectorAll('.scenario-btn').forEach(b => {
+          b.classList.remove('border-slate-900', 'bg-slate-900', 'text-white');
+          b.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-800');
+        });
+        btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-800');
+        btn.classList.add('border-slate-900', 'bg-slate-900', 'text-white');
+
+        document.getElementById('scenarioInfo').innerHTML = scenarioTexts[key];
+
+        // 차트 하이라이트 제어
+        cpiChart.data.datasets.forEach((ds, idx) => {
+          const map = ['A', 'B', 'C'];
+          ds.hidden = (key !== 'all' && map[idx] !== key);
+        });
+        cpiChart.update();
+
+        rateChart.data.datasets.forEach((ds, idx) => {
+          const map = ['A', 'B', 'C', 'C'];
+          ds.hidden = (key !== 'all' && map[idx] !== key);
+        });
+        rateChart.update();
+      });
+    });
+
+    // 3. 그래프 4: 세수 구조 전환 비교
+    new Chart(document.getElementById('taxShiftChart'), {
+      type: 'bar',
+      data: {
+        labels: ['현행 조세 구조', '디지털 대동법 전환 후'],
+        datasets: [
+          { label: '소득세·법인세 (경기민감)', data: [58, 42], backgroundColor: '#0F172A', borderRadius: 4 },
+          { label: '부가가치세 (소비 부담)', data: [24, 18], backgroundColor: '#D97706', borderRadius: 4 },
+          { label: '토지가치세 LVT (안정 세원)', data: [3, 25], backgroundColor: '#059669', borderRadius: 4 },
+          { label: '기타 세목', data: [15, 15], backgroundColor: '#94A3B8', borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.x}%` } }
+        },
+        scales: {
+          x: { stacked: true, max: 100, ticks: { callback: v => v + '%' } },
+          y: { stacked: true }
+        }
+      }
+    });
+
+    // 4. 그래프 5: 광역시도별 토지배당기금 운용 준칙 (40:30:20:10)
+    new Chart(document.getElementById('fundAllocationChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['지역 주민 보편 토지배당 (40%)', '교통·주거 인프라 재투자 (30%)', '경기안정화준비금 (20%)', '청년 주거·직업훈련 (10%)'],
+        datasets: [{
+          data: [40, 30, 20, 10],
+          backgroundColor: ['#059669', '#0F172A', '#D97706', '#0284C7'],
+          borderWidth: 3,
+          borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, padding: 12, font: { size: 12 } } }
+        }
+      }
+    });
+
+    // 5. 그래프 6: 토지배당 3단계 로드맵
+    new Chart(document.getElementById('roadmapChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1단계 (2028~2030)\n신규 세금 없음', '2단계 (2031~2033)\nLVT 0.2→0.5%p', '3단계 (2034~)\nLVT 상한 1.0%p'],
+        datasets: [
+          {
+            label: '1인당 연 배당액 최소 (만 원)',
+            data: [10, 30, 50],
+            backgroundColor: '#94A3B8',
+            borderRadius: 6
+          },
+          {
+            label: '1인당 연 배당액 최대 (만 원)',
+            data: [15, 50, 100],
+            backgroundColor: '#059669',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}만 원` } }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 110, title: { display: true, text: '1인당 연 배당액 (만 원)' } }
+        }
+      }
+    });
+
+    // 6. 가구 체감 효과 시뮬레이터 로직
+    let currentStage = 3;
+    const elMembers = document.getElementById('simMembers');
+    const elIncome = document.getElementById('simIncome');
+    const elSpend = document.getElementById('simSpend');
+    const elHousing = document.getElementById('simHousing');
+
+    function updateSimulator() {
+      const members = parseInt(elMembers.value, 10);
+      const income = parseInt(elIncome.value, 10); // 만 원
+      const spend = parseInt(elSpend.value, 10);   // 월 만 원
+      const housing = elHousing.value;
+
+      document.getElementById('valMembers').textContent = `${members}인 가구`;
+      document.getElementById('valIncome').textContent = income >= 10000
+        ? `${(income / 10000).toFixed(2).replace(/\.00$/, '')}억 원`
+        : `${income.toLocaleString()}만 원`;
+      document.getElementById('valSpend').textContent = `${spend.toLocaleString()}만 원`;
+
+      // 단계별 계수
+      const stageFactor = currentStage === 1 ? 0.25 : (currentStage === 2 ? 0.60 : 1.0);
+      const perCapitaDiv = currentStage === 1 ? 12.5 : (currentStage === 2 ? 40 : 75); // 만 원
+
+      // ① 3대 세금(소득세 + 부가세) 절감액 (만 원/년)
+      const incomeTaxSave = Math.round(income * 0.015 * stageFactor);
+      const vatSave = Math.round((spend * 12) * 0.022 * stageFactor);
+      const totalTaxSave = incomeTaxSave + vatSave;
+
+      // ② 가구 토지배당 수령액 (만 원/년)
+      const totalDividend = Math.round(members * perCapitaDiv);
+
+      // ③ 주거·임대료·생필품 원가 절감 효과 (만 원/년)
+      let costSave = Math.round((spend * 12) * 0.016 * stageFactor);
+      if (housing === 'rent') {
+        costSave += Math.round(120 * stageFactor); // 임대료 하향 안정 추가 혜택
+      }
+
+      // ④ 토지가치세(LVT) 순부담 변동 (만 원/년)
+      let lvtBurden = 0;
+      let badgeText = '';
+      let badgeClass = 'px-3 py-1 rounded-full text-xs font-extrabold ';
+
+      if (housing === 'rent') {
+        lvtBurden = 0;
+        badgeText = '무주택 임차 · LVT 부담 0원 + 임대료 인하 수혜';
+        badgeClass += 'bg-emerald-100 text-emerald-800';
+      } else if (housing === 'own1') {
+        lvtBurden = currentStage === 1 ? 0 : Math.round(70 * stageFactor);
+        badgeText = '실거주 1주택 · 종부세 폐지 및 세부담 상한 적용';
+        badgeClass += 'bg-emerald-100 text-emerald-800';
+      } else if (housing === 'senior1') {
+        lvtBurden = 0;
+        badgeText = '65세 이상 실거주 · 납부이연 적용 (당기 현금부담 0원)';
+        badgeClass += 'bg-sky-100 text-sky-800';
+      } else {
+        lvtBurden = currentStage === 1 ? 30 : Math.round(320 * stageFactor);
+        badgeText = '다주택·비사업용 토지 · 투기 지대 정상 환수 적용';
+        badgeClass += 'bg-amber-100 text-amber-800';
+      }
+
+      const netYear = totalTaxSave + totalDividend + costSave - lvtBurden;
+      const netMonth = Math.round(netYear / 12);
+
+      // UI 업데이트
+      const badgeEl = document.getElementById('protectionBadge');
+      badgeEl.textContent = badgeText;
+      badgeEl.className = badgeClass;
+
+      const netYearEl = document.getElementById('resNetYear');
+      netYearEl.textContent = `${netYear >= 0 ? '+' : ''}${netYear.toLocaleString()}만 원`;
+      netYearEl.className = `text-3xl sm:text-4xl font-black ${netYear >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+      document.getElementById('resNetMonth').textContent = `(월 약 ${netMonth >= 0 ? '+' : ''}${netMonth.toLocaleString()}만 원)`;
+
+      document.getElementById('resTaxSave').textContent = `+${totalTaxSave.toLocaleString()}만 원`;
+      document.getElementById('resDividend').textContent = `+${totalDividend.toLocaleString()}만 원`;
+      document.getElementById('resCostSave').textContent = `+${costSave.toLocaleString()}만 원`;
+      document.getElementById('resLvtBurden').textContent = lvtBurden === 0 ? '0만 원' : `-${lvtBurden.toLocaleString()}만 원`;
+
+      const maxBar = Math.max(400, totalTaxSave, totalDividend, costSave, lvtBurden);
+      document.getElementById('barTaxSave').style.width = `${Math.min(100, (totalTaxSave / maxBar) * 100)}%`;
+      document.getElementById('barDividend').style.width = `${Math.min(100, (totalDividend / maxBar) * 100)}%`;
+      document.getElementById('barCostSave').style.width = `${Math.min(100, (costSave / maxBar) * 100)}%`;
+      document.getElementById('barLvtBurden').style.width = `${Math.min(100, (lvtBurden / maxBar) * 100)}%`;
+    }
+
+    [elMembers, elIncome, elSpend, elHousing].forEach(el => {
+      el.addEventListener('input', updateSimulator);
+      el.addEventListener('change', updateSimulator);
+    });
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStage = parseInt(btn.dataset.stage, 10);
+        document.querySelectorAll('.stage-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-emerald-600', 'bg-emerald-600', 'text-white');
+          b.classList.add('border', 'border-slate-300', 'bg-white', 'text-slate-700');
+        });
+        btn.classList.remove('border', 'border-slate-300', 'bg-white', 'text-slate-700');
+        btn.classList.add('border-2', 'border-emerald-600', 'bg-emerald-600', 'text-white');
+        updateSimulator();
+      });
+    });
+
+    // 초기 계산 실행
+    updateSimulator();
+  </script>
+</body>
+</html>

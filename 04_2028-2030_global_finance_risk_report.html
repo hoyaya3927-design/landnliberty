@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2028-2030 글로벌 복합 금융위기 리포트 — 토지와 자유 (Land &amp; Liberty)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Pretendard, Inter & JetBrains Mono Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terminalBg: '#0B1120',
+                        terminalCard: '#111827',
+                        terminalBorder: '#1E293B',
+                        amberAlert: '#F59E0B',
+                        crimsonAlert: '#EF4444',
+                        cyanData: '#06B6D4',
+                        emeraldSafe: '#10B981',
+                        brandYellow: '#FACC15',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F3F4F6;
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* 토지와 자유 핵심 브랜드 강조 클래스 */
+        .ll-brand {
+            color: #FACC15;
+            font-weight: 800;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* 터미널 그리드 배경 */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glow-red { box-shadow: 0 0 20px rgba(239, 68, 68, 0.14); }
+        .glow-amber { box-shadow: 0 0 20px rgba(245, 158, 11, 0.14); }
+        .glow-cyan { box-shadow: 0 0 20px rgba(6, 182, 212, 0.14); }
+        .glow-yellow { box-shadow: 0 0 20px rgba(250, 204, 21, 0.14); }
+
+        /* 타임라인 활성 버튼 */
+        .timeline-btn.active {
+            background-color: rgba(245, 158, 11, 0.18);
+            border-color: #F59E0B;
+            color: #FACC15;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-terminalBg text-gray-100 antialiased selection:bg-brandYellow/30 selection:text-yellow-100">
+<nav class="ll-sitetabs" aria-label="사이트 서브탭" style="margin-top:64px;position:relative;z-index:40;background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25)"><div style="max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:12.5px;font-weight:700;line-height:1.4"><a href="index.html" style="color:#94a3b8;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지와 자유</a><a href="index.html#/home#dividend" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">토지배당 계산</a><a href="index.html#/home#lineage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">K-보수주의 3.0</a><a href="index.html#/home#usage" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">디지털 대동법</a><span aria-hidden="true" style="flex:0 0 auto;width:1px;height:16px;background:rgba(148,163,184,.35)"></span><a href="01_2027-2028_future_tax_policy_package.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2027–2028 거시경제 전망</a><a href="02_2027_finance_great_shift_ifrs18.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">글로벌 금융·회계 패러다임 전환</a><a href="03_BIS_global_finance_regulation_change.html" style="color:#cbd5e1;text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">BIS 규제의 변화와 4대 금융위기 비교</a><a href="04_2028-2030_global_finance_risk_report.html" aria-current="page" style="color:#5eead4;background:rgba(20,184,166,.18);text-decoration:none;flex:0 0 auto;padding:4px 11px;border-radius:999px">2028-2030 글로벌 복합 금융위기 리포트</a></div></nav>
+
+    <!-- 상단 고정 네비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-terminalBg/95 backdrop-blur-md border-b border-terminalBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- 로고 & 브랜드 -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-crimsonAlert animate-pulse"></div>
+                    <a href="#hero" class="flex flex-col">
+                        <span class="font-mono text-[11px] tracking-widest uppercase">
+                            <span class="ll-brand">토지와 자유</span> <span class="text-gray-400">· LAND &amp; LIBERTY TERMINAL</span>
+                        </span>
+                        <span class="text-sm sm:text-base font-bold text-white tracking-tight">2028-2030 글로벌 복합 금융위기 리포트</span>
+                    </a>
+                </div>
+
+                <!-- 데스크톱 네비게이션 -->
+                <nav class="hidden xl:flex items-center space-x-4 text-xs font-medium text-gray-300">
+                    <a href="#sec1" class="hover:text-brandYellow transition-colors">1. 마천루의 저주</a>
+                    <a href="#sec2" class="hover:text-crimsonAlert text-amberAlert font-semibold transition-colors">2. 9·11 &amp; 빈 라딘</a>
+                    <a href="#sec3" class="hover:text-brandYellow transition-colors">3. 제다 &amp; 용산</a>
+                    <a href="#sec4" class="hover:text-cyanData transition-colors">4. 부채 &amp; 통화충돌</a>
+                    <a href="#sec5" class="hover:text-crimsonAlert transition-colors">5. AI &amp; 그림자금융</a>
+                    <a href="#sec6" class="hover:text-crimsonAlert font-semibold transition-colors">6. 위기 시뮬레이터</a>
+                    <a href="#sec7" class="px-3 py-1.5 rounded-lg bg-brandYellow/15 border border-brandYellow/50 ll-brand hover:bg-brandYellow hover:text-gray-950 transition-all">7. 생존 전략</a>
+                </nav>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-label="메뉴 열기">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-terminalCard border-b border-terminalBorder px-4 pt-2 pb-4 space-y-2 text-sm">
+            <a href="#sec1" class="block py-2 px-3 rounded hover:bg-gray-800 text-gray-200 mobile-link">1. 마천루의 저주 (1873–2030)</a>
+            <a href="#sec2" class="block py-2 px-3 rounded bg-amberAlert/10 text-amberAlert font-semibold hover:bg-gray-800 mobile-link">2. 9·11 &amp; 빈 라딘 그룹의 역설</a>
+            <a href="#sec3" class="block py-2 px-3 rounded hover:bg-gray-800 text-gray-200 mobile-link">3. 제다 타워 &amp; 용산서울코어</a>
+            <a href="#sec4" class="block py-2 px-3 rounded hover:bg-gray-800 text-gray-200 mobile-link">4. 부채 &amp; 통화충돌 (보호무역)</a>
+            <a href="#sec5" class="block py-2 px-3 rounded hover:bg-gray-800 text-gray-200 mobile-link">5. AI &amp; 그림자금융 · 금융 OS 전환</a>
+            <a href="#sec6" class="block py-2 px-3 rounded hover:bg-gray-800 text-crimsonAlert font-semibold mobile-link">6. 2028-2030 위기 시뮬레이터</a>
+            <a href="#sec7" class="block py-2 px-3 rounded bg-brandYellow/15 ll-brand mobile-link">7. 토지와 자유 (Land &amp; Liberty) 생존 전략</a>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 & 4대 KPI 대시보드 -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 bg-grid-pattern border-b border-terminalBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 상단 메타 배지 -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-crimsonAlert/15 text-crimsonAlert border border-crimsonAlert/30">
+                    <span class="w-2 h-2 rounded-full bg-crimsonAlert mr-2 animate-ping"></span>
+                    RISK LEVEL: CRITICAL (2026.12)
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-brandYellow/15 border border-brandYellow/40">
+                    <span class="ll-brand">토지와 자유</span><span class="text-gray-300 ml-1.5">· Land &amp; Liberty Special Report</span>
+                </span>
+                <span class="text-xs font-mono text-gray-400">DATA: IMF · BIS · BLOOMBERG</span>
+            </div>
+
+            <!-- 메인 타이틀 -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                2028-2030 글로벌 복합 금융위기 리포트:<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandYellow via-amberAlert to-crimsonAlert">
+                    마천루의 저주, AI 부채, 미국 국채와 그림자 금융의 충돌
+                </span>
+            </h1>
+
+            <p class="max-w-3xl text-base sm:text-lg text-gray-300 leading-relaxed mb-10">
+                2027~2028년은 글로벌 거시경제와 금융 시스템의 거대한 단층선이 동시에 충돌하는 변곡점입니다.
+                <strong class="text-white">사우디 제다 타워(1,008m)와 51조 원 용산서울코어</strong>의 정점,
+                <strong class="text-white">사모신용(그림자 금융)이 떠받친 AI 데이터센터 부채</strong>,
+                <strong class="text-white">서방 G7 동시 긴축과 미국 국가부채 임계점</strong>에 맞서
+                <span class="ll-brand">토지와 자유</span>(Land &amp; Liberty)의 구조 개혁 해법을 제시합니다.
+            </p>
+
+            <!-- 4대 핵심 위기 지표 (KPI) 대시보드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- KPI 1 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-crimsonAlert/60 rounded-xl p-5 transition-all glow-red">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono font-semibold text-gray-400 uppercase">AI BUBBLE COLLAPSE</span>
+                        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-crimsonAlert/20 text-crimsonAlert">Bloomberg '26.12</span>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-crimsonAlert mb-1">$1.7조</div>
+                    <div class="text-xs font-medium text-gray-300 mb-3">약 2,500조 원 글로벌 경제 손실</div>
+                    <div class="pt-3 border-t border-terminalBorder flex justify-between text-xs font-mono">
+                        <span class="text-gray-400">한국 GDP: <strong class="text-crimsonAlert">-3.14%</strong></span>
+                        <span class="text-gray-400">대만: <strong class="text-crimsonAlert">-5.0%</strong></span>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-amberAlert/60 rounded-xl p-5 transition-all glow-amber">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono font-semibold text-gray-400 uppercase">US NATIONAL DEBT / GDP</span>
+                        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-amberAlert/20 text-amberAlert">IMF 2026</span>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-amberAlert mb-1">126.8%</div>
+                    <div class="text-xs font-medium text-gray-300 mb-3">2031년 142% 돌파 전망</div>
+                    <div class="pt-3 border-t border-terminalBorder text-xs font-mono text-gray-400">
+                        미 10년물 국채금리 <strong class="text-amberAlert">5%대</strong> 상방 압박
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-cyanData/60 rounded-xl p-5 transition-all glow-cyan">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono font-semibold text-gray-400 uppercase">PRIVATE CREDIT (SHADOW)</span>
+                        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cyanData/20 text-cyanData">NBFI RISK</span>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-cyanData mb-1">$2조~$3조+</div>
+                    <div class="text-xs font-medium text-gray-300 mb-3">2029년 $5조 규모 팽창 전망</div>
+                    <div class="pt-3 border-t border-terminalBorder text-xs font-mono text-gray-400">
+                        AI 데이터센터 자금 <strong class="text-cyanData">50% 이상</strong> 공급
+                    </div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-brandYellow/60 rounded-xl p-5 transition-all glow-yellow">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono font-semibold text-gray-400 uppercase">SKYSCRAPER PEAK</span>
+                        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-brandYellow/20 ll-brand">2028 Q4</span>
+                    </div>
+                    <div class="text-3xl font-mono font-bold text-white mb-1">2028년 말</div>
+                    <div class="text-xs font-medium text-gray-300 mb-3">초고층 정점과 신용 사이클 충돌</div>
+                    <div class="pt-3 border-t border-terminalBorder text-xs font-mono text-gray-400">
+                        제다 <strong class="text-brandYellow">1,008m</strong> &amp; 용산 <strong class="text-brandYellow">기반시설 준공</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+        <!-- =====================================================================
+             SECTION 1: 마천루의 저주 (#sec1)
+        ===================================================================== -->
+        <section id="sec1" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-amberAlert tracking-widest">SECTION 01</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">마천루의 저주(Skyscraper Curse): 오스트리아학파 자본 오배분과 역사적 타임라인</h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                1999년 앤드류 로렌스(Andrew Lawrence)가 제시한 '마천루의 저주'는 초고층 빌딩 자체가 불황의 원인이라기보다,
+                오스트리아학파(미제스·하이에크·마크 손튼)의 <strong class="text-amberAlert">자본 오배분(Malinvestment)</strong> 이론을 입증하는 신용 사이클 정점 조기경보 지표입니다.
+            </p>
+
+            <!-- 자본 오배분 플로우 다이어그램 -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 mb-10">
+                <h3 class="text-sm font-mono font-bold text-cyanData uppercase mb-5 flex items-center">
+                    <span class="w-2 h-2 bg-cyanData rounded-full mr-2"></span>
+                    자본 오배분(Malinvestment) 및 신용 붕괴 전달 메커니즘
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
+                    <div class="bg-gray-900/90 border border-terminalBorder rounded-lg p-4 text-center">
+                        <div class="text-xs font-mono text-cyanData mb-1">STEP 01</div>
+                        <div class="font-bold text-sm text-white">인위적 신용팽창</div>
+                        <div class="text-xs text-gray-400 mt-1">저금리·과잉 유동성 공급</div>
+                    </div>
+                    <div class="hidden md:flex justify-center text-gray-500 font-mono text-xl">→</div>
+                    <div class="bg-gray-900/90 border border-terminalBorder rounded-lg p-4 text-center">
+                        <div class="text-xs font-mono text-amberAlert mb-1">STEP 02</div>
+                        <div class="font-bold text-sm text-white">이자율 신호 왜곡</div>
+                        <div class="text-xs text-gray-400 mt-1">장기 고정자산 과잉 투자</div>
+                    </div>
+                    <div class="hidden md:flex justify-center text-gray-500 font-mono text-xl">→</div>
+                    <div class="bg-gray-900/90 border border-amberAlert/50 rounded-lg p-4 text-center">
+                        <div class="text-xs font-mono text-amberAlert mb-1">STEP 03</div>
+                        <div class="font-bold text-sm text-white">초대형 마천루·PF 착공</div>
+                        <div class="text-xs text-gray-400 mt-1">자산 고평가 및 과잉 레버리지</div>
+                    </div>
+                </div>
+                <div class="flex justify-center my-3 text-gray-500 font-mono text-lg">↓</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-crimsonAlert/10 border border-crimsonAlert/40 rounded-lg p-4 text-center">
+                        <div class="text-xs font-mono text-crimsonAlert mb-1">STEP 04 : TRIGGER</div>
+                        <div class="font-bold text-sm text-white">인플레이션 및 긴축 전환</div>
+                        <div class="text-xs text-gray-300 mt-1">금리 급등 · 자금 조달 비용 폭증 · 유동성 축소</div>
+                    </div>
+                    <div class="bg-crimsonAlert/20 border border-crimsonAlert rounded-lg p-4 text-center">
+                        <div class="text-xs font-mono text-crimsonAlert mb-1">STEP 05 : COLLAPSE</div>
+                        <div class="font-bold text-sm text-white">완공 전후 거품 붕괴</div>
+                        <div class="text-xs text-gray-200 mt-1">PF 연쇄 부도 · 자산 재평가 · 금융위기 및 대침체</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 인터랙티브 타임라인 (8개 연표: 1973년 WTC 쌍둥이 빌딩 포함) -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <h3 class="text-base font-bold text-white">역사적 마천루의 저주 인터랙티브 타임라인 (1873–2030 · 8대 사건)</h3>
+                    <span class="text-xs font-mono text-brandYellow">연도를 클릭하여 상세 위기 분석을 확인하세요</span>
+                </div>
+
+                <div id="timeline-buttons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-6">
+                    <!-- JS 동적 생성 -->
+                </div>
+
+                <div id="timeline-detail" class="bg-gray-900/90 border border-amberAlert/40 rounded-xl p-6 transition-all">
+                    <!-- JS 동적 렌더링 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2: 특별 심층 분석 — 쌍둥이 빌딩과 1km 마천루의 역설 (#sec2)
+        ===================================================================== -->
+        <section id="sec2" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-crimsonAlert tracking-widest">SECTION 02 · SPECIAL DEEP DIVE</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">
+                특별 심층 분석: 쌍둥이 빌딩과 1km 마천루의 역설 —
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberAlert to-crimsonAlert">9·11 테러, 빈 라딘 그룹, 제다 신도시와 반부패 중단 사태</span>
+            </h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                1973년 세계 최고층이었던 뉴욕 세계무역센터(WTC) 쌍둥이 빌딩을 무너뜨린 테러 주범과, 2028년 완공을 목표로 인류 최초 1km 마천루(제다 타워)를 시공 중인 건설 재벌이
+                <strong class="text-white">같은 창업자 가문</strong>에서 갈라져 나왔다는 사실은 마천루의 역사에서 가장 극적인 역설을 보여줍니다.
+            </p>
+
+            <!-- 2x2 심층 분석 카드 그리드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- (1) 9·11 테러 요약 -->
+                <div class="bg-terminalCard border border-crimsonAlert/40 rounded-xl p-6 glow-red flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-crimsonAlert/20 text-crimsonAlert font-mono text-xs font-bold">01 · 2001.09.11 SHOCK</span>
+                            <span class="font-mono text-xs text-gray-400">2,977명 희생</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">9·11 테러 요약과 글로벌 부채·버블의 기원</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            <li>
+                                <strong class="text-white">사건 개요:</strong> 알카에다 테러리스트 19명이 민항기 4대(<span class="font-mono text-amberAlert">AA11 · UA175 · AA77 · UA93</span>)를 동시 납치.
+                                1973년 완공된 마천루의 상징 <strong class="text-white">뉴욕 WTC 쌍둥이 빌딩</strong>과 워싱턴 <strong class="text-white">펜타곤</strong>을 공격했으며, UA93편은 펜실베이니아 섕크스빌에 추락. 총 <strong class="text-crimsonAlert">2,977명</strong> 희생.
+                            </li>
+                            <li>
+                                <strong class="text-white">금융시장 직격탄:</strong> 뉴욕증시(NYSE)가 1929년 대공황 이후 최장 기간인 <strong class="text-amberAlert">4거래일 연속 휴장</strong>했고, 글로벌 항공·보험·관광 산업에 치명적 쇼크 발생.
+                            </li>
+                            <li>
+                                <strong class="text-white">2008 금융위기 &amp; 미국 국가부채 폭증의 분기점:</strong> 충격 방어를 위해 미 연준(Fed)이 기준금리를 <strong class="text-cyanData">6.5% → 1.0%</strong> 초저금리로 급인하하며 2000년대 부동산 버블과 2008 금융위기의 씨앗을 잉태. 동시에 아프가니스탄·이라크 대테러 전쟁 비용이 미국 국가부채 폭증의 결정적 분기점이 됨.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- (2) 오사마 빈 라덴과 사우디 빈 라딘 그룹(SBG)의 관계 -->
+                <div class="bg-terminalCard border border-amberAlert/40 rounded-xl p-6 glow-amber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-amberAlert/20 text-amberAlert font-mono text-xs font-bold">02 · DESTROYER VS BUILDER</span>
+                            <span class="font-mono text-xs text-gray-400">1931년 창업 가문</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">오사마 빈 라덴과 사우디 빈 라딘 그룹(SBG)의 역설</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            <li>
+                                <strong class="text-white">사우디 왕실 핵심 건설 재벌:</strong> 예멘 출신 창업자 <strong class="text-white">무함마드 빈 아와드 빈 라덴</strong>이 1931년 설립. 메카·메디나 양대 성지 확장 공사를 독점하며 사우디 최대 건설 재벌로 성장.
+                            </li>
+                            <li>
+                                <strong class="text-white">17번째 아들의 이탈:</strong> 오사마 빈 라덴은 창업자의 50여 명 자녀 중 <strong class="text-amberAlert">17번째 아들</strong>(10번째 부인 소생). 1979년 소련-아프간 전쟁 참전 이후 극단주의 무장 노선으로 선회.
+                            </li>
+                            <li>
+                                <strong class="text-white">1994년 공식 제명·절연:</strong> 1994년 사우디 시민권 박탈과 함께 이복형 <strong class="text-white">바크르 빈 라덴</strong> 회장이 이끄는 가문과 SBG는 오사마를 공식 제명·절연하고 지분과 자금을 완전 차단. 9·11 직후에도 테러를 강력 규탄.
+                            </li>
+                        </ul>
+                        <div class="mt-4 p-3 rounded-lg bg-gray-900 border border-amberAlert/30 text-xs text-amber-200">
+                            <strong class="text-amberAlert">역사적 아이러니:</strong> 1973년 세계 최고층 쌍둥이 빌딩(WTC)을 파괴한 테러 주범(오사마)과, 인류 최초 1km 마천루(제다 타워)를 짓는 시공사(SBG)가 같은 창업자 가문 출신이라는 마천루 역사의 극적인 역설.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (3) 사우디 제다 신도시 건설 프로젝트 -->
+                <div class="bg-terminalCard border border-cyanData/40 rounded-xl p-6 glow-cyan flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-cyanData/20 text-cyanData font-mono text-xs font-bold">03 · VISION 2030 MEGA-CITY</span>
+                            <span class="font-mono text-xs text-gray-400">총 $400억 규모 연계</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">사우디 제다 신도시 건설 프로젝트 (JEC &amp; Jeddah Central)</h3>
+                        <div class="space-y-3.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5">
+                                <div class="flex justify-between items-center mb-1">
+                                    <strong class="text-cyanData">제다 이코노믹 시티 (JEC, 구 킹덤 시티)</strong>
+                                    <span class="font-mono text-[11px] text-white">530만㎡ · 약 $200억</span>
+                                </div>
+                                <p class="text-xs text-gray-300">
+                                    홍해 연안 제다 북부 5.3㎢ 부지에 알왈리드 빈 탈랄 왕자의 킹덤 홀딩 등이 주도하는 <strong>제다 이코노믹 컴퍼니(JEC)</strong>가 시행.
+                                    <strong class="text-amberAlert">제다 타워(1,008m)를 1단계 핵심 앵커</strong>로 주거·상업·워터프론트·호텔·엔터테인먼트 복합 신도시 조성.
+                                </p>
+                            </div>
+                            <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5">
+                                <div class="flex justify-between items-center mb-1">
+                                    <strong class="text-cyanData">제다 센트럴 프로젝트 (Jeddah Central)</strong>
+                                    <span class="font-mono text-[11px] text-white">570만㎡ · 약 $200억</span>
+                                </div>
+                                <p class="text-xs text-gray-300">
+                                    사우디 국부펀드(<strong>PIF</strong>) 주도로 도심 해안 570만㎡에 약 200억 달러를 투입해 오페라하우스·박물관·스타디움·마리나를 조성하는 <strong>비전 2030 핵심 프로젝트</strong>와 연계 추진.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (4) MBS 반부패 숙청과 제다 타워 중단(2018~2023) 이유 -->
+                <div class="bg-terminalCard border border-brandYellow/40 rounded-xl p-6 glow-yellow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded bg-brandYellow/20 ll-brand font-mono text-xs">04 · 2018–2023 HALT &amp; RESTART</span>
+                            <span class="font-mono text-xs text-gray-400">66층(266m) 6년 중단</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">MBS 왕세자의 반부패 숙청과 제다 타워 건설 중단 이유</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            <li>
+                                <strong class="text-white">2017.11 리츠칼튼 반부패 숙청:</strong> 무함마드 빈 살만(MBS) 왕세자가 권력 공고화 및 국고 환수 명분으로 왕족·관료·재벌 수백 명을 리츠칼튼 호텔에 구금.
+                            </li>
+                            <li>
+                                <strong class="text-crimsonAlert">제다 타워 양대 축 동시 타격:</strong>
+                                ① 시행사 총수 <strong class="text-white">알왈리드 빈 탈랄 왕자</strong>(킹덤 홀딩 회장) 구금 → 자금 조달 동결,
+                                ② 시공사 총수 <strong class="text-white">바크르 빈 라덴 회장</strong>(SBG) 및 형제 구금 → 합의 조건으로 사우디 정부가 <strong class="text-amberAlert">SBG 지분 약 36.2% 몰수·국유화</strong>(이스티다마 홀딩 편입)하며 경영권 상실·유동성 마비.
+                            </li>
+                            <li>
+                                <strong class="text-white">복합 악재와 2024년 재개:</strong> 2015년 메카 대모스크 크레인 붕괴 참사(111명 사망) 후 공공 입찰 제한, 대금 분쟁, 2020년 코로나19(감리단 철수)가 겹쳐 2018년 초 66층(266m)에서 약 5~6년간 전면 중단. 이후 2030 리야드 엑스포 유치·비전 2030 가속화로 <strong class="text-cyanData">2024년 10월 SBG와 약 72억 리얄(약 19억 달러)</strong> 신규 계약 체결 → 2026.12 현재 약 125층(500m, 공정률 50%) 돌파, <strong class="text-brandYellow">2028년 말 완공 목표</strong>.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: 사우디 제다 타워 & 용산서울코어 정밀 비교 (#sec3)
+        ===================================================================== -->
+        <section id="sec3" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-amberAlert tracking-widest">SECTION 03</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">2028년 말 동시 정점: 사우디 제다 타워 &amp; 용산서울코어 정밀 비교</h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                글로벌 신용 사이클의 정점을 상징하는 사우디아라비아 킹덤 타워(제다 타워)와 국내 최대 51조 원 규모 용산국제업무지구(용산서울코어)의 주요 분기점이 <strong class="text-amberAlert">2028년 말</strong>로 정확히 겹치고 있습니다.
+            </p>
+
+            <!-- 좌우 비교 카드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- 사우디 제다 타워 -->
+                <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 text-xs font-mono font-bold rounded bg-amberAlert/20 text-amberAlert">GLOBAL SIGNAL</span>
+                            <span class="text-xs font-mono text-gray-400">2026.12 기준</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">사우디 제다 타워 (킹덤 타워)</h3>
+                        <p class="text-xs text-gray-400 mb-5">인류 최초 1km 초과 초고층 마천루 · 사우디 빈 라딘 그룹 시공</p>
+
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">최종 높이</div>
+                                <div class="text-lg font-mono font-bold text-amberAlert">1,008m</div>
+                            </div>
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">현재 층수</div>
+                                <div class="text-lg font-mono font-bold text-white">약 125층</div>
+                            </div>
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">완공 목표</div>
+                                <div class="text-lg font-mono font-bold text-crimsonAlert">2028.10~12</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-gray-300">현재 공정률 (125층 / 높이 약 500m 돌파)</span>
+                                <span class="text-amberAlert font-bold">50%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-amberAlert to-crimsonAlert h-3 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-l-2 border-gray-700 pl-4">
+                            <li><strong class="text-white font-mono">2013.04</strong> : 착공 → <strong class="text-gray-400">2018~2023</strong> 66층(266m)에서 중단</li>
+                            <li><strong class="text-white font-mono">2024.10</strong> : 사우디 빈 라딘 그룹 주도로 공식 공사 재개</li>
+                            <li><strong class="text-cyanData font-mono">2026.04</strong> : 100층(435m) 돌파</li>
+                            <li><strong class="text-amberAlert font-mono">2026.12</strong> : 약 125층(500m) 도달 → <strong class="text-crimsonAlert">2028년 말 완공 목표</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 용산서울코어 -->
+                <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 text-xs font-mono font-bold rounded bg-cyanData/20 text-cyanData">KOREA SIGNAL</span>
+                            <span class="text-xs font-mono text-gray-400">총사업비 51조 원</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">용산국제업무지구 (용산서울코어)</h3>
+                        <p class="text-xs text-gray-400 mb-5">코레일·SH공사(7:3) 공공 기반시설 선도 후 민간 획지별 단계적 개발</p>
+
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">총 사업비</div>
+                                <div class="text-lg font-mono font-bold text-cyanData">51조 원</div>
+                            </div>
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">기반시설 준공</div>
+                                <div class="text-lg font-mono font-bold text-crimsonAlert">2028.12</div>
+                            </div>
+                            <div class="bg-gray-900 rounded-lg p-3 border border-terminalBorder">
+                                <div class="text-[11px] text-gray-400">민간 착공</div>
+                                <div class="text-lg font-mono font-bold text-amberAlert">2029년</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-gray-300">기반시설 공정 (2025.11 착공 → 2028.12 준공)</span>
+                                <span class="text-cyanData font-bold">35%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-cyanData to-amberAlert h-3 rounded-full" style="width: 35%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-crimsonAlert/10 border border-crimsonAlert/30 rounded-lg p-3.5 mb-4">
+                            <div class="text-xs font-bold text-crimsonAlert mb-1">과거 실패 (2007~2013 '드림허브' 디폴트)</div>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                31조 원, 111층 '트리플원' 민간 일괄 개발 추진 → 2008년 금융위기·PF 경색·보상 갈등으로 <strong>2013년 채무불이행(디폴트) 및 구역 해제</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-900 border border-terminalBorder rounded-lg p-3.5">
+                            <div class="text-xs font-bold text-cyanData mb-1">현재 추진 ('용산서울코어' 3대 특화 존)</div>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                <strong>국제업무존</strong>(100층 내외·약 500m 랜드마크, 용적률 최대 1,700%) · <strong>업무복합존</strong>(ICT/신산업) · <strong>업무지원존</strong>(주거 6,000가구·입체 녹지).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단: 높이 비교 차트(WTC 417m, 용산 ~500m, 부르즈 828m, 제다 1,008m 포함) & 한국 PF 취약성 경보 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-terminalCard border border-terminalBorder rounded-xl p-6">
+                    <h3 class="text-sm font-bold text-white mb-1">역사적 위기 마천루 높이 비교 (미터, m)</h3>
+                    <p class="text-xs text-gray-400 mb-4">1973년 뉴욕 WTC 쌍둥이 빌딩(417m), 용산 랜드마크(~500m), 부르즈 할리파(828m), 제다 타워(1,008m)</p>
+                    <div class="h-64 relative">
+                        <canvas id="skyscraperHeightChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-gradient-to-br from-crimsonAlert/15 via-terminalCard to-terminalCard border border-crimsonAlert/50 rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-crimsonAlert animate-pulse"></span>
+                            <h3 class="text-base font-bold text-crimsonAlert">한국 부동산 PF &amp; 오피스 취약성 경보</h3>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-5">
+                            용산서울코어가 민간 분양·착공으로 전환되는 2028~2029년은 글로벌 고금리 및 AI 업무효율화에 따른 오피스 수요 변화와 정면 충돌할 위험이 높습니다.
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center bg-gray-900/80 px-4 py-2.5 rounded-lg border border-terminalBorder">
+                                <span class="text-xs text-gray-300">국내 부동산 PF 전체 익스포저</span>
+                                <span class="font-mono font-bold text-white">177.9조 원</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-900/80 px-4 py-2.5 rounded-lg border border-terminalBorder">
+                                <span class="text-xs text-gray-300">PF 대출 연체율 (임계치 근접)</span>
+                                <span class="font-mono font-bold text-crimsonAlert">4.24%</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-900/80 px-4 py-2.5 rounded-lg border border-terminalBorder">
+                                <span class="text-xs text-gray-300">2금융권 비중 / 고위험 사업장</span>
+                                <span class="font-mono font-bold text-amberAlert">55% / 약 2,300개</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-900/80 px-4 py-2.5 rounded-lg border border-terminalBorder">
+                                <span class="text-xs text-gray-300">서울 주요 오피스 공실률</span>
+                                <span class="font-mono font-bold text-cyanData">여의도 8.5% · 마포 11.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4: 보호무역·통화충돌·국가부채 (#sec4)
+        ===================================================================== -->
+        <section id="sec4" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-cyanData tracking-widest">SECTION 04</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">보호무역 확산·통화정책 대충돌과 주요국 국가부채 폭증</h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                1930년 대공황을 심화시킨 스무트-홀리 관세법의 망령이 2025~2026년 고율 관세 전쟁으로 되살아났습니다. 동시에 서방의 긴축과 중국의 완화라는 통화정책 대충돌 속에서 각국의 국가부채는 통제 불능 수준에 도달했습니다.
+            </p>
+
+            <!-- 근린 궁핍화 정책 & 로고프 경고 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-terminalCard border border-terminalBorder rounded-xl p-5">
+                    <div class="text-xs font-mono text-amberAlert font-bold mb-2">HISTORICAL PARALLEL</div>
+                    <h3 class="text-base font-bold text-white mb-2">1930 스무트-홀리 관세법</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        미국이 2만여 품목에 고율 관세를 부과하자 교역국들의 보복 관세가 연쇄 발동되며 <strong>1929~1934년 전 세계 수출이 2/3 급감</strong>. 대공황을 장기화시킨 대표적 근린 궁핍화(Beggar-thy-Neighbor) 정책.
+                    </p>
+                </div>
+                <div class="bg-terminalCard border border-crimsonAlert/40 rounded-xl p-5">
+                    <div class="text-xs font-mono text-crimsonAlert font-bold mb-2">2025-2026 TARIFF WAR</div>
+                    <h3 class="text-base font-bold text-white mb-2">광범위 고율 관세 &amp; 공급망 분절</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        미국의 고율 관세 부과와 각국의 보복 관세 맞대응으로 공급망 분절화 심화. 서방 내 비용 인상형 고물가가 고착화되며 중앙은행의 금리 인하 여력을 원천 차단.
+                    </p>
+                </div>
+                <div class="bg-terminalCard border border-cyanData/40 rounded-xl p-5">
+                    <div class="text-xs font-mono text-cyanData font-bold mb-2">KENNETH ROGOFF (2026.11 한은 강연)</div>
+                    <h3 class="text-base font-bold text-white mb-2">"저금리 공짜 점심의 종말"</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        과거 초저금리는 영구적 구조가 아닌 <strong>글로벌 부채 수퍼사이클</strong>의 부산물. 고금리 장기화 국면에서 누적 국가부채와 포퓰리즘 적자 재정은 막대한 이자 비용과 재정 위기로 역습.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 서방 G7 동시 긴축 vs 중국 완화 비교표 -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 mb-8 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">글로벌 통화정책 대충돌: 서방 G7 동시 긴축 vs 중국 인민은행(PBOC) 완화</h3>
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-gray-700 text-xs font-mono text-gray-400 uppercase">
+                            <th class="py-3 px-4">구분</th>
+                            <th class="py-3 px-4 text-crimsonAlert">서방 G7 중앙은행 (Fed · ECB · BOJ)</th>
+                            <th class="py-3 px-4 text-cyanData">중국 인민은행 (PBOC)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-terminalBorder text-xs sm:text-sm">
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">핵심 거시 문제</td>
+                            <td class="py-3.5 px-4 text-gray-200">에너지·관세·AI 인프라 투자 발 고물가 고착화 및 재정적자</td>
+                            <td class="py-3.5 px-4 text-gray-200">부동산 장기 침체, 내수 부진, 디플레이션 및 고용 둔화</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">2026 말~2027 정책</td>
+                            <td class="py-3.5 px-4 text-gray-200">
+                                <span class="text-crimsonAlert font-bold">동시 금리 인상</span> (미 연준 2027년 말 <strong>4.6%</strong> 전망, ECB <strong>2.75%</strong>, BOJ <strong>1.50%</strong>)
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-200">
+                                <span class="text-cyanData font-bold">완화 기조 유지</span> (LPR 동결 후 지준율·정책금리 인하 및 선별적 유동성 공급)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">한국 '샌드위치 충격'</td>
+                            <td class="py-3.5 px-4 text-amberAlert">강달러·엔캐리 청산·외국인 자금 이탈, 국내 대출금리 및 PF 조달비용 급등</td>
+                            <td class="py-3.5 px-4 text-amberAlert">위안화 절하 압력 및 중국발 과잉생산 저가 밀어내기 수출(디플레이션 수출)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- IMF 2026 주요국 국가부채 수평 막대 차트 (Y축 잘림 방지 완벽 적용) -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">주요국 GDP 대비 국가부채 비율 (IMF 2026년 기준, %)</h3>
+                        <p class="text-xs text-gray-400 mt-1">
+                            미국 2031년 142% 전망 및 한국 일반정부(D2) 54.5% vs 광의 부채 118.2%(2단 스택) 비교
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded bg-amberAlert/15 text-amberAlert font-mono text-xs font-bold self-start">IMF 2026 · STACKED VIEW</span>
+                </div>
+
+                <!-- 좁은 화면(모바일)에서도 Y축 레이블 잘림 방지를 위한 overflow-x-auto & min-w-[600px] h-[480px] 래퍼 -->
+                <div class="overflow-x-auto pb-2">
+                    <div class="min-w-[600px] h-[480px] relative">
+                        <canvas id="nationalDebtChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 한국 광의 부채 해설 박스 -->
+                <div class="mt-5 bg-cyanData/10 border border-cyanData/40 rounded-xl p-4">
+                    <div class="flex items-center space-x-2 mb-1.5">
+                        <span class="px-2 py-0.5 rounded bg-cyanData/20 text-cyanData font-mono text-[11px] font-bold">KOREA BROAD DEBT NOTE</span>
+                        <h4 class="text-sm font-bold text-white">한국 국가부채의 착시: 일반정부(D2) 54.5% vs 광의 부채 118.2%</h4>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        한국의 공식 일반정부 부채(D2)는 GDP 대비 <strong class="text-cyanData">54.5%</strong>로 선진국 평균 대비 양호해 보이나,
+                        여기에 비금융 공기업 부채(D3: 한전·LH 등)와 공무원·군인 연금충당부채 등 사실상 국가가 보증하는 숨은 채무(<strong class="text-amberAlert">+63.7%p</strong>)를 합산한
+                        <strong class="text-crimsonAlert">광의의 국가부채는 GDP 대비 118.2%</strong>에 육박합니다. 고금리 장기화 시 공기업 이자 비용과 재정 압박이 동시에 폭발할 수 있는 구조입니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5: AI·데이터센터 부채, 그림자 금융 & 금융 OS 전환 (#sec5)
+        ===================================================================== -->
+        <section id="sec5" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-crimsonAlert tracking-widest">SECTION 05</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">AI 데이터센터 부채, 그림자 금융(사모신용) 및 2027–2028 금융 OS 전환</h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                2026년 미국 내 데이터센터 건설 지출이 사상 최초로 전통 오피스 건설을 추월했습니다. 2028년까지 소요되는 글로벌 데이터센터 자금 <strong class="text-cyanData">1.5조 달러</strong> 중 절반 이상을 규제의 사각지대인 <strong class="text-crimsonAlert">사모신용(Private Credit, $2조~$3조+)</strong>이 공급하고 있습니다.
+            </p>
+
+            <!-- 닷컴 버블 vs AI 버블 비교표 -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 mb-8 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">2000년 닷컴 버블 vs 2026–2028 AI 인프라 버블 비교</h3>
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-gray-700 text-xs font-mono text-gray-400 uppercase">
+                            <th class="py-3 px-4">비교 항목</th>
+                            <th class="py-3 px-4">2000년 닷컴 버블</th>
+                            <th class="py-3 px-4 text-crimsonAlert">2026–2028 AI 인프라 버블</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-terminalBorder text-xs sm:text-sm">
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">핵심 자금 조달</td>
+                            <td class="py-3.5 px-4 text-gray-300">주식(자기자본) 투자 중심 → 주가 폭락으로 충격 상당 부분 흡수</td>
+                            <td class="py-3.5 px-4 text-white font-medium">막대한 부채·부외 SPV·CMBS/ABS·<strong class="text-crimsonAlert">사모신용(그림자 금융)</strong> 중심</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">자산 수명 미스매치</td>
+                            <td class="py-3.5 px-4 text-gray-300">광케이블 등 장기 인프라 (물리적 수명 20년+)</td>
+                            <td class="py-3.5 px-4 text-amberAlert">GPU·냉각 기술 초고속 노후화(3~5년) vs 15년 장기 리스·장기 부채</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-semibold text-gray-300">금융시스템 전이</td>
+                            <td class="py-3.5 px-4 text-gray-300">증시 중심 조정, 은행권 시스템 위기 제한적</td>
+                            <td class="py-3.5 px-4 text-gray-200">현금흐름 회수 지연 시 사모신용 부도 → 시중은행 신용공여 전이</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 사모신용(그림자 금융) 4대 리스크 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div class="bg-terminalCard border border-terminalBorder hover:border-crimsonAlert/50 rounded-xl p-5 transition-all">
+                    <div class="text-xs font-mono font-bold text-crimsonAlert mb-2">SHADOW RISK 01</div>
+                    <h4 class="font-bold text-white text-sm mb-2">불투명한 내부 평가</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">시가평가(Mark-to-Market)를 회피하고 자체 모델로 자산 가치를 평가해 실제 부실 손실을 은폐.</p>
+                </div>
+                <div class="bg-terminalCard border border-terminalBorder hover:border-crimsonAlert/50 rounded-xl p-5 transition-all">
+                    <div class="text-xs font-mono font-bold text-crimsonAlert mb-2">SHADOW RISK 02</div>
+                    <h4 class="font-bold text-white text-sm mb-2">현물지급이자(PIK) 급증</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">차주가 현금 이자를 갚지 못해 원금에 이자를 얹는 '빚으로 이자 막기(PIK)'가 급증하며 부실 이연.</p>
+                </div>
+                <div class="bg-terminalCard border border-terminalBorder hover:border-crimsonAlert/50 rounded-xl p-5 transition-all">
+                    <div class="text-xs font-mono font-bold text-crimsonAlert mb-2">SHADOW RISK 03</div>
+                    <h4 class="font-bold text-white text-sm mb-2">유동성 미스매치 &amp; 환매</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">비유동 장기 대출을 담고 수시 환매를 허용하는 펀드에서 위기 시 뱅크런성 환매 요구 폭발.</p>
+                </div>
+                <div class="bg-terminalCard border border-terminalBorder hover:border-crimsonAlert/50 rounded-xl p-5 transition-all">
+                    <div class="text-xs font-mono font-bold text-crimsonAlert mb-2">SHADOW RISK 04</div>
+                    <h4 class="font-bold text-white text-sm mb-2">제도권 은행 전이 고리</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">시중은행이 사모신용 펀드에 대규모 신용공여·레버리지를 제공해 부실이 곧바로 은행권으로 전이.</p>
+                </div>
+            </div>
+
+            <!-- 2027~2028 금융 OS 전환 카드 -->
+            <div class="bg-gray-900/80 border border-terminalBorder rounded-xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-sm font-mono font-bold text-cyanData uppercase">2027–2028 글로벌 금융 OS 동시 전환</h3>
+                    <span class="text-xs font-mono text-gray-400">IFRS 18 · BASEL III · TOKENIZED SETTLEMENT</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-terminalCard border border-terminalBorder rounded-lg p-4">
+                        <div class="text-xs font-mono text-amberAlert font-bold mb-1">2027.01.01 의무 시행</div>
+                        <h4 class="text-sm font-bold text-white mb-2">IFRS 18 (K-IFRS 제1118호)</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">손익계산서 5대 범주 강제 분류 및 MPM 공시 의무화. 기업의 본업 이익(영업손익)과 부동산·금융 지대 이익(투자손익)을 장부 앞면에서 완전히 분리해 회계 착시 차단.</p>
+                    </div>
+                    <div class="bg-terminalCard border border-terminalBorder rounded-lg p-4">
+                        <div class="text-xs font-mono text-crimsonAlert font-bold mb-1">2028.01.01 미·한 디커플링</div>
+                        <h4 class="text-sm font-bold text-white mb-2">바젤3 엔드게임 (Basel III)</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">미국은 은행 CET1 요구액 4.1~7.9% 완화 최종안 발효. 반면 한국은 주담대 위험가중치 20%·ADC 150% 강화로 부동산 담보에서 현금흐름 금융으로 강제 전환.</p>
+                    </div>
+                    <div class="bg-terminalCard border border-terminalBorder rounded-lg p-4">
+                        <div class="text-xs font-mono text-cyanData font-bold mb-1">디지털 화폐 패권전</div>
+                        <h4 class="text-sm font-bold text-white mb-2">BIS 아고라 · 한강 · 스테이블코인</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">BIS 아고라(원화 포함 6개 통화 실거래 완료), 한은 프로젝트 한강 2단계 등 도매형 토큰화 결제망과 미국 GENIUS Act 달러 스테이블코인·원화 스테이블코인 입법이 정면 충돌.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 6: 2028-2030 위기 시나리오 인터랙티브 시뮬레이터 (#sec6)
+        ===================================================================== -->
+        <section id="sec6" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-crimsonAlert tracking-widest">SECTION 06</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">2028-2030 위기 시나리오 인터랙티브 시뮬레이터</h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                아래 3가지 시나리오 버튼을 클릭해 글로벌 GDP 충격, 한국 분기 GDP, 원/달러 환율, 국내 PF 연체율, 나스닥 조정폭의 실시간 변화와 2026~2030년 시계열 추이를 비교해 보세요.
+            </p>
+
+            <div class="bg-terminalCard border-2 border-terminalBorder rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono font-bold text-brandYellow uppercase tracking-wider">INTERACTIVE SCENARIO SIMULATOR</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">위기 경로별 거시경제·환율·금융 충격 비교</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-scenario="A" id="btn-scenario-A" class="scenario-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                            시나리오 A: 기본 조정
+                        </button>
+                        <button type="button" data-scenario="B" id="btn-scenario-B" class="scenario-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                            시나리오 B: 2008년급 대공황
+                        </button>
+                        <button type="button" data-scenario="C" id="btn-scenario-C" class="scenario-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                            시나리오 C: 토지와 자유 연착륙
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 시나리오 설명 배너 -->
+                <div id="scenario-desc-box" class="rounded-xl p-4 mb-6 border text-sm leading-relaxed transition-all"></div>
+
+                <!-- 5대 거시지표 카드 -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+                    <div class="bg-gray-900 border border-terminalBorder rounded-xl p-4">
+                        <div class="text-[11px] font-mono text-gray-400">글로벌 GDP 충격</div>
+                        <div id="sim-global-gdp" class="text-xl sm:text-2xl font-mono font-bold mt-1">--</div>
+                    </div>
+                    <div class="bg-gray-900 border border-terminalBorder rounded-xl p-4">
+                        <div class="text-[11px] font-mono text-gray-400">한국 분기 GDP</div>
+                        <div id="sim-korea-gdp" class="text-xl sm:text-2xl font-mono font-bold mt-1">--</div>
+                    </div>
+                    <div class="bg-gray-900 border border-terminalBorder rounded-xl p-4">
+                        <div class="text-[11px] font-mono text-gray-400">원/달러 환율 (정점)</div>
+                        <div id="sim-krw-usd" class="text-xl sm:text-2xl font-mono font-bold mt-1">--</div>
+                    </div>
+                    <div class="bg-gray-900 border border-terminalBorder rounded-xl p-4">
+                        <div class="text-[11px] font-mono text-gray-400">국내 PF 연체율</div>
+                        <div id="sim-pf-delinq" class="text-xl sm:text-2xl font-mono font-bold mt-1">--</div>
+                    </div>
+                    <div class="bg-gray-900 border border-terminalBorder rounded-xl p-4 col-span-2 sm:col-span-1">
+                        <div class="text-[11px] font-mono text-gray-400">나스닥 조정폭</div>
+                        <div id="sim-nasdaq" class="text-xl sm:text-2xl font-mono font-bold mt-1">--</div>
+                    </div>
+                </div>
+
+                <!-- 시계열 차트 (고정 높이 컨테이너 h-[340px] relative) -->
+                <div class="h-[340px] relative">
+                    <canvas id="simulatorChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 7: 대한민국 생존 전략 — 토지와 자유 (Land & Liberty) 5대 구조 개혁 패키지 (#sec7)
+        ===================================================================== -->
+        <section id="sec7" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-2">
+                <span class="font-mono text-xs font-bold text-brandYellow tracking-widest">SECTION 07</span>
+                <div class="h-px flex-1 bg-terminalBorder"></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+                대한민국 생존 전략: <span class="ll-brand">토지와 자유</span> (Land &amp; Liberty) 5대 구조 개혁 패키지
+            </h2>
+            <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-4xl">
+                "노력의 열매는 개인에게, 땅의 이익은 국민에게, 금융의 위험은 숨김없이."
+                김재익·미제스 축의 안정 자유주의, 한국형 경쟁질서 자유주의, 토지 자유주의에 기반한 <span class="ll-brand">토지와 자유</span>(Land &amp; Liberty)의 5대 생존 전략입니다.
+            </p>
+
+            <!-- 5대 구조 개혁 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                <!-- 전략 1 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-brandYellow/50 rounded-xl p-6 transition-all">
+                    <span class="inline-block px-2.5 py-1 rounded bg-brandYellow/15 ll-brand font-mono text-xs mb-3">전략 1 · 재정·통화 방파제</span>
+                    <h3 class="text-base font-bold text-white mb-2">준헌법적 균형재정 &amp; 고금리 국채 조기 상환</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        선심성 추경과 적자 국채 발행을 헌법적 재정 준칙으로 원천 차단하고, 세계국채지수(WGBI) 편입 환경과 세수 잉여를 활용해 고금리 국채를 조기 상환(Buy-back)합니다. 과도하게 낮은 외환보유액 내 <strong class="text-amberAlert">금 비중(1.1%)</strong>을 단계적으로 확대해 대외 충격 방파제를 구축합니다.
+                    </p>
+                </div>
+
+                <!-- 전략 2 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-brandYellow/50 rounded-xl p-6 transition-all">
+                    <span class="inline-block px-2.5 py-1 rounded bg-brandYellow/15 ll-brand font-mono text-xs mb-3">전략 2 · 조세 대전환</span>
+                    <h3 class="text-base font-bold text-white mb-2">토지가치세(LVT) + 17개 광역시도별 토지배당기금</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        신규 국채 발행 없이 토지 불로소득과 대형 개발이익을 환수해 17개 광역시도별 토지배당기금에 적립, 전 국민 보편적 토지배당(<strong class="text-emeraldSafe">무부채 자동안정화 장치</strong>)을 가동합니다. 확보 재원으로 근로소득세·거래세·IFRS 18 영업이익 법인세를 인하합니다.
+                    </p>
+                </div>
+
+                <!-- 전략 3 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-brandYellow/50 rounded-xl p-6 transition-all">
+                    <span class="inline-block px-2.5 py-1 rounded bg-brandYellow/15 ll-brand font-mono text-xs mb-3">전략 3 · 금융·회계 혁신</span>
+                    <h3 class="text-base font-bold text-white mb-2">바젤3·IFRS 18 생산적 금융 전환 &amp; LRIM 스트레스 테스트</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        고위험 부동산 PF를 선제 정리해 부동산 담보에서 현금흐름 금융으로 전환합니다. 금융회사 부동산 익스포저 공시법과 공공기금 IFRS형 MPM 공시법을 도입하고, 지가 조정 시나리오별 스트레스 테스트(<strong class="text-cyanData">LRIM</strong>)를 상시 가동합니다.
+                    </p>
+                </div>
+
+                <!-- 전략 4 -->
+                <div class="bg-terminalCard border border-terminalBorder hover:border-brandYellow/50 rounded-xl p-6 transition-all">
+                    <span class="inline-block px-2.5 py-1 rounded bg-brandYellow/15 ll-brand font-mono text-xs mb-3">전략 4 · 지급결제 주권</span>
+                    <h3 class="text-base font-bold text-white mb-2">감시형 소매 CBDC 금지 &amp; 적격 원화 스테이블코인(KRW-S) 법제화</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        시민의 소비를 통제하고 뱅크런을 유발하는 프로그래밍·감시형 소매 CBDC는 법으로 전면 금지합니다. 도매형 CBDC와 현금 선택권을 유지하되, 바젤 기준 준비자산을 갖춘 민간 적격 <strong class="text-cyanData">원화 스테이블코인(KRW-S)</strong>을 법제화합니다.
+                    </p>
+                </div>
+
+                <!-- 전략 5 (권력기관·정치·토지 3대 특권 혁파) -->
+                <div class="bg-terminalCard border border-brandYellow/40 hover:border-brandYellow rounded-xl p-6 transition-all md:col-span-2 lg:col-span-2 glow-yellow">
+                    <span class="inline-block px-2.5 py-1 rounded bg-brandYellow/20 ll-brand font-mono text-xs mb-3">전략 5 · 특권 카르텔 해체</span>
+                    <h3 class="text-base font-bold text-white mb-2">권력기관·정치·토지 3대 특권 혁파</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        포퓰리즘과 지대 추구의 숙주인 <strong class="text-brandYellow">권력기관·정치·토지 3대 특권</strong> 카르텔을 전면 해체합니다.
+                        국회의원 1인당 총비용 공개 및 절반 삭감, 당일투표·수개표 및 선관위 외부감사로 정치·권력기관 특권을 혁파하고, LH 독점 개발 및 민관 유착 땅장사 구조를 해체해 용산 등 대형 개발이익을 지역 토지배당기금으로 투명하게 귀속시킵니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 시계열 실행 로드맵 테이블 -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6 mb-8 overflow-x-auto">
+                <h3 class="text-base font-bold text-white mb-4">2027–2030 시계열 실행 로드맵 (<span class="ll-brand">토지와 자유</span> · Land &amp; Liberty)</h3>
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-gray-700 text-xs font-mono text-gray-400 uppercase">
+                            <th class="py-3 px-4 w-40">시기</th>
+                            <th class="py-3 px-4 w-72">대외·금융 환경 변곡점</th>
+                            <th class="py-3 px-4">핵심 실행 과제</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-terminalBorder text-xs sm:text-sm">
+                        <tr>
+                            <td class="py-3.5 px-4 font-mono font-bold text-brandYellow">2027년 상반기</td>
+                            <td class="py-3.5 px-4 text-gray-300">IFRS 18 전면 시행(2027.1), 서방 고금리 지속</td>
+                            <td class="py-3.5 px-4 text-gray-200"><span class="ll-brand">토지와 자유</span> 정책 플랫폼(LandnLiberty.kr) 론칭 및 LRIM 금융안정 스트레스 테스트 백서 발간</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-mono font-bold text-brandYellow">2027년 하반기</td>
+                            <td class="py-3.5 px-4 text-gray-300">AI 투자 수익성 검증 본격화, 국내 PF 재구조화 압박</td>
+                            <td class="py-3.5 px-4 text-gray-200">거시건전성 정합·소매 CBDC 금지·적격 원화 스테이블코인(KRW-S) <strong class="text-white">정책 추진 확정</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-mono font-bold text-amberAlert">2028년 상반기</td>
+                            <td class="py-3.5 px-4 text-gray-300">미국 바젤3 엔드게임 발효(2028.1), 글로벌 유동성 긴축</td>
+                            <td class="py-3.5 px-4 text-gray-200"><strong class="text-white">9대 핵심 법안 일괄 입법 추진 및 제도 전환 착수</strong> (토지가치세·토지배당기금·KRW-S·익스포저 공시법 등)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-4 font-mono font-bold text-emeraldSafe">2028년 하반기~2030년</td>
+                            <td class="py-3.5 px-4 text-gray-300">제다 타워 완공(2028 말), 용산 기반시설 준공, AI 거품 조정기</td>
+                            <td class="py-3.5 px-4 text-gray-200">토지가치세 단계 전환 및 시범 토지배당 가동, 고위험 PF 정리 완료, 무부채 내수 방어막으로 대공황 충격 흡수</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 9대 핵심 입법 패키지 (3x3 그리드) -->
+            <div class="bg-terminalCard border border-terminalBorder rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-bold text-white">9대 핵심 입법 패키지 (<span class="ll-brand">토지와 자유</span>)</h3>
+                    <span class="text-xs font-mono text-gray-400">9 CORE LEGISLATION</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-brandYellow">01</span>
+                        <span class="text-gray-200 font-medium">국회의원 총비용 공개법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-brandYellow">02</span>
+                        <span class="text-gray-200 font-medium">당일투표·수개표법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-brandYellow">03</span>
+                        <span class="text-gray-200 font-medium">선관위 외부감사법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-amberAlert">04</span>
+                        <span class="text-white font-semibold">토지가치세 기본법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-amberAlert">05</span>
+                        <span class="text-white font-semibold">광역시도별 토지배당기금법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-cyanData">06</span>
+                        <span class="text-gray-200 font-medium">소매 CBDC 프로그래밍·강제수납 제한법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-cyanData">07</span>
+                        <span class="text-cyanData font-semibold">원화 스테이블 지급결제법 (KRW-S)</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-crimsonAlert">08</span>
+                        <span class="text-gray-200 font-medium">금융회사 토지·부동산 익스포저 공시법</span>
+                    </div>
+                    <div class="bg-gray-900/80 border border-terminalBorder rounded-lg p-3.5 flex items-center space-x-3">
+                        <span class="font-mono font-bold text-crimsonAlert">09</span>
+                        <span class="text-gray-200 font-medium">공공·준공공 기금 IFRS형 성과·MPM 공시법</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-terminalBorder bg-terminalCard/80 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div>
+                <span class="ll-brand">토지와 자유</span> <span class="text-white font-semibold">(Land &amp; Liberty)</span> · 2028-2030 글로벌 복합 금융위기 리포트
+            </div>
+            <div class="font-mono text-gray-400">
+                LandnLiberty.kr · Data: IMF (2026) · BIS · Bloomberg (2026.12)
+            </div>
+        </div>
+    </footer>
+
+    <!-- 인터랙티브 스크립트 (DOMContentLoaded + try/catch 에러 가드 적용) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // 1. 모바일 네비게이션 토글
+            // =========================================================================
+            try {
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+
+                if (mobileMenuBtn && mobileMenu) {
+                    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                    mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+                }
+            } catch (err) {
+                console.error('Mobile menu init error:', err);
+            }
+
+            // =========================================================================
+            // 2. 마천루의 저주 인터랙티브 타임라인 (8대 사건)
+            // =========================================================================
+            try {
+                const skyscraperTimelineData = [
+                    {
+                        year: '1873',
+                        building: '뉴욕 에퀴터블 빌딩 (Equitable Building)',
+                        location: '미국 뉴욕',
+                        crisis: '1873년 대공황 (장기불황, Long Depression)',
+                        desc: '세계 최초의 엘리베이터를 장착한 초기 마천루 완공 직후, 철도 투기 거품이 붕괴하며 미국과 유럽을 휩쓴 1873년 장기불황이 시작되었습니다.'
+                    },
+                    {
+                        year: '1930-31',
+                        building: '크라이슬러 빌딩 & 엠파이어 스테이트 빌딩 (381m)',
+                        location: '미국 뉴욕',
+                        crisis: '1929년 대공황 (Great Depression) 본격화',
+                        desc: '1920년대 신용팽창 정점에서 착공된 두 마천루는 1929년 월스트리트 대폭락 직후 완공되며 극심한 공실(\'엠프티 스테이트 빌딩\')을 겪었습니다.'
+                    },
+                    {
+                        year: '1973-74',
+                        building: '뉴욕 WTC 쌍둥이 빌딩 (417m) & 시어스 타워 (442m)',
+                        location: '미국 뉴욕 · 시카고',
+                        crisis: '1973년 1차 오일쇼크 · 증시 대폭락 · 스태그플레이션',
+                        desc: '브레튼우즈 체제 붕괴와 달러 과잉 공급 속에 완공된 뉴욕 세계무역센터(WTC) 쌍둥이 빌딩(417m)과 시어스 타워(442m)는 1차 오일쇼크, 글로벌 증시 대폭락, 장기 스태그플레이션의 서막과 정확히 일치했습니다.'
+                    },
+                    {
+                        year: '1991-93',
+                        building: '도쿄도청 & 요코하마 랜드마크 타워',
+                        location: '일본 도쿄 · 요코하마',
+                        crisis: '일본 부동산 버블 붕괴 & 잃어버린 30년',
+                        desc: '플라자 합의 이후 저금리 신용팽창이 낳은 일본 초고층 랜드마크들이 완공되던 시기, 일본은행의 금리 인상과 함께 자산 버블이 붕괴했습니다.'
+                    },
+                    {
+                        year: '1998',
+                        building: '페트로나스 트윈타워 (452m)',
+                        location: '말레이시아 쿠알라룸푸르',
+                        crisis: '1997년 아시아 외환위기 (IMF 사태)',
+                        desc: '동남아 고성장 신화의 정점에서 세계 최고층으로 완공되었으나, 직전 1997년 태국 바트화 폭락으로 시작된 아시아 외환위기가 지역 전체를 강타했습니다.'
+                    },
+                    {
+                        year: '2004',
+                        building: '타이베이 101 (508m)',
+                        location: '대만 타이베이',
+                        crisis: '닷컴 버블 후유증 · 글로벌 IT 조정 · 대만 지정학 위기',
+                        desc: '세계 최초 500m 돌파 마천루로 완공되었으나, 2000년대 초 닷컴 버블 붕괴 후유증과 글로벌 IT 경기 둔화, 양안 지정학 리스크가 중첩되었습니다.'
+                    },
+                    {
+                        year: '2009-10',
+                        building: '부르즈 할리파 (828m)',
+                        location: 'UAE 두바이',
+                        crisis: '2008 글로벌 금융위기 & 두바이 월드 모라토리엄',
+                        desc: '오일머니와 글로벌 저금리 레버리지의 결정체였으나, 2008년 리먼 사태와 2009년 두바이 채무유예 사태로 아부다비 구제금융을 받으며 개장했습니다.'
+                    },
+                    {
+                        year: '2028-30',
+                        building: '사우디 제다 타워(1,008m) + 용산서울코어(51조) + AI 데이터센터',
+                        location: '글로벌 · 사우디 · 한국',
+                        crisis: '2028-2030 AI 부채·미국 국채·그림자 금융발 복합 위기 경고',
+                        desc: '인류 최초 1km 마천루 완공(2028 말), 용산 기반시설 준공(2028.12), 그리고 21세기 수평적 마천루인 AI 데이터센터 부채가 고금리·국가부채 임계점과 정면 충돌하는 시점입니다.'
+                    }
+                ];
+
+                const timelineButtonsContainer = document.getElementById('timeline-buttons');
+                const timelineDetailContainer = document.getElementById('timeline-detail');
+
+                function renderTimeline(activeIndex) {
+                    if (!timelineButtonsContainer || !timelineDetailContainer) return;
+                    timelineButtonsContainer.innerHTML = '';
+                    skyscraperTimelineData.forEach((item, idx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `timeline-btn px-2 py-2.5 rounded-lg border text-xs font-mono font-bold transition-all cursor-pointer ${
+                            idx === activeIndex
+                                ? 'active'
+                                : 'bg-gray-900 border-terminalBorder text-gray-400 hover:border-gray-600 hover:text-white'
+                        }`;
+                        btn.textContent = item.year;
+                        btn.addEventListener('click', () => renderTimeline(idx));
+                        timelineButtonsContainer.appendChild(btn);
+                    });
+
+                    const current = skyscraperTimelineData[activeIndex];
+                    const isFuture = activeIndex === skyscraperTimelineData.length - 1;
+                    timelineDetailContainer.className = `bg-gray-900/90 border rounded-xl p-6 transition-all ${
+                        isFuture ? 'border-crimsonAlert shadow-lg shadow-crimsonAlert/10' : 'border-amberAlert/40'
+                    }`;
+                    timelineDetailContainer.innerHTML = `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2.5 py-1 rounded text-xs font-mono font-bold ${isFuture ? 'bg-crimsonAlert text-white' : 'bg-amberAlert/20 text-amberAlert'}">${current.year}</span>
+                                <span class="text-xs font-mono text-gray-400">${current.location}</span>
+                            </div>
+                            <span class="text-xs font-bold ${isFuture ? 'text-crimsonAlert' : 'text-cyanData'}">연관 위기: ${current.crisis}</span>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-bold text-white mb-2">${current.building}</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed">${current.desc}</p>
+                    `;
+                }
+
+                renderTimeline(skyscraperTimelineData.length - 1);
+            } catch (err) {
+                console.error('Timeline init error:', err);
+            }
+
+            // =========================================================================
+            // 3. Chart.js 전역 설정 및 차트 초기화
+            // =========================================================================
+            if (typeof Chart !== 'undefined') {
+                Chart.defaults.color = '#9CA3AF';
+                Chart.defaults.font.family = "'Pretendard', 'JetBrains Mono', sans-serif";
+            }
+
+            // [차트 1] 역사적 마천루 높이 비교 (WTC 417m, 용산 ~500m, 부르즈 828m, 제다 1,008m 포함)
+            try {
+                const heightCanvas = document.getElementById('skyscraperHeightChart');
+                if (heightCanvas && typeof Chart !== 'undefined') {
+                    new Chart(heightCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['엠파이어(1931)', 'WTC 쌍둥이(1973)', '페트로나스(1998)', '용산 랜드마크(~500m)', '부르즈 할리파(2010)', '제다 타워(2028)'],
+                            datasets: [{
+                                label: '높이 (m)',
+                                data: [381, 417, 452, 500, 828, 1008],
+                                backgroundColor: [
+                                    'rgba(75, 85, 99, 0.75)',
+                                    'rgba(245, 158, 11, 0.70)',
+                                    'rgba(75, 85, 99, 0.75)',
+                                    'rgba(6, 182, 212, 0.85)',
+                                    'rgba(245, 158, 11, 0.88)',
+                                    'rgba(239, 68, 68, 0.92)'
+                                ],
+                                borderColor: ['#6B7280', '#F59E0B', '#6B7280', '#06B6D4', '#F59E0B', '#EF4444'],
+                                borderWidth: 1,
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    backgroundColor: '#111827',
+                                    borderColor: '#334155',
+                                    borderWidth: 1,
+                                    callbacks: { label: (ctx) => ` 높이: ${ctx.raw.toLocaleString()}m` }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, max: 1100, grid: { color: 'rgba(30, 41, 59, 0.6)' } },
+                                x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#D1D5DB' } }
+                            }
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error('Skyscraper chart init error:', err);
+            }
+
+            // [차트 2] IMF 2026 주요국 국가부채 비율 (Y축 잘림 방지 + 미국 2줄 + 한국 광의 부채 2단 스택)
+            try {
+                const debtCanvas = document.getElementById('nationalDebtChart');
+                if (debtCanvas && typeof Chart !== 'undefined') {
+                    new Chart(debtCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                '일본: 250.0%',
+                                '이탈리아: 138.4%',
+                                ['미국: 126.8%', '(2031년 142% 전망)'],
+                                '프랑스: 118.5%',
+                                '한국 (광의 부채): 118.2%',
+                                '중국 (LGFV 별도): 106.9%',
+                                '영국: 103.6%',
+                                '한국 (일반정부 D2): 54.5%'
+                            ],
+                            datasets: [
+                                {
+                                    label: '일반정부 국가부채 (D2, %)',
+                                    data: [250.0, 138.4, 126.8, 118.5, 54.5, 106.9, 103.6, 54.5],
+                                    backgroundColor: (ctx) => {
+                                        const idx = ctx.dataIndex;
+                                        if (idx === 2) return 'rgba(239, 68, 68, 0.92)';       // 미국
+                                        if (idx === 0) return 'rgba(245, 158, 11, 0.85)';      // 일본
+                                        if (idx === 4 || idx === 7) return 'rgba(6, 182, 212, 0.88)'; // 한국 기본 D2
+                                        return 'rgba(75, 85, 99, 0.85)';
+                                    },
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: '한국 추가 광의 부채 (공기업 D3·연금충당 등 +63.7%p)',
+                                    data: [0, 0, 0, 0, 63.7, 0, 0, 0],
+                                    backgroundColor: 'rgba(250, 204, 21, 0.88)',
+                                    borderColor: '#FACC15',
+                                    borderWidth: 1,
+                                    borderRadius: 4
+                                }
+                            ]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            layout: {
+                                padding: { left: 24, right: 32, top: 10, bottom: 10 }
+                            },
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: {
+                                        color: '#E2E8F0',
+                                        font: { size: 11, family: 'Pretendard, sans-serif' },
+                                        usePointStyle: true
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: '#111827',
+                                    borderColor: '#334155',
+                                    borderWidth: 1,
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            if (ctx.raw === 0) return null;
+                                            return ` ${ctx.dataset.label}: ${ctx.raw}%`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    stacked: true,
+                                    beginAtZero: true,
+                                    max: 270,
+                                    grid: { color: 'rgba(30, 41, 59, 0.6)' },
+                                    ticks: { color: '#9CA3AF', callback: (v) => v + '%' }
+                                },
+                                y: {
+                                    stacked: true,
+                                    grid: { display: false },
+                                    afterFit: (axis) => {
+                                        axis.width = Math.max(axis.width, 210);
+                                    },
+                                    ticks: {
+                                        autoSkip: false,
+                                        padding: 10,
+                                        color: '#E2E8F0',
+                                        font: { size: 12, weight: '600', family: 'Pretendard, sans-serif' }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error('National debt chart init error:', err);
+            }
+
+            // =========================================================================
+            // 4. SECTION 6 인터랙티브 위기 시뮬레이터 (한국 GDP 성장률 % vs 글로벌 신용경색 지수)
+            // =========================================================================
+            try {
+                const scenarios = {
+                    A: {
+                        title: '시나리오 A: 기본 조정 (AI 거품 붕괴 — 블룸버그 2026.12 기본안)',
+                        desc: 'AI 설비투자(CAPEX) 급감으로 전 세계 $1.7조(약 2,500조 원) 손실 발생. 세계 성장률 -1.3%p, 반도체 편중도가 높은 한국 분기 GDP가 -3.14%까지 추락하며 원/달러 환율 1,520원, 국내 PF 연체율 7.8%, 나스닥 -38% 조정을 겪습니다.',
+                        boxClass: 'bg-amberAlert/10 border-amberAlert/40 text-amber-100',
+                        btnActiveClass: 'bg-amberAlert text-gray-950 border-amberAlert',
+                        color: '#F59E0B',
+                        kpis: {
+                            globalGdp: '-1.3%p',
+                            koreaGdp: '-3.14%',
+                            krwUsd: '1,520원',
+                            pfDelinq: '7.8%',
+                            nasdaq: '-38%'
+                        },
+                        chartData: {
+                            koreaGdpTrend: [2.1, 0.8, -3.14, 0.5, 1.8],
+                            creditStressIndex: [38, 56, 74, 62, 48]
+                        }
+                    },
+                    B: {
+                        title: '시나리오 B: 최악 (2008년급 복합 대공황 — 신용경색 전이안)',
+                        desc: 'AI 데이터센터 부채 부실화 + 미국 국채 시장 발작 + 사모신용(그림자 금융) 뱅크런이 동시 폭발. 세계 성장률 -3.0%p, 한국 분기 GDP -5.40% 추락, 원/달러 환율 1,780원 급등, 국내 PF 연체율 14.5%, 나스닥 -62% 폭락으로 이어집니다.',
+                        boxClass: 'bg-crimsonAlert/15 border-crimsonAlert text-red-100',
+                        btnActiveClass: 'bg-crimsonAlert text-white border-crimsonAlert',
+                        color: '#EF4444',
+                        kpis: {
+                            globalGdp: '-3.0%p',
+                            koreaGdp: '-5.40%',
+                            krwUsd: '1,780원',
+                            pfDelinq: '14.5%',
+                            nasdaq: '-62%'
+                        },
+                        chartData: {
+                            koreaGdpTrend: [2.1, -0.6, -5.40, -2.9, 0.3],
+                            creditStressIndex: [38, 68, 96, 88, 70]
+                        }
+                    },
+                    C: {
+                        title: '시나리오 C: 토지와 자유 (Land & Liberty) 구조개혁 연착륙',
+                        desc: '준헌법적 균형재정·고금리 국채 조기상환, IFRS 18·바젤3 기반 PF 선제 정리, 토지가치세(LVT)·17개 광역시도 토지배당기금(무부채 자동안정화 장치), 감시형 소매 CBDC 금지 및 적격 원화 스테이블코인(KRW-S) 구축으로 대외 충격을 흡수해 한국 분기 GDP -0.80%, 환율 1,340원, PF 연체율 3.1%로 연착륙합니다.',
+                        boxClass: 'bg-emeraldSafe/10 border-emeraldSafe/50 text-emerald-100',
+                        btnActiveClass: 'bg-brandYellow text-gray-950 border-brandYellow',
+                        color: '#10B981',
+                        kpis: {
+                            globalGdp: '-1.3%p',
+                            koreaGdp: '-0.80%',
+                            krwUsd: '1,340원',
+                            pfDelinq: '3.1%',
+                            nasdaq: '-35%'
+                        },
+                        chartData: {
+                            koreaGdpTrend: [2.1, 1.4, -0.80, 1.9, 2.9],
+                            creditStressIndex: [38, 42, 48, 34, 25]
+                        }
+                    }
+                };
+
+                const simCanvas = document.getElementById('simulatorChart');
+                let simulatorChart = null;
+
+                if (simCanvas && typeof Chart !== 'undefined') {
+                    simulatorChart = new Chart(simCanvas.getContext('2d'), {
+                        type: 'line',
+                        data: {
+                            labels: ['2026년 (현재)', '2027년 (균열)', '2028년 (정점 충돌)', '2029년 (구조조정)', '2030년 (재편)'],
+                            datasets: [
+                                {
+                                    label: '한국 GDP 성장률 (%)',
+                                    data: [],
+                                    yAxisID: 'y',
+                                    borderColor: '#F59E0B',
+                                    backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                                    borderWidth: 3,
+                                    tension: 0.3,
+                                    fill: true
+                                },
+                                {
+                                    label: '글로벌 신용경색 지수 (0~100)',
+                                    data: [],
+                                    yAxisID: 'y1',
+                                    borderColor: '#06B6D4',
+                                    borderWidth: 2.5,
+                                    borderDash: [6, 4],
+                                    tension: 0.3,
+                                    fill: false
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: { color: '#E2E8F0', font: { size: 11 }, usePointStyle: true }
+                                },
+                                tooltip: {
+                                    backgroundColor: '#111827',
+                                    borderColor: '#334155',
+                                    borderWidth: 1
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    grid: { display: false },
+                                    ticks: { color: '#D1D5DB', font: { size: 11 } }
+                                },
+                                y: {
+                                    type: 'linear',
+                                    position: 'left',
+                                    min: -6.5,
+                                    max: 4.0,
+                                    grid: { color: 'rgba(30, 41, 59, 0.6)' },
+                                    ticks: { color: '#FACC15', callback: (v) => v + '%' },
+                                    title: { display: true, text: '한국 GDP 성장률 (%)', color: '#9CA3AF', font: { size: 11 } }
+                                },
+                                y1: {
+                                    type: 'linear',
+                                    position: 'right',
+                                    min: 0,
+                                    max: 100,
+                                    grid: { drawOnChartArea: false },
+                                    ticks: { color: '#06B6D4' },
+                                    title: { display: true, text: '신용경색 지수 (Index)', color: '#06B6D4', font: { size: 11 } }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                function selectScenario(key) {
+                    const sc = scenarios[key];
+                    if (!sc) return;
+
+                    ['A', 'B', 'C'].forEach(k => {
+                        const btn = document.getElementById(`btn-scenario-${k}`);
+                        if (!btn) return;
+                        if (k === key) {
+                            btn.className = `scenario-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold border transition-all cursor-pointer ${sc.btnActiveClass}`;
+                        } else {
+                            btn.className = 'scenario-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold border border-terminalBorder bg-gray-900 text-gray-400 hover:text-white hover:border-gray-500 transition-all cursor-pointer';
+                        }
+                    });
+
+                    const descBox = document.getElementById('scenario-desc-box');
+                    if (descBox) {
+                        descBox.className = `rounded-xl p-4 mb-6 border text-xs sm:text-sm leading-relaxed transition-all ${sc.boxClass}`;
+                        descBox.innerHTML = `<strong class="block text-base mb-1">${sc.title}</strong>${sc.desc}`;
+                    }
+
+                    const kpiColorClass = key === 'C' ? 'text-emeraldSafe' : (key === 'B' ? 'text-crimsonAlert' : 'text-amberAlert');
+
+                    const setKpi = (id, val, colorCls) => {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.textContent = val;
+                            el.className = `text-xl sm:text-2xl font-mono font-bold mt-1 ${colorCls}`;
+                        }
+                    };
+
+                    setKpi('sim-global-gdp', sc.kpis.globalGdp, kpiColorClass);
+                    setKpi('sim-korea-gdp', sc.kpis.koreaGdp, kpiColorClass);
+                    setKpi('sim-krw-usd', sc.kpis.krwUsd, kpiColorClass);
+                    setKpi('sim-pf-delinq', sc.kpis.pfDelinq, key === 'C' ? 'text-emeraldSafe' : 'text-cyanData');
+                    setKpi('sim-nasdaq', sc.kpis.nasdaq, key === 'B' ? 'text-crimsonAlert' : 'text-amberAlert');
+
+                    if (simulatorChart) {
+                        simulatorChart.data.datasets[0].data = sc.chartData.koreaGdpTrend;
+                        simulatorChart.data.datasets[0].borderColor = sc.color;
+                        simulatorChart.data.datasets[0].backgroundColor = sc.color + '24';
+                        simulatorChart.data.datasets[1].data = sc.chartData.creditStressIndex;
+                        simulatorChart.update();
+                    }
+                }
+
+                document.querySelectorAll('.scenario-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.getAttribute('data-scenario');
+                        selectScenario(key);
+                    });
+                });
+
+                // 초기 시나리오 A 활성화
+                selectScenario('A');
+            } catch (err) {
+                console.error('Simulator init error:', err);
+            }
+        });
+    </script>
+</body>
+</html>
